@@ -8,7 +8,7 @@ const site = process.env.PUBLIC_SITE_URL || "https://ishaqfadelalexouedraogo-afk
 export default defineConfig({
   site,
   // Pages en « a-propos.html » : mêmes adresses que la version précédente du site
-  build: { format: "file", inlineStylesheets: "never" },
+  build: { format: "file", assets: "assets", inlineStylesheets: "never" },
   trailingSlash: "ignore",
   compressHTML: true,
   devToolbar: { enabled: false },

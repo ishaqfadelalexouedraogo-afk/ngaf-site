@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/img/logo-ngaf.png";
+import { NAVIGATION, SITE } from "../config";
+
+interface Props { actif?: string | undefined }
+const { actif } = Astro.props;
+const courant = (href: string) => (href === actif ? "page" : undefined);
+---
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <nav aria-label="Liens rapides">
+        <a href="agenda.html" aria-current={courant("agenda.html")}>Agenda</a>
+        <a href="faq.html" aria-current={courant("faq.html")}>Questions fréquentes</a>
+        {SITE.contact.whatsapp && <a href={`https://wa.me/${SITE.contact.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>}
+      </nav>
+    </div>
+  </div>
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="NextGen Africa Finance, retour à l'accueil">
+      <Image src={logo} alt="NextGen Africa Finance – Connect. Empower. Transform." height={58} densities={[1, 2]} format="webp" loading="eager" fetchpriority="high" />
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+    </button>
+    <nav id="menu" class="menu" aria-label="Navigation principale">
+      {NAVIGATION.map((l) => <a href={l.href} aria-current={courant(l.href)}>{l.label}</a>)}
+      <a class="btn btn-gold" href="contact.html" aria-current={courant("contact.html")}>Nous contacter</a>
+    </nav>
+  </div>
+</header>

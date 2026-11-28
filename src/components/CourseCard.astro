@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props { formation: CollectionEntry<"formations"> }
+const { formation } = Astro.props;
+const { niveau, titre, public: pourQui, objectifs, programme } = formation.data;
+---
+<article class="course" id={formation.id}>
+  <header class="course-head">
+    {niveau && <p class="course-level">{niveau}</p>}
+    <h3>{titre}</h3>
+    <p><strong>Pour qui&nbsp;:</strong> {pourQui}</p>
+  </header>
+  <div class="course-body">
+    <div><h4>Objectifs</h4><ul>{objectifs.map((o) => <li>{o}</li>)}</ul></div>
+    <div><h4>Programme</h4><ol>{programme.map((p) => <li>{p}</li>)}</ol></div>
+  </div>
+</article>

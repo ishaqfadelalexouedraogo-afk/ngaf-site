@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { parOrdre } from "../lib/format";
+
+const guides = await Promise.all(
+  (await getCollection("guides")).sort(parOrdre).map(async (g) => ({ g, Contenu: (await render(g)).Content })),
+);
+const glossaire = (await getCollection("glossaire")).sort(parOrdre);
+---
+<BaseLayout titre="Ressources" description="Guides d'éducation financière : la BRVM en bref, choisir une SGI, repérer une arnaque, lexique de la bourse." actif="ressources.html">
+  <PageHero fil="Ressources" titre="Guides d'éducation financière" intro="Des repères simples pour comprendre l'épargne et la bourse régionale. Des contenus pédagogiques, jamais des recommandations." />
+
+  <section class="section">
+    <div class="container resources">
+      <nav class="toc" aria-label="Sommaire des guides">
+        <h2>Sommaire</h2>
+        {guides.map(({ g }) => <a href={`#${g.id}`}>{g.data.titre}</a>)}
+        <a href="#lexique">Lexique</a>
+      </nav>
+      <div class="guides">
+        {guides.map(({ g, Contenu }) => (
+          <article class="guide prose" id={g.id}>
+            <p class="guide-kicker">Guide {g.data.ordre}</p>
+            <h2>{g.data.titre}</h2>
+            <Contenu />
+          </article>
+        ))}
+
+        <section class="guide" id="lexique" aria-labelledby="lexique-titre">
+          <p class="guide-kicker">Lexique</p>
+          <h2 id="lexique-titre">Les mots de la bourse</h2>
+          <dl class="glossary">
+            {glossaire.map(({ data }) => <div><dt>{data.terme}</dt><dd>{data.definition}</dd></div>)}
+          </dl>
+        </section>
+        <p class="notice">Ces guides sont fournis à titre pédagogique. Ils ne constituent ni un conseil en investissement, ni une recommandation d'achat ou de vente.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    titre="Aller plus loin"
+    texte="Nos formations reprennent ces notions en détail, avec des exemples concrets de la BRVM."
+    principal={{ href: "formations.html", libelle: "Voir les formations" }}
+  />
+</BaseLayout>

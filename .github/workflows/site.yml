@@ -1,0 +1,64 @@
+# Vérifie le site à chaque modification, puis le publie sur GitHub Pages depuis la branche main.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    name: Construire et tester
+    runs-on: ubuntu-latest
+    env:
+      # Réglages publics, à définir dans Settings → Secrets and variables → Actions → Variables
+      PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+      PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
+      PUBLIC_CONTACT_WHATSAPP: ${{ vars.PUBLIC_CONTACT_WHATSAPP }}
+      PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+      PUBLIC_SUPABASE_ANON_KEY: ${{ vars.PUBLIC_SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Vérifier les types et construire
+        run: npm run build
+      - name: Installer le navigateur de test
+        run: npx playwright install --with-deps chromium
+      - name: Tester le site
+        run: npm test
+      - name: Tester les règles de la base de données
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres psql -c "alter user postgres password 'test'"
+          DATABASE_URL=postgresql://postgres:test@localhost:5432/postgres npm run test:db
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  publier:
+    name: Publier sur GitHub Pages
+    if: github.ref == 'refs/heads/main'
+    needs: verifier
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

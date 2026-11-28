@@ -1,0 +1,85 @@
+[
+  {
+    "id": "decouverte",
+    "niveau": "Niveau 1",
+    "titre": "Découverte",
+    "public": "toute personne qui souhaite comprendre la bourse et l'épargne. Aucun prérequis.",
+    "objectifs": [
+      "Comprendre le rôle de la BRVM et des SGI",
+      "Distinguer actions, obligations et fonds (OPCVM)",
+      "Comprendre le risque et l'horizon de placement",
+      "Reconnaître une promesse trop belle pour être vraie"
+    ],
+    "programme": [
+      "Épargner et investir : quelle différence ?",
+      "La BRVM et le marché financier régional de l'UEMOA",
+      "Actions, obligations, OPCVM : les bases",
+      "Le rôle des SGI et de l'AMF-UMOA",
+      "Risque, diversification et horizon de placement",
+      "Les arnaques les plus courantes"
+    ],
+    "ordre": 1,
+    "categorie": "bourse"
+  },
+  {
+    "id": "intermediaire",
+    "niveau": "Niveau 2",
+    "titre": "Intermédiaire",
+    "public": "les personnes qui ont suivi le niveau Découverte ou qui en maîtrisent les notions.",
+    "objectifs": [
+      "Lire les comptes d'une société cotée",
+      "Comprendre les indicateurs utilisés par les analystes",
+      "Connaître les frais liés à un compte-titres",
+      "Construire un plan d'épargne adapté à ses objectifs"
+    ],
+    "programme": [
+      "Lire un rapport annuel : bilan et compte de résultat",
+      "Les ratios essentiels : PER, rendement du dividende, endettement",
+      "Comprendre un emprunt obligataire",
+      "Les frais : ouverture, courtage, droits de garde",
+      "Définir ses objectifs et son plan d'épargne"
+    ],
+    "ordre": 2,
+    "categorie": "bourse"
+  },
+  {
+    "id": "avance",
+    "niveau": "Niveau 3",
+    "titre": "Avancé",
+    "public": "les épargnants déjà actifs, les étudiants en finance et les cadres.",
+    "objectifs": [
+      "Mener l'analyse fondamentale d'une société",
+      "Connaître les principales méthodes d'évaluation",
+      "Suivre un portefeuille diversifié dans la durée"
+    ],
+    "programme": [
+      "Analyse fondamentale d'une société cotée",
+      "Méthodes d'évaluation : multiples et flux de trésorerie",
+      "Construire et suivre un portefeuille diversifié",
+      "Lire les communications financières des sociétés cotées",
+      "Les notions de fiscalité de l'épargne à connaître"
+    ],
+    "ordre": 3,
+    "categorie": "bourse"
+  },
+  {
+    "id": "ia-et-finance",
+    "niveau": null,
+    "titre": "L'intelligence artificielle au service de vos décisions financières",
+    "public": "épargnants, entrepreneurs, étudiants et professionnels, quel que soit leur niveau.",
+    "objectifs": [
+      "Utiliser l'IA pour gagner du temps dans l'analyse",
+      "Connaître les limites de ces outils",
+      "Vérifier une information avant de s'y fier"
+    ],
+    "programme": [
+      "Les outils d'IA générative : possibilités et limites",
+      "Analyser un rapport annuel avec l'IA",
+      "Bâtir un budget ou un business plan avec l'aide de l'IA",
+      "Vérifier une information et repérer les arnaques",
+      "Bonnes pratiques : protéger ses données"
+    ],
+    "ordre": 4,
+    "categorie": "ia"
+  }
+]

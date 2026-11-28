@@ -1,0 +1,38 @@
+---
+import { OBJETS_CONTACT, SITE } from "../config";
+---
+<form
+  id="contact-form"
+  class="form"
+  novalidate
+  data-supabase-url={SITE.supabase.url}
+  data-supabase-cle={SITE.supabase.cle}
+  data-email={SITE.contact.email}
+  data-whatsapp={SITE.contact.whatsapp}
+>
+  <div class="form-row">
+    <label>Nom et prénom<input name="nom" required minlength="2" maxlength="120" autocomplete="name" /></label>
+    <label>Téléphone ou e-mail<input name="contact" required minlength="5" maxlength="160" autocomplete="email" /></label>
+  </div>
+  <label>Objet
+    <select name="objet" id="objet">
+      {OBJETS_CONTACT.map((o) => <option value={o.valeur}>{o.libelle}</option>)}
+    </select>
+  </label>
+  <label>Message<textarea name="message" rows="6" maxlength="4000"></textarea></label>
+  <!-- Piège à robots : ce champ reste invisible et vide pour un visiteur humain -->
+  <div class="form-trap" aria-hidden="true">
+    <label>Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <label class="form-consent">
+    <input type="checkbox" name="consentement" required />
+    <span>J'accepte que ces informations servent uniquement à me répondre. <a href="confidentialite.html">Politique de confidentialité</a></span>
+  </label>
+  <p class="form-error" id="form-error" role="alert" hidden></p>
+  <p class="form-success" id="form-success" role="status" hidden></p>
+  <button class="btn btn-gold btn-lg" type="submit">Envoyer le message</button>
+</form>
+
+<script>
+  import "../scripts/contact-form";
+</script>

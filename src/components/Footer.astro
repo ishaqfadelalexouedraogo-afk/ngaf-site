@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import icone from "../assets/img/logo-icon.png";
+import { SITE } from "../config";
+const annee = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Image src={icone} alt="" width={56} height={56} densities={[1, 2]} format="webp" />
+      <p><strong>{SITE.nom}</strong><br />{SITE.signature}</p>
+    </div>
+    <nav aria-label="Le cabinet">
+      <h2>Le cabinet</h2>
+      <a href="a-propos.html">À propos</a>
+      <a href="a-propos.html#equipe">Nos équipes</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="faq.html">Questions fréquentes</a>
+    </nav>
+    <nav aria-label="Nos services">
+      <h2>Services</h2>
+      <a href="formations.html">Formations</a>
+      <a href="entreprises.html">Entreprises</a>
+      <a href="ressources.html">Ressources</a>
+    </nav>
+    <div>
+      <h2>Contact</h2>
+      <p>Une question ou un projet&nbsp;? Écrivez-nous.</p>
+      <a class="btn btn-gold" href="contact.html">Nous contacter</a>
+    </div>
+  </div>
+  <div class="container footer-legal">
+    <p class="disclaimer">NextGen Africa Finance propose de l'éducation financière et du conseil en gestion aux entreprises. Nous ne fournissons pas de conseil en investissement personnalisé, ne recevons pas de fonds de nos clients et ne transmettons pas d'ordres de bourse. Investir comporte des risques de perte en capital.</p>
+    <p><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><span>© <span id="year">{annee}</span> {SITE.nom}</span></p>
+  </div>
+</footer>

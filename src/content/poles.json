@@ -1,0 +1,82 @@
+[
+  {
+    "id": "direction-generale",
+    "ordre": 1,
+    "initiales": "DG",
+    "nom": "Direction générale",
+    "mission": "Pilote la stratégie, les partenariats institutionnels et la relation avec les SGI et les régulateurs.",
+    "responsable": null,
+    "photo": null,
+    "accueil": true
+  },
+  {
+    "id": "analyse-financiere",
+    "ordre": 2,
+    "initiales": "AF",
+    "nom": "Analyse financière",
+    "mission": "Conçoit les contenus de formation sur la BRVM et réalise les modèles financiers des PME accompagnées.",
+    "responsable": null,
+    "photo": null,
+    "accueil": true
+  },
+  {
+    "id": "comptabilite",
+    "ordre": 3,
+    "initiales": "CO",
+    "nom": "Comptabilité",
+    "mission": "Accompagne les PME dans la tenue et la présentation de leurs comptes, et veille aux comptes de la société.",
+    "responsable": null,
+    "photo": null,
+    "accueil": true
+  },
+  {
+    "id": "juridique",
+    "ordre": 4,
+    "initiales": "JU",
+    "nom": "Juridique",
+    "mission": "Veille au respect de la réglementation de l'AMF-UMOA et prépare les démarches d'agrément.",
+    "responsable": null,
+    "photo": null,
+    "accueil": true
+  },
+  {
+    "id": "communication-digital-et-ia",
+    "ordre": 5,
+    "initiales": "CD",
+    "nom": "Communication, digital et IA",
+    "mission": "Anime la formation IA et finance, la présence en ligne et les outils numériques de la communauté.",
+    "responsable": null,
+    "photo": null,
+    "accueil": false
+  },
+  {
+    "id": "secretariat",
+    "ordre": 6,
+    "initiales": "SE",
+    "nom": "Secrétariat",
+    "mission": "Organise les inscriptions, le planning des formations et le suivi administratif des clients et partenaires.",
+    "responsable": null,
+    "photo": null,
+    "accueil": false
+  },
+  {
+    "id": "tresorerie",
+    "ordre": 7,
+    "initiales": "TR",
+    "nom": "Trésorerie",
+    "mission": "Construit les tableaux de bord et les plans de trésorerie proposés aux entreprises accompagnées.",
+    "responsable": null,
+    "photo": null,
+    "accueil": false
+  },
+  {
+    "id": "commercial-et-partenariats",
+    "ordre": 8,
+    "initiales": "CP",
+    "nom": "Commercial et partenariats",
+    "mission": "Organise les ateliers en entreprise, les panels et la relation avec les partenaires et sponsors.",
+    "responsable": null,
+    "photo": null,
+    "accueil": false
+  }
+]

@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { parOrdre } from "../lib/format";
+
+const questions = (await getCollection("faq")).sort(parOrdre);
+// Regroupe les questions par catégorie, dans l'ordre d'apparition
+const categories = [...new Set(questions.map((q) => q.data.categorie))].map((nom) => ({
+  nom,
+  questions: questions.filter((q) => q.data.categorie === nom),
+}));
+const sansHtml = (s: string) => s.replace(/<[^>]+>/g, "").replace(/ /g, " ");
+const donnees = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: questions.map(({ data }) => ({
+    "@type": "Question",
+    name: sansHtml(data.question),
+    acceptedAnswer: { "@type": "Answer", text: sansHtml(data.reponse) },
+  })),
+};
+---
+<BaseLayout titre="Questions fréquentes" description="Réponses aux questions fréquentes sur NextGen Africa Finance, ses formations et ses services aux entreprises." actif="faq.html" donneesStructurees={donnees}>
+  <PageHero fil="Questions fréquentes" titre="Questions fréquentes" intro="Les réponses aux questions que l'on nous pose le plus souvent." />
+  <section class="section">
+    <div class="container faq-wrap">
+      {categories.map((c) => (
+        <>
+          <h2 class="faq-cat">{c.nom}</h2>
+          <div class="faq">
+            {c.questions.map(({ data }) => (
+              <details>
+                <summary>{data.question}</summary>
+                <p set:html={data.reponse} />
+              </details>
+            ))}
+          </div>
+        </>
+      ))}
+    </div>
+  </section>
+  <CtaBand titre="Vous ne trouvez pas votre réponse&nbsp;?" texte="Posez-nous directement votre question." principal={{ href: "contact.html", libelle: "Nous contacter" }} />
+</BaseLayout>

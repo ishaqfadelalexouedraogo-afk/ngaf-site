@@ -1,0 +1,59 @@
+---
+import "../styles/fonts.css";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import soraUrl from "../assets/fonts/sora-latin-400-normal.woff2?url";
+import { SITE } from "../config";
+
+interface Props {
+  titre: string;
+  description: string;
+  actif?: string | undefined;
+  indexer?: boolean;
+  donneesStructurees?: Record<string, unknown> | undefined;
+}
+const { titre, description, actif, indexer = true, donneesStructurees } = Astro.props;
+const accueil = Astro.url.pathname === "/" || Astro.url.pathname.endsWith("/index.html");
+const titreComplet = accueil ? titre : `${titre} – ${SITE.nom}`;
+const base = Astro.site ?? new URL("https://example.org/");
+const fichier = Astro.url.pathname.split("/").pop() || "index.html";
+const canonique = new URL(fichier === "index.html" ? "" : fichier, base).href;
+const image = new URL("og-image.png", base).href;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    {!indexer && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonique} />
+    <meta name="theme-color" content="#030D27" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={SITE.nom} />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preload" href={soraUrl} as="font" type="font/woff2" crossorigin />
+    {donneesStructurees && <script is:inline type="application/ld+json" set:html={JSON.stringify(donneesStructurees)} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <Header actif={actif} />
+    <main id="contenu">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

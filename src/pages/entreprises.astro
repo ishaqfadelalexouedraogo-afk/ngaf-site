@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+---
+<BaseLayout titre="Entreprises" description="Conseil aux PME (business plan, modèle financier, dossier de crédit), ateliers d'éducation financière pour salariés, panels et partenariats." actif="entreprises.html">
+<PageHero fil="Entreprises" titre="Des chiffres solides pour financer votre croissance" intro="Nous aidons les PME à présenter des comptes et des projections qui convainquent, et nous formons vos salariés à mieux gérer leur épargne." />
+  
+
+  <section class="section" id="conseil">
+    <div class="container">
+      <header class="section-head">
+        <h2>Conseil aux PME</h2>
+        <p>Un accompagnement concret, réalisé avec vos équipes, pour préparer un financement ou piloter votre activité.</p>
+      </header>
+      <div class="offer-grid">
+        <div><h3>Business plan</h3><p>Un document clair qui présente votre projet, votre marché, votre organisation et vos besoins de financement.</p></div>
+        <div><h3>Modèle financier</h3><p>Des prévisions de chiffre d'affaires, de charges et de trésorerie, avec des hypothèses expliquées et modifiables.</p></div>
+        <div><h3>Dossier de crédit bancaire</h3><p>Les pièces et les chiffres qu'attend une banque, présentés de façon cohérente et convaincante.</p></div>
+        <div><h3>Tableau de bord</h3><p>Quelques indicateurs bien choisis pour suivre votre activité et votre trésorerie chaque mois.</p></div>
+        <div><h3>Présentation des comptes</h3><p>Des états financiers mis en forme et expliqués, pour vos partenaires comme pour vous-même.</p></div>
+        <div><h3>Budget prévisionnel</h3><p>Un budget annuel construit avec vous, pour fixer vos priorités et suivre vos dépenses.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-mist">
+    <div class="container">
+      <header class="section-head">
+        <h2>Notre méthode</h2>
+        <p>Quatre étapes, avec un engagement écrit avant tout démarrage.</p>
+      </header>
+      <ol class="steps">
+        <li><h3>Diagnostic</h3><p>Un premier entretien pour comprendre votre activité, vos chiffres et votre objectif.</p></li>
+        <li><h3>Proposition</h3><p>Un périmètre, un calendrier et un devis écrits, avant tout engagement.</p></li>
+        <li><h3>Réalisation</h3><p>Un travail mené avec vos équipes, avec des points d'étape réguliers.</p></li>
+        <li><h3>Remise et suivi</h3><p>Des livrables expliqués, et une aide pour les présenter à votre banque ou à vos partenaires.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="ateliers">
+    <div class="container split">
+      <div>
+        <h2>Ateliers en entreprise</h2>
+        <p class="split-lead">Des salariés mieux informés sur leur épargne sont plus sereins. Nous intervenons sur site, avec des contenus adaptés à leur situation.</p>
+      </div>
+      <ul class="check-list">
+        <li>Gérer son budget et épargner régulièrement</li>
+        <li>Préparer sa retraite</li>
+        <li>Comprendre la bourse régionale et les placements</li>
+        <li>Se protéger des arnaques financières</li>
+        <li>Utiliser l'IA pour mieux gérer ses finances</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="panels">
+    <div class="container split">
+      <div>
+        <h2>Panels et partenariats</h2>
+        <p class="split-lead">Nous organisons des rencontres avec des professionnels de la finance pour débattre de l'investissement au Burkina Faso et dans l'UEMOA.</p>
+      </div>
+      <div class="prose prose-light">
+        <p>Entreprises, institutions, écoles&nbsp;: vous pouvez accueillir un panel, y intervenir ou le soutenir comme sponsor. Vous associez ainsi votre nom à l'éducation financière dans la région.</p>
+        <p><a class="btn btn-gold" href="contact.html?objet=partenariat">Proposer un partenariat</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mise-en-relation">
+    <div class="container split">
+      <div>
+        <h2>Mise en relation <span class="badge">Bientôt</span></h2>
+      </div>
+      <div class="prose">
+        <p>À terme, nous souhaitons rapprocher des investisseurs et des porteurs de projets sérieux, avec un suivi après l'investissement.</p>
+        <p class="notice">Ce service n'est pas encore ouvert. Il ne sera proposé qu'après l'obtention des agréments requis auprès de l'AMF-UMOA et l'avis d'un juriste. D'ici là, nous ne recevons aucun fonds et ne présentons aucun projet à des investisseurs.</p>
+      </div>
+    </div>
+  </section>
+
+<CtaBand
+  titre="Parlons de votre entreprise"
+  texte="Décrivez-nous votre besoin&nbsp;: nous revenons vers vous pour un premier entretien de diagnostic."
+  principal={{ href: "contact.html?objet=entreprise", libelle: "Décrire mon besoin" }}
+  secondaire={{ href: "contact.html?objet=atelier", libelle: "Organiser un atelier" }}
+/>
+</BaseLayout>

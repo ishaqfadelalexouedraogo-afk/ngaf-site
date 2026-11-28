@@ -2,55 +2,119 @@
 
 Site de NextGen Africa Finance (Ouagadougou, Burkina Faso) : éducation financière, formations à la bourse régionale (BRVM) et conseil aux PME.
 
-Le site est en HTML, CSS et JavaScript simples : rien à installer. Les polices sont hébergées dans le site, sans service externe.
+- **Framework** : [Astro 7](https://astro.build), qui produit un site 100 % statique, rapide et hébergeable gratuitement.
+- **Base de données** : PostgreSQL sur [Supabase](https://supabase.com), pour les demandes envoyées par le formulaire.
+- **Qualité** : TypeScript strict, 63 tests automatiques (Playwright et axe pour l'accessibilité) et 23 tests de sécurité de la base.
+- **Publication** : automatique sur GitHub Pages, après vérification, à chaque modification de la branche `main`.
 
-## Les pages
+L'audit qui a mené à cette version est dans [`docs/audit.md`](docs/audit.md).
+
+## Mettre à jour les contenus (sans connaissances techniques)
+
+Les contenus sont dans `src/content/`. On peut les modifier directement sur GitHub (bouton crayon), puis valider : le site se republie tout seul.
 
 | Fichier | Contenu |
 |---|---|
-| `index.html` | Accueil : carte de l'UEMOA, approche, services, parcours, équipes, agenda |
-| `a-propos.html` | Mission, signature *Connect. Empower. Transform.*, ce que nous faisons et ne faisons pas, les 8 pôles, transparence |
-| `formations.html` | Les 3 niveaux (Découverte, Intermédiaire, Avancé) et la formation IA et finance : public, objectifs, programme |
-| `entreprises.html` | Conseil aux PME, méthode en 4 étapes, ateliers en entreprise, panels et partenariats, mise en relation (bientôt) |
-| `ressources.html` | Guides : la BRVM en bref, choisir une SGI, repérer une arnaque, lexique |
-| `agenda.html` | Formations à venir, panels et conférences |
-| `faq.html` | Questions fréquentes |
-| `contact.html` | Formulaire de contact (l'objet se présélectionne avec `contact.html?objet=entreprise`, `formation`, `atelier`, `partenariat`…) |
-| `mentions-legales.html`, `confidentialite.html` | Pages légales |
-| `404.html` | Page affichée quand un lien est cassé |
-| `sitemap.xml`, `robots.txt`, `site.webmanifest` | Référencement et icône d'application |
-| `assets/css/style.css` | Couleurs (bleu nuit `#030D27`, or `#B89050`), polices Sora et Newsreader, mises en page |
-| `assets/js/main.js` | Menu mobile, formulaire et **coordonnées à renseigner** |
-| `assets/js/home.js` | Animations de l'accueil : l'Afrique en particules avec ses frontières, le Burkina Faso et la Côte d'Ivoire mis en avant et étiquetés, réaction à la souris, dispersion au défilement ; parcours qui s'allume étape par étape ; phrase qui s'allume mot à mot ; chiffres qui défilent ; faisceau de lumière |
-| `assets/vendor/` | GSAP 3.13 et ScrollTrigger, la bibliothèque d'animation, hébergés dans le site |
-| `.claude/skills/` | Les skills d'Anthropic utilisés : `frontend-design` (design) et `algorithmic-art` (systèmes de particules) |
+| `poles.json` | Les 8 pôles. Pour présenter un responsable, remplir `"responsable": "Prénom Nom"`. Pour sa photo, déposer l'image (carrée, au moins 400 × 400 pixels) dans `src/assets/equipe/` et indiquer son nom de fichier dans `"photo"`. `"accueil": true` affiche le pôle sur la page d'accueil. |
+| `formations.json` | Les formations : public, objectifs, programme |
+| `evenements.json` | L'agenda. `"date": "2027-02-01"` ; `"datePrecise": false` si seul le mois est connu. |
+| `faq.json` | Les questions fréquentes (les réponses peuvent contenir des liens) |
+| `glossaire.json` | Le lexique de la page Ressources |
+| `services.json` | Les 6 services de la page d'accueil |
+| `guides/*.md` | Les guides de la page Ressources, en Markdown. Un nouveau fichier crée un nouveau guide. |
 
-## À faire avant d'ouvrir le site au public
+Chaque fichier est vérifié avant publication (`src/content.config.ts`). En cas d'oubli d'un champ obligatoire, la publication s'arrête et GitHub indique le fichier et le champ en cause : le site en ligne n'est jamais cassé.
 
-1. **Coordonnées** en haut de `assets/js/main.js` :
-   - `CONTACT_EMAIL` : l'adresse e-mail de NGAF ;
-   - `CONTACT_WHATSAPP` : le numéro au format international, sans espace ni « + » (par exemple `22670000000`) ;
-   - `FORM_ENDPOINT` (conseillé) : un service de formulaire gratuit comme [Formspree](https://formspree.io). Les messages arrivent alors directement par e-mail, sans que le visiteur ait à ouvrir sa messagerie.
+Les textes des autres pages sont dans `src/pages/*.astro`.
 
-   Tant qu'aucune de ces trois valeurs n'est renseignée, le formulaire ne peut rien envoyer.
-2. **Mentions légales** (`mentions-legales.html`) : forme juridique, capital, RCCM, IFU, adresse du siège, directeur de la publication. Ce sont les seuls « À compléter » visibles sur le site.
-3. **Équipe** (`index.html` et `a-propos.html`, section `equipe`) : sous le titre de chaque pôle, ajouter `<p class="member-role">Prénom Nom</p>`, et remplacer les initiales par une photo. Mettre les photos (carrées, au moins 400 × 400 pixels) dans `assets/img/equipe/`, puis remplacer `<span class="avatar" aria-hidden="true">DG</span>` par `<img class="avatar" src="assets/img/equipe/prenom-nom.jpg" alt="Prénom Nom">`.
-4. **Agenda** (`index.html` et `agenda.html`) : le lieu et la date de la formation gratuite de février 2027.
-5. **Nom de domaine** : si le site passe sur un domaine propre (par exemple `nextgenafricafinance.com`), remplacer `https://ishaqfadelalexouedraogo-afk.github.io/ngaf-site/` dans toutes les pages, `sitemap.xml` et `robots.txt`.
+## Réglages : coordonnées et base de données
 
-## Mettre le site en ligne gratuitement
+Les réglages se font dans GitHub, onglet **Settings → Secrets and variables → Actions → Variables** :
 
-1. Sur GitHub, ouvrir le dépôt **ngaf-site** puis **Settings → Pages**.
-2. Dans **Source**, choisir **Deploy from a branch**, la branche `main` et le dossier `/ (root)`, puis enregistrer.
-3. Le site est en ligne quelques minutes plus tard, à l'adresse `https://ishaqfadelalexouedraogo-afk.github.io/ngaf-site/`.
+| Variable | Valeur |
+|---|---|
+| `PUBLIC_SITE_URL` | Adresse du site, par exemple `https://ishaqfadelalexouedraogo-afk.github.io/ngaf-site/` |
+| `PUBLIC_CONTACT_EMAIL` | E-mail de contact (laisser vide pour le masquer) |
+| `PUBLIC_CONTACT_WHATSAPP` | Numéro WhatsApp au format international sans « + », par exemple `22670000000` |
+| `PUBLIC_SUPABASE_URL` | URL du projet Supabase |
+| `PUBLIC_SUPABASE_ANON_KEY` | Clé publique Supabase (« publishable » ou « anon ») |
 
-## Voir le site sur son ordinateur
+### Mettre en place la base de données (une seule fois, environ 10 minutes)
 
-Double-cliquer sur `index.html`. Pour un rendu identique à la version en ligne, lancer `python3 -m http.server` dans le dossier puis ouvrir `http://localhost:8000`.
+1. Créer un compte et un projet gratuit sur [supabase.com](https://supabase.com). Choisir une région proche, par exemple Europe (Francfort).
+2. Dans le projet, ouvrir **SQL Editor**, coller le contenu de `supabase/migrations/20261128000000_demandes.sql` et cliquer sur **Run**.
+3. Dans **Project Settings → API**, copier l'URL du projet et la clé publique dans les variables GitHub ci-dessus.
+4. Relancer la publication (onglet **Actions → Site → Run workflow**).
 
-## Animations et accessibilité
+Les demandes arrivent dans **Table Editor → demandes**. On peut y suivre chacune (`statut` : nouveau, en cours, traité, archivé) et ajouter une `note_interne`.
 
-Les animations de l'accueil se coupent automatiquement pour les visiteurs qui ont activé « Réduire les animations » sur leur appareil : la carte s'affiche alors fixe. Sans JavaScript, la carte fixe s'affiche aussi.
+La clé publique est faite pour être visible dans le navigateur. La sécurité repose sur les règles de la base :
+- le site public peut seulement **déposer** une demande ;
+- il ne peut ni lire, ni modifier, ni supprimer quoi que ce soit ;
+- les envois en rafale sont bloqués ;
+- un champ piège écarte les robots.
+
+**Ne jamais** mettre la clé secrète (« service_role » ou « secret ») dans le site ou dans GitHub.
+
+Sans base de données configurée, le formulaire ouvre la messagerie ou WhatsApp du visiteur avec le message prérempli.
+
+## Publication sur GitHub Pages
+
+1. Sur GitHub : **Settings → Pages → Source : GitHub Actions**.
+2. Chaque modification de `main` lance le workflow `.github/workflows/site.yml` : vérification des types, construction, tests du site et de la base, puis publication.
+
+## Développer sur son ordinateur
+
+Il faut Node.js 22 ou plus récent.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Le site s'ouvre sur `http://localhost:4321`.
+
+```bash
+npm run build
+```
+
+Cette commande vérifie les types et construit le site dans `dist/`.
+
+```bash
+npm test
+```
+
+Cette commande lance les tests du site. La première fois, installer le navigateur de test avec `npx playwright install chromium`.
+
+```bash
+DATABASE_URL=postgresql://postgres@localhost:5432/postgres npm run test:db
+```
+
+Cette commande teste les règles de sécurité de la base sur un PostgreSQL local.
+
+Pour régler les variables en local, copier `.env.example` en `.env`.
+
+## Organisation du code
+
+```
+src/
+  content/          contenus (JSON et Markdown), vérifiés par src/content.config.ts
+  pages/            une page = un fichier (index, a-propos, formations…)
+  layouts/          mise en page commune (balises de référencement, en-tête, pied de page)
+  components/       en-tête, pied de page, carte, cartes de pôle et de formation, formulaire…
+  scripts/          comportements : menu, formulaire, animations de l'accueil
+  styles/           polices et feuille de style
+  assets/           logo, icône, polices (optimisés à la construction)
+  config.ts         réglages (lus depuis les variables d'environnement)
+supabase/
+  migrations/       schéma de la base de données
+  tests/            vérifications des règles de sécurité
+tests/              tests du site (Playwright)
+integrations/       rend les chemins relatifs, pour que le site marche dans n'importe quel dossier
+```
 
 ## Règle de contenu à respecter
 
@@ -60,10 +124,8 @@ NGAF n'a pas encore d'agrément de l'AMF-UMOA. Le site ne doit donc jamais :
 - proposer de gérer l'argent de quelqu'un ou de recevoir des fonds ;
 - présenter la mise en relation avec des investisseurs comme déjà ouverte.
 
-Le service « Mise en relation » est affiché « Bientôt ». Il ne sera ouvert qu'après l'obtention des agréments et l'avis d'un juriste.
+Le service « Mise en relation » reste affiché « Bientôt » jusqu'à l'obtention des agréments et l'avis d'un juriste.
 
-## Évolutions possibles
+## Animations et accessibilité
 
-- Une version en anglais pour la diaspora et les partenaires.
-- Des tarifs et un formulaire d'inscription par session, une fois les prix validés.
-- De nouveaux guides dans `ressources.html` (contenus pédagogiques, jamais de recommandations).
+Les animations de l'accueil se coupent automatiquement pour les visiteurs qui ont activé « Réduire les animations » : la carte s'affiche alors fixe. Elle s'affiche aussi sans JavaScript.

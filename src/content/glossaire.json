@@ -1,0 +1,68 @@
+[
+  {
+    "id": "action",
+    "terme": "Action",
+    "definition": "Une part du capital d'une société. L'actionnaire peut percevoir des dividendes et voit la valeur de son action varier, à la hausse comme à la baisse.",
+    "ordre": 1
+  },
+  {
+    "id": "obligation",
+    "terme": "Obligation",
+    "definition": "Un titre de dette émis par un État ou une entreprise. Le porteur prête de l'argent et reçoit des intérêts, appelés coupons, jusqu'au remboursement.",
+    "ordre": 2
+  },
+  {
+    "id": "dividende",
+    "terme": "Dividende",
+    "definition": "La part du bénéfice qu'une société décide de verser à ses actionnaires. Il n'est jamais garanti.",
+    "ordre": 3
+  },
+  {
+    "id": "coupon",
+    "terme": "Coupon",
+    "definition": "L'intérêt versé périodiquement au porteur d'une obligation.",
+    "ordre": 4
+  },
+  {
+    "id": "opcvm",
+    "terme": "OPCVM",
+    "definition": "Un fonds qui réunit l'épargne de nombreux investisseurs pour la placer dans plusieurs titres, géré par une société de gestion agréée.",
+    "ordre": 5
+  },
+  {
+    "id": "sgi",
+    "terme": "SGI",
+    "definition": "Société de gestion et d'intermédiation : l'intermédiaire agréé par lequel il faut passer pour acheter ou vendre des titres à la BRVM.",
+    "ordre": 6
+  },
+  {
+    "id": "brvm",
+    "terme": "BRVM",
+    "definition": "Bourse régionale des valeurs mobilières, commune aux huit pays de l'UEMOA, dont le siège est à Abidjan.",
+    "ordre": 7
+  },
+  {
+    "id": "amf-umoa",
+    "terme": "AMF-UMOA",
+    "definition": "Autorité des marchés financiers de l'Union monétaire ouest-africaine : le régulateur du marché financier régional, qui agrée notamment les SGI.",
+    "ordre": 8
+  },
+  {
+    "id": "dc-br",
+    "terme": "DC/BR",
+    "definition": "Dépositaire central / Banque de règlement : l'institution qui conserve les titres et assure le règlement des opérations de la BRVM.",
+    "ordre": 9
+  },
+  {
+    "id": "diversification",
+    "terme": "Diversification",
+    "definition": "Le fait de répartir son épargne entre plusieurs placements pour ne pas dépendre d'un seul.",
+    "ordre": 10
+  },
+  {
+    "id": "capitalisation-boursi-re",
+    "terme": "Capitalisation boursière",
+    "definition": "La valeur totale d'une société cotée : le cours de l'action multiplié par le nombre d'actions.",
+    "ordre": 11
+  }
+]

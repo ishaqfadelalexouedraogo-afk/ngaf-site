@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { SITE } from "../config";
+const { email, whatsapp } = SITE.contact;
+---
+<BaseLayout titre="Contact" description="Contactez NextGen Africa Finance pour une formation, un accompagnement d'entreprise ou un partenariat." actif="contact.html">
+  <PageHero fil="Contact" titre="Parlons de votre projet" intro="Une question, une formation, un accompagnement pour votre entreprise ou un partenariat&nbsp;: écrivez-nous." />
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-intro">
+        <h2>Nous écrire</h2>
+        <p>Remplissez le formulaire en précisant l'objet de votre demande. Nous vous répondons par le moyen de contact que vous indiquez.</p>
+        <ul class="contact-list">
+          {email && <li><span>E-mail</span><a href={`mailto:${email}`}>{email}</a></li>}
+          {whatsapp && <li><span>WhatsApp</span><a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener">+{whatsapp}</a></li>}
+          <li><span>Adresse</span>{SITE.ville}</li>
+        </ul>
+        <p class="notice">NextGen Africa Finance ne vous demandera jamais de lui verser de l'argent à investir. Toute demande de ce type est une fraude.</p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>

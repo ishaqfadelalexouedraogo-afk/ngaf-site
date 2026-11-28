@@ -1,0 +1,12 @@
+[
+  {
+    "id": "formation-universite-2027",
+    "date": "2027-02-01",
+    "datePrecise": false,
+    "type": "formation",
+    "titre": "Formation gratuite à l'université",
+    "description": "Notre première session : découvrir la bourse et l'épargne, sans prérequis. Lieu et date exacts annoncés prochainement.",
+    "lien": "contact.html?objet=formation",
+    "libelleLien": "Être prévenu de l'ouverture des inscriptions"
+  }
+]

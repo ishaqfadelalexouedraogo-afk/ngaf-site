@@ -1,0 +1,13 @@
+---
+// Icônes des services, en traits fins
+interface Props { nom: "formation" | "ia" | "graphique" | "groupe" | "dialogue" | "reseau" }
+const { nom } = Astro.props;
+---
+<svg viewBox="0 0 40 40" aria-hidden="true">
+  {nom === "formation" && <path d="M4 14 20 7l16 7-16 7Z M10 17v8c0 2.5 4.5 5 10 5s10-2.5 10-5v-8 M36 14v10" />}
+  {nom === "ia" && <><rect x="9" y="9" width="22" height="22" rx="4" /><path d="M15 15h10v10H15Z M15 4v5M25 4v5M15 31v5M25 31v5M4 15h5M4 25h5M31 15h5M31 25h5" /></>}
+  {nom === "graphique" && <><path d="M6 34h28 M10 34V18h6v16 M20 34V10h6v24 M30 34V22" /><path d="M8 12 16 6l6 4 10-6" /></>}
+  {nom === "groupe" && <><circle cx="14" cy="14" r="5" /><circle cx="28" cy="16" r="4" /><path d="M4 33c0-6 4.5-10 10-10s10 4 10 10 M22 25c1.7-1.3 3.7-2 6-2 4.5 0 8 3.4 8 9" /></>}
+  {nom === "dialogue" && <><path d="M6 8h28v18H20l-8 6v-6H6Z" /><path d="M12 15h16M12 20h10" /></>}
+  {nom === "reseau" && <><circle cx="9" cy="20" r="4" /><circle cx="31" cy="10" r="4" /><circle cx="31" cy="30" r="4" /><path d="M13 18.5 27 11.5M13 21.5l14 7" /></>}
+</svg>

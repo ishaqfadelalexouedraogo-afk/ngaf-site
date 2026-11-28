@@ -1,0 +1,79 @@
+[
+  {
+    "id": "le-cabinet-1",
+    "categorie": "Le cabinet",
+    "question": "NextGen Africa Finance est-elle un intermédiaire boursier ?",
+    "reponse": "Non. Nous ne sommes ni une SGI ni une société de gestion. Nous formons et nous accompagnons, mais nous ne passons aucun ordre de bourse. Pour acheter ou vendre des titres, il faut ouvrir un compte auprès d'une SGI agréée par l'AMF-UMOA.",
+    "ordre": 1
+  },
+  {
+    "id": "le-cabinet-2",
+    "categorie": "Le cabinet",
+    "question": "Allez-vous me dire quelles actions acheter ?",
+    "reponse": "Non. Nous vous apprenons à analyser une société et à construire votre propre plan d'épargne, mais nous ne recommandons jamais l'achat ou la vente d'un titre. Vous restez seul décideur.",
+    "ordre": 2
+  },
+  {
+    "id": "le-cabinet-3",
+    "categorie": "Le cabinet",
+    "question": "Gérez-vous l'argent de vos clients ?",
+    "reponse": "Non. Nous ne recevons jamais de fonds pour les placer. Si quelqu'un vous demande de l'argent à investir en notre nom, il s'agit d'une fraude : ne versez rien et contactez-nous.",
+    "ordre": 3
+  },
+  {
+    "id": "le-cabinet-4",
+    "categorie": "Le cabinet",
+    "question": "Qu'est-ce que le service « Mise en relation » ?",
+    "reponse": "Un service que nous souhaitons ouvrir à terme pour rapprocher investisseurs et porteurs de projets. Il ne sera proposé qu'après l'obtention des agréments requis auprès de l'AMF-UMOA.",
+    "ordre": 4
+  },
+  {
+    "id": "les-formations-1",
+    "categorie": "Les formations",
+    "question": "Faut-il des connaissances pour suivre la formation Découverte ?",
+    "reponse": "Non. Le niveau Découverte part de zéro et n'utilise pas de jargon sans l'expliquer.",
+    "ordre": 5
+  },
+  {
+    "id": "les-formations-2",
+    "categorie": "Les formations",
+    "question": "Combien coûtent les formations ?",
+    "reponse": "Les tarifs de chaque session sont annoncés à l'ouverture des inscriptions. Notre première session, en février 2027 à l'université, est gratuite.",
+    "ordre": 6
+  },
+  {
+    "id": "les-formations-3",
+    "categorie": "Les formations",
+    "question": "Où ont lieu les formations ?",
+    "reponse": "Les sessions en groupe ont lieu à Ouagadougou. Les ateliers pour les salariés se déroulent directement dans votre entreprise.",
+    "ordre": 7
+  },
+  {
+    "id": "les-formations-4",
+    "categorie": "Les formations",
+    "question": "Comment être prévenu de la prochaine session ?",
+    "reponse": "Laissez-nous vos coordonnées depuis la <a href=\"contact.html?objet=formation\">page de contact</a> : nous vous écrivons dès l'ouverture des inscriptions.",
+    "ordre": 8
+  },
+  {
+    "id": "entreprises-et-partenaires-1",
+    "categorie": "Entreprises et partenaires",
+    "question": "Comment se déroule un accompagnement pour une PME ?",
+    "reponse": "Après un entretien de diagnostic, nous vous remettons une proposition écrite avec un périmètre, un calendrier et un devis. Rien ne démarre sans votre accord.",
+    "ordre": 9
+  },
+  {
+    "id": "entreprises-et-partenaires-2",
+    "categorie": "Entreprises et partenaires",
+    "question": "Comment devenir partenaire ou sponsor ?",
+    "reponse": "Écrivez-nous en choisissant « Partenariat ou sponsoring » dans le <a href=\"contact.html?objet=partenariat\">formulaire de contact</a>.",
+    "ordre": 10
+  },
+  {
+    "id": "entreprises-et-partenaires-3",
+    "categorie": "Entreprises et partenaires",
+    "question": "Comment sont utilisées mes données ?",
+    "reponse": "Uniquement pour vous répondre. Le site n'utilise ni cookie ni outil de mesure d'audience. Tous les détails sont dans notre <a href=\"confidentialite.html\">politique de confidentialité</a>.",
+    "ordre": 11
+  }
+]

@@ -1,0 +1,11 @@
+---
+interface Props { fil: string; titre: string; intro: string }
+const { fil, titre, intro } = Astro.props;
+---
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-current="page">{fil}</span></nav>
+    <h1 set:html={titre} />
+    <p class="page-lead" set:html={intro} />
+  </div>
+</section>

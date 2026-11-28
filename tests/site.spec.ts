@@ -1,0 +1,193 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const PAGES = [
+  "index.html", "a-propos.html", "formations.html", "entreprises.html", "ressources.html",
+  "agenda.html", "faq.html", "contact.html", "mentions-legales.html", "confidentialite.html",
+];
+
+/** Relève les erreurs JavaScript et les fichiers introuvables pendant la visite. */
+function surveiller(page: Page) {
+  const problemes: string[] = [];
+  page.on("pageerror", (e) => problemes.push(`erreur JS : ${e.message}`));
+  page.on("console", (m) => { if (m.type() === "error") problemes.push(`console : ${m.text()}`); });
+  page.on("response", (r) => { if (r.status() >= 400) problemes.push(`${r.status()} : ${r.url()}`); });
+  return problemes;
+}
+
+test.describe("Toutes les pages", () => {
+  for (const chemin of PAGES) {
+    test(`${chemin} s'affiche sans erreur`, async ({ page }) => {
+      const problemes = surveiller(page);
+      const reponse = await page.goto(chemin);
+      expect(reponse?.status()).toBe(200);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page).toHaveTitle(/NextGen Africa Finance/);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.{50,}/);
+      const largeur = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(largeur, "aucun débordement horizontal").toBeLessThanOrEqual(0);
+      await page.waitForLoadState("networkidle");
+      expect(problemes).toEqual([]);
+    });
+
+    test(`${chemin} respecte les règles d'accessibilité`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(chemin);
+      const resultat = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      const graves = resultat.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+      expect(graves.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    });
+  }
+
+  test("tous les liens internes mènent à une page et une ancre existantes", async ({ page, request }) => {
+    const verifies = new Set<string>();
+    for (const chemin of PAGES) {
+      await page.goto(chemin);
+      const liens = await page.$$eval("a[href]", (as) => as.map((a) => (a as HTMLAnchorElement).href));
+      for (const lien of liens) {
+        const url = new URL(lien);
+        if (url.origin !== new URL(page.url()).origin || verifies.has(url.pathname + url.hash)) continue;
+        verifies.add(url.pathname + url.hash);
+        const reponse = await request.get(url.pathname);
+        expect(reponse.status(), `lien ${lien} depuis ${chemin}`).toBe(200);
+        if (url.hash) {
+          const html = await reponse.text();
+          expect(html, `ancre ${url.hash} depuis ${chemin}`).toContain(`id="${decodeURIComponent(url.hash.slice(1))}"`);
+        }
+      }
+    }
+  });
+
+  test("chaque identifiant est unique dans sa page", async ({ page }) => {
+    for (const chemin of PAGES) {
+      await page.goto(chemin);
+      const doublons = await page.$$eval("[id]", (els) => {
+        const vus = new Map<string, number>();
+        els.forEach((e) => vus.set(e.id, (vus.get(e.id) ?? 0) + 1));
+        return [...vus].filter(([, n]) => n > 1).map(([id]) => id);
+      });
+      expect(doublons, chemin).toEqual([]);
+    }
+  });
+
+  test("le plan du site et les consignes aux robots sont publiés", async ({ request }) => {
+    const plan = await request.get("sitemap.xml");
+    expect(plan.status()).toBe(200);
+    for (const chemin of PAGES.filter((p) => p !== "index.html")) expect(await plan.text()).toContain(chemin);
+    expect(await (await request.get("robots.txt")).text()).toContain("sitemap.xml");
+  });
+});
+
+test.describe("Accueil", () => {
+  test("la carte se dessine en particules", async ({ page }) => {
+    await page.goto("index.html");
+    await expect(page.locator(".hero-particles")).toHaveCount(1);
+    await expect(page.locator(".hero")).toHaveClass(/has-particles/);
+  });
+
+  test("sans animations, la carte fixe s'affiche", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("index.html");
+    await expect(page.locator(".hero-particles")).toHaveCount(0);
+    await expect(page.locator(".hero-map")).toBeVisible();
+    await expect(page.locator(".hero-map .uemoa.bf")).toHaveCount(1);
+    await expect(page.locator(".hero-map .uemoa.ci")).toHaveCount(1);
+  });
+
+  test("les chiffres clés reflètent les contenus", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("index.html");
+    await expect(page.locator(".facts dt").nth(1)).toHaveText("8");
+    await expect(page.locator(".team-grid .member")).toHaveCount(4);
+  });
+});
+
+test.describe("Menu sur téléphone", () => {
+  test("s'ouvre et se ferme", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "menu réservé aux petits écrans");
+    await page.goto("index.html");
+    const bouton = page.locator(".menu-toggle");
+    await bouton.click();
+    await expect(bouton).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#menu")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(bouton).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
+test.describe("Formulaire de contact", () => {
+  const SUPABASE = "https://projet-test.supabase.co";
+
+  async function configurer(page: Page) {
+    await page.locator("#contact-form").evaluate((f, url) => {
+      (f as HTMLFormElement).dataset.supabaseUrl = url;
+      (f as HTMLFormElement).dataset.supabaseCle = "cle-publique-de-test";
+    }, SUPABASE);
+  }
+
+  async function remplir(page: Page) {
+    await page.getByLabel("Nom et prénom").fill("Awa Ouédraogo");
+    await page.getByLabel("Téléphone ou e-mail").fill("awa@example.org");
+    await page.getByLabel("Message").fill("Bonjour, je souhaite être prévenue.");
+    await page.locator("input[name=consentement]").check();
+  }
+
+  test("l'objet est présélectionné depuis le lien", async ({ page }) => {
+    await page.goto("contact.html?objet=entreprise");
+    await expect(page.locator("#objet")).toHaveValue("entreprise");
+  });
+
+  test("signale les champs manquants", async ({ page }) => {
+    await page.goto("contact.html");
+    await page.getByRole("button", { name: "Envoyer le message" }).click();
+    await expect(page.locator("#form-error")).toContainText("nom");
+    await page.getByLabel("Nom et prénom").fill("Awa Ouédraogo");
+    await page.getByLabel("Téléphone ou e-mail").fill("abc");
+    await page.getByRole("button", { name: "Envoyer le message" }).click();
+    await expect(page.locator("#form-error")).toContainText("téléphone");
+    await page.getByLabel("Téléphone ou e-mail").fill("70 00 00 00");
+    await page.getByRole("button", { name: "Envoyer le message" }).click();
+    await expect(page.locator("#form-error")).toContainText("Cochez");
+  });
+
+  test("enregistre la demande dans la base de données", async ({ page }) => {
+    let requete: { headers: Record<string, string>; corps: Record<string, unknown> } | undefined;
+    await page.route(`${SUPABASE}/rest/v1/demandes`, async (route) => {
+      requete = { headers: route.request().headers(), corps: route.request().postDataJSON() };
+      await route.fulfill({ status: 201, body: "" });
+    });
+    await page.goto("contact.html?objet=formation");
+    await configurer(page);
+    await remplir(page);
+    await page.getByRole("button", { name: "Envoyer le message" }).click();
+    await expect(page.locator("#form-success")).toContainText("bien enregistrée");
+    expect(requete?.headers["apikey"]).toBe("cle-publique-de-test");
+    expect(requete?.corps).toMatchObject({
+      nom: "Awa Ouédraogo", contact: "awa@example.org", objet: "formation", consentement: true,
+      page_origine: "contact.html?objet=formation",
+    });
+    await expect(page.getByLabel("Nom et prénom")).toHaveValue("");
+  });
+
+  test("affiche le refus de la base en cas d'envois répétés", async ({ page }) => {
+    await page.route(`${SUPABASE}/rest/v1/demandes`, (route) =>
+      route.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ code: "P0001", message: "Trop de demandes envoyées récemment depuis ce contact." }) }));
+    await page.goto("contact.html");
+    await configurer(page);
+    await remplir(page);
+    await page.getByRole("button", { name: "Envoyer le message" }).click();
+    await expect(page.locator("#form-error")).toContainText("Trop de demandes");
+  });
+
+  test("n'envoie rien quand un robot remplit le champ piège", async ({ page }) => {
+    let appels = 0;
+    await page.route(`${SUPABASE}/rest/v1/demandes`, (route) => { appels++; return route.fulfill({ status: 201, body: "" }); });
+    await page.goto("contact.html");
+    await configurer(page);
+    await remplir(page);
+    await page.locator("input[name=site_web]").fill("http://spam.example", { force: true });
+    await page.getByRole("button", { name: "Envoyer le message" }).click();
+    await expect(page.locator("#form-success")).toBeVisible();
+    expect(appels).toBe(0);
+  });
+});

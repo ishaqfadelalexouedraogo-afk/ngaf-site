@@ -197,3 +197,32 @@ test.describe("Formulaire de contact", () => {
     expect(appels).toBe(0);
   });
 });
+
+test.describe("Navigation sans rechargement", () => {
+  test("les onglets changent de page sans recharger le site", async ({ page, isMobile }) => {
+    const problemes = surveiller(page);
+    await page.goto("index.html");
+    const marqueur = await page.evaluate(() => ((window as unknown as { marqueur: number }).marqueur = Math.random()));
+    const ouvrirMenu = async () => { if (isMobile) await page.click(".menu-toggle"); };
+    await ouvrirMenu();
+    await page.locator('#menu a[href="formations.html"]').click();
+    await expect(page.locator("h1")).toContainText("pas à pas");
+    await expect(page).toHaveURL(/formations\.html$/);
+    await expect(page.locator('#menu a[aria-current="page"]')).toHaveText("Formations");
+    // la même page JavaScript continue : aucun rechargement complet
+    expect(await page.evaluate(() => (window as unknown as { marqueur?: number }).marqueur)).toBe(marqueur);
+    // retour à l'accueil : l'animation redémarre une seule fois, sans reste de la visite précédente
+    await page.locator("a.brand").click();
+    await expect(page.locator("h1")).toContainText("Votre partenaire");
+    await expect(page.locator(".hero-particles")).toHaveCount(1);
+    await ouvrirMenu();
+    await page.locator('#menu a[href="contact.html"]').click();
+    await expect(page.locator("h1")).toContainText("Parlons de votre projet");
+    await expect(page.locator(".pin-spacer")).toHaveCount(0);
+    await page.getByRole("button", { name: "Envoyer le message" }).click();
+    await expect(page.locator("#form-error")).toContainText("nom");
+    await page.goBack();
+    await expect(page.locator("h1")).toContainText("Votre partenaire");
+    expect(problemes).toEqual([]);
+  });
+});

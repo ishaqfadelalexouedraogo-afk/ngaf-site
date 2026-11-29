@@ -8,7 +8,7 @@ const { actif } = Astro.props;
 const courant = (href: string) => (href === actif ? "page" : undefined);
 ---
 <a class="skip-link" href="#contenu">Aller au contenu</a>
-<header class="site-header">
+<header class="site-header" transition:animate="none">
   <div class="topbar">
     <div class="container topbar-inner">
       <nav aria-label="Liens rapides">

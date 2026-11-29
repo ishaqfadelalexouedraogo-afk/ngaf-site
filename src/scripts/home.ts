@@ -5,7 +5,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // L'Afrique en particules : le continent se compose au chargement, puis son contour
 // se dessine ; le Burkina Faso et la Côte d'Ivoire sont mis en avant. Les particules
 // s'écartent au passage de la souris et se dispersent en étoiles au défilement.
-(() => {
+//
+// Le site navigue sans recharger la page (Astro ClientRouter) : l'animation démarre à chaque
+// arrivée sur l'accueil (« astro:page-load ») et s'arrête proprement avant de le quitter.
+gsap.registerPlugin(ScrollTrigger);
+const nettoyages: Array<() => void> = [];
+
+function demarrer(): void {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hero = document.querySelector<HTMLElement>(".hero");
   const figure = hero?.querySelector<HTMLElement>(".hero-figure");
@@ -33,7 +39,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
   hero.classList.add("has-particles");
 
   // Les calculs lourds attendent que la page soit affichée et interactive.
+  let detruit = false;
   const lancer = (): void => {
+    if (detruit) return;
     // ---------- Échantillonnage du continent ----------
     const off = document.createElement("canvas");
     off.width = VB.w; off.height = VB.h;
@@ -167,7 +175,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
     let running = true, derniereImage = 0, agitation = 1, fige = false, visible = true;
     // Sur petit appareil, la carte au repos est figée : plus aucun calcul, le flottement passe par la carte graphique (CSS)
     const reveil = (): void => {
-      if (!fige) return;
+      if (!fige || detruit) return;
       fige = false;
       canvas.classList.remove("is-idle");
       if (visible) { running = true; requestAnimationFrame(frame); }
@@ -315,21 +323,25 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
       ctx.globalAlpha = 1;
       if (modeste && !actif && lines >= 1) { fige = true; running = false; canvas.classList.add("is-idle"); }
     }
-    new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver(([e]) => {
       visible = !!e?.isIntersecting;
-      const was = running; running = visible && !fige;
+      const was = running; running = visible && !fige && !detruit;
       if (running && !was) requestAnimationFrame(frame);
-    }).observe(hero);
+    });
+    io.observe(hero);
     requestAnimationFrame(frame);
+    nettoyages.push(() => { running = false; observateur.disconnect(); io.disconnect(); });
   };
+  nettoyages.push(() => { detruit = true; });
 
   if ("requestIdleCallback" in window) window.requestIdleCallback(lancer, { timeout: 500 });
   else setTimeout(lancer, 60);
 
   // ---------- Défilement (GSAP + ScrollTrigger) ----------
-  gsap.registerPlugin(ScrollTrigger);
-  const headerH = () => document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 0;
+  // tout ce que crée GSAP est rangé dans une « portée » annulable d'un coup en quittant la page
   const mm = gsap.matchMedia();
+  const portee = gsap.context(() => {
+  const headerH = () => document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 0;
 
   mm.add("(min-width: 901px)", () => {
     // le bandeau reste en place pendant que le titre s'écarte et que le continent se disperse
@@ -404,5 +416,17 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
   }
 
   // les polices et la carte modifient la mise en page : on recalcule
-  window.addEventListener("load", () => ScrollTrigger.refresh());
-})();
+  });
+  nettoyages.push(() => { mm.revert(); portee.revert(); });
+
+  // les polices et images modifient la mise en page : on recalcule les déclencheurs
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  if (document.readyState !== "complete") window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+}
+
+document.addEventListener("astro:page-load", () => {
+  if (document.querySelector(".hero")) demarrer();
+});
+document.addEventListener("astro:before-swap", () => {
+  nettoyages.splice(0).forEach((arreter) => arreter());
+});

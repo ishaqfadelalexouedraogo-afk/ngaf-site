@@ -2,6 +2,8 @@
 // quand elle est configurée, sinon ouvre la messagerie ou WhatsApp avec le message prérempli.
 import { qs } from "../lib/dom";
 
+// Relancé à chaque arrivée sur la page Contact (navigation sans rechargement)
+document.addEventListener("astro:page-load", () => {
 const form = qs<HTMLFormElement>("#contact-form");
 if (form) {
   const erreur = qs<HTMLElement>("#form-error", form)!;
@@ -86,3 +88,4 @@ if (form) {
     }
   });
 }
+});

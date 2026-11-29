@@ -126,6 +126,12 @@ NGAF n'a pas encore d'agrément de l'AMF-UMOA. Le site ne doit donc jamais :
 
 Le service « Mise en relation » reste affiché « Bientôt » jusqu'à l'obtention des agréments et l'avis d'un juriste.
 
+## Fluidité
+
+- Les pages liées sont préchargées dès que leur lien apparaît à l'écran, ou à l'ouverture du menu sur téléphone. Chrome et Edge préparent même la page suivante au survol : au clic, elle s'affiche presque instantanément.
+- La carte animée de l'accueil ne recalcule ses particules que lorsqu'elle bouge : au chargement, au défilement ou au passage de la souris. Au repos, elle réutilise une image déjà dessinée.
+- Sur téléphone et sur les petits ordinateurs : moins de particules, 30 images par seconde, et la carte est figée une fois assemblée (le léger flottement passe alors par la carte graphique).
+
 ## Animations et accessibilité
 
 Les animations de l'accueil se coupent automatiquement pour les visiteurs qui ont activé « Réduire les animations » : la carte s'affiche alors fixe. Elle s'affiche aussi sans JavaScript.

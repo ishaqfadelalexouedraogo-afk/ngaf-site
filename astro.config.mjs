@@ -10,6 +10,9 @@ export default defineConfig({
   // Pages en « a-propos.html » : mêmes adresses que la version précédente du site
   build: { format: "file", assets: "assets", inlineStylesheets: "never" },
   trailingSlash: "ignore",
+  // Les pages liées sont téléchargées dès que leur lien apparaît à l'écran (quelques Ko chacune) :
+  // au clic, la page est déjà là et s'affiche presque instantanément, y compris sur téléphone
+  prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
   compressHTML: true,
   devToolbar: { enabled: false },
   integrations: [relativeAssets()],

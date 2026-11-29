@@ -85,6 +85,12 @@ test.describe("Accueil", () => {
     await expect(page.locator(".hero")).toHaveClass(/has-particles/);
   });
 
+  test("sur téléphone, la carte se fige une fois assemblée (aucun calcul au repos)", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "mode économe réservé aux petits appareils");
+    await page.goto("index.html");
+    await expect(page.locator(".hero-particles")).toHaveClass(/is-idle/, { timeout: 10_000 });
+  });
+
   test("sans animations, la carte fixe s'affiche", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("index.html");

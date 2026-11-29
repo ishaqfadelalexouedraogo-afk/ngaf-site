@@ -524,3 +524,28 @@ p { margin: 0; }
 .guide blockquote { margin: 32px 0 0; border-left: 3px solid var(--gold); background: #FAF5EA; padding: 16px 20px; font-size: 15.5px; color: var(--ink); }
 .guide blockquote p { margin: 0; }
 .events { display: grid; gap: 20px; }
+
+/* =================== Animations des pages (version 2.1) =================== */
+@keyframes monter { from { opacity: 0; transform: translateY(18px); } }
+@keyframes orbite { to { transform: rotate(360deg); } }
+.page-hero::before {
+  content: ""; position: absolute; width: 760px; height: 760px; right: -260px; top: -280px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0 110deg, rgba(217,182,114,.08) 140deg, rgba(246,226,178,.85) 178deg, transparent 180deg 290deg, rgba(217,182,114,.08) 320deg, rgba(246,226,178,.85) 358deg, transparent 360deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px) 100%, transparent 100%);
+          mask: radial-gradient(circle closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px) 100%, transparent 100%);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero .breadcrumb, .page-hero h1, .page-hero .page-lead, .page-hero .hero-cta, .page-hero .error-code { animation: monter .8s cubic-bezier(.2,.7,.2,1) both; }
+  .page-hero h1 { animation-delay: .06s; }
+  .page-hero .page-lead { animation-delay: .14s; }
+  .page-hero .hero-cta { animation-delay: .22s; }
+  .page-hero::before { opacity: 1; animation: orbite 12s linear infinite; }
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 70ms); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+}
+@media (max-width: 720px) { .page-hero::before, .page-hero::after { width: 460px; height: 460px; right: -220px; top: -200px; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+@keyframes flotter { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: no-preference) { .hero-particles.is-idle { animation: flotter 10s ease-in-out infinite; will-change: transform; } }

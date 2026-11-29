@@ -44,6 +44,8 @@ const image = new URL("og-image.png", base).href;
     <link rel="manifest" href="site.webmanifest" />
     <link rel="preload" href={soraUrl} as="font" type="font/woff2" crossorigin />
     {donneesStructurees && <script is:inline type="application/ld+json" set:html={JSON.stringify(donneesStructurees)} />}
+    <!-- Chrome et Edge préparent la page suivante en arrière-plan au survol d'un lien -->
+    <script is:inline type="speculationrules">{"prerender":[{"source":"document","where":{"and":[{"href_matches":"*.html"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
     <slot name="head" />
   </head>
   <body>

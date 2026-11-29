@@ -21,212 +21,310 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 
-  // ---------- Échantillonnage du continent ----------
+  // ---------- Réglages selon l'appareil ----------
   const VB = { x: -20, y: -10, w: 740, h: 750 };
   const mobile = window.matchMedia("(max-width: 720px)").matches;
-  const STEP = mobile ? 6.5 : 5;
-  const off = document.createElement("canvas");
-  off.width = VB.w; off.height = VB.h;
-  const octx = off.getContext("2d", { willReadFrequently: true })!;
-  octx.translate(-VB.x, -VB.y);
-  const fill = (sel: string, color: string) => svg.querySelectorAll(sel).forEach((p) => { octx.fillStyle = color; octx.fill(new Path2D(p.getAttribute("d") ?? "")); });
-  fill("path.land", "#0000ff");
-  fill("path.uemoa", "#ff0000");
-  fill("path.uemoa.bf", "#00ff00");
-  fill("path.uemoa.ci", "#ff00ff");
-  const img = octx.getImageData(0, 0, VB.w, VB.h).data;
+  const modeste = mobile || (navigator.hardwareConcurrency ?? 8) <= 4;
+  const STEP = mobile ? 7.5 : modeste ? 6 : 5;          // écart entre particules : moins de particules sur petit appareil
+  const IMAGE_MS = modeste ? 1000 / 30 : 0;               // 30 images par seconde suffisent sur petit appareil
 
-  const hx: number[] = [], hy: number[] = [], kind: number[] = [];
-  for (let y = 0; y < VB.h; y += STEP) {
-    for (let x = 0; x < VB.w; x += STEP) {
-      const sx = Math.min(VB.w - 1, Math.round(x + (rand() - 0.5) * STEP * 0.9));
-      const sy = Math.min(VB.h - 1, Math.round(y + (rand() - 0.5) * STEP * 0.9));
-      const i = (sy * VB.w + sx) * 4;
-      if (img[i + 3] < 200) continue;
-      hx.push(sx); hy.push(sy);
-      // 0 continent, 1 autres pays de l'UEMOA, 2 Burkina Faso, 3 Côte d'Ivoire
-      const r = img[i], gg = img[i + 1], b = img[i + 2];
-      kind.push(gg > 128 ? 2 : r > 128 && b > 128 ? 3 : r > 128 ? 1 : 0);
-    }
-  }
-  const N = hx.length;
-  const STARS = mobile ? 70 : 160;
-  const T = N + STARS;
-  const pz = new Float32Array(T);
-  const ox = new Float32Array(T), oy = new Float32Array(T), vx = new Float32Array(T), vy = new Float32Array(T);
-  const dirx = new Float32Array(T), diry = new Float32Array(T), dist = new Float32Array(T);
-  const delay = new Float32Array(T), phase = new Float32Array(T), sx0 = new Float32Array(T), sy0 = new Float32Array(T);
-  for (let i = 0; i < T; i++) {
-    pz[i] = rand() * 2 - 1;
-    const a = rand() * Math.PI * 2;
-    dirx[i] = Math.cos(a); diry[i] = Math.sin(a);
-    dist[i] = 180 + rand() * 720;
-    delay[i] = rand() * 0.55;
-    phase[i] = rand() * Math.PI * 2;
-    sx0[i] = rand(); sy0[i] = rand();
-  }
-  // centres du Burkina Faso et de la Côte d'Ivoire (pour les halos)
-  const centre = (k: number): [number, number] => { let x = 0, y = 0, n = 0; for (let i = 0; i < N; i++) if (kind[i] === k) { x += hx[i]; y += hy[i]; n++; } return [x / (n || 1), y / (n || 1)]; };
-  const [bfx, bfy] = centre(2), [cix, ciy] = centre(3);
-  // tracés vectoriels pour les contours nets
-  const shapes = (sel: string) => [...svg.querySelectorAll(sel)].map((p) => new Path2D(p.getAttribute("d") ?? ""));
-  const allPaths = shapes("path.land, path.uemoa"), bfPath = shapes("path.uemoa.bf"), ciPath = shapes("path.uemoa.ci"), uemoaPaths = shapes("path.uemoa");
-
-  // ---------- Toile ----------
-  const canvas = document.createElement("canvas");
-  canvas.className = "hero-particles";
-  canvas.setAttribute("aria-hidden", "true");
-  hero.prepend(canvas);
+  // Le dispersement est piloté par le défilement (GSAP, plus bas) ; l'état est partagé.
+  const state: { p: number; reveil: () => void } = { p: 0, reveil: () => {} };
   hero.classList.add("has-particles");
-  const ctx = canvas.getContext("2d")!;
-  let W = 0, H = 0, dpr = 1, scale = 1, mx = 0, my = 0;
 
-  const layout = (): void => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = hero.clientWidth; H = hero.clientHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const hr = hero.getBoundingClientRect(), sr = svg.getBoundingClientRect();
-    scale = Math.min(sr.width / VB.w, sr.height / VB.h);
-    mx = sr.left - hr.left + (sr.width - VB.w * scale) / 2;
-    my = sr.top - hr.top + (sr.height - VB.h * scale) / 2;
-  };
-  layout();
-  new ResizeObserver(layout).observe(hero);
+  // Les calculs lourds attendent que la page soit affichée et interactive.
+  const lancer = (): void => {
+    // ---------- Échantillonnage du continent ----------
+    const off = document.createElement("canvas");
+    off.width = VB.w; off.height = VB.h;
+    const octx = off.getContext("2d", { willReadFrequently: true })!;
+    octx.translate(-VB.x, -VB.y);
+    const remplir = (sel: string, color: string) => svg.querySelectorAll(sel).forEach((p) => { octx.fillStyle = color; octx.fill(new Path2D(p.getAttribute("d") ?? "")); });
+    remplir("path.land", "#0000ff");
+    remplir("path.uemoa", "#ff0000");
+    remplir("path.uemoa.bf", "#00ff00");
+    remplir("path.uemoa.ci", "#ff00ff");
+    const img = octx.getImageData(0, 0, VB.w, VB.h).data;
 
-  // ---------- Souris ----------
-  let mouseX = -9999, mouseY = -9999;
-  hero.addEventListener("pointermove", (e) => {
-    const r = hero.getBoundingClientRect();
-    mouseX = e.clientX - r.left; mouseY = e.clientY - r.top;
-  });
-  hero.addEventListener("pointerleave", () => { mouseX = mouseY = -9999; });
-
-  // ---------- Rendu ----------
-  const state = { p: 0 };           // dispersion liée au défilement (0 → 1)
-  // continent, autres pays de l'UEMOA, Burkina Faso, Côte d'Ivoire
-  const COLORS = ["rgb(150,172,240)", "rgb(176,138,78)", "rgb(252,238,205)", "rgb(226,190,118)"];
-  const ALPHA = [0.5, 0.75, 1, 1];
-  const SIZE = [1.25, 1.4, 1.8, 1.7];
-  const start = performance.now();
-  const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
-  let running = true;
-
-  function frame(now: number): void {
-    if (!running) return;
-    const t = now - start;
-    const intro = Math.min(1, t / 2600);
-    const lines = Math.min(1, Math.max(0, (t - 1500) / 1400));   // les contours se dessinent après l'assemblage
-    const p = state.p;
-    const R = 80 * Math.max(scale, 0.6), R2 = R * R;
-    const float = Math.sin(t * 0.0006) * 4;                         // le continent flotte doucement
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-
-    // halos : Burkina Faso et Côte d'Ivoire
-    const halo = (x: number, y: number, rad: number, a: number) => {
-      const gx = mx + x * scale, gy = my + y * scale + float;
-      const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, rad * scale + 30);
-      g.addColorStop(0, `rgba(217,182,114,${a})`); g.addColorStop(1, "rgba(217,182,114,0)");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    };
-    const pulse = 0.6 + 0.4 * Math.sin(t * 0.0021);
-    halo(bfx, bfy, 120, 0.30 * pulse * (1 - p) * intro);
-    halo(cix, ciy, 110, 0.22 * (1.4 - pulse) * (1 - p) * intro);
-
-    // contours vectoriels (dans le repère de la carte)
-    if (lines > 0 && p < 1) {
-      const k = lines * (1 - p);
-      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * (mx - VB.x * scale), dpr * (my - VB.y * scale + float));
-      ctx.lineJoin = "round";
-      ctx.lineWidth = 0.9 / scale;
-      ctx.strokeStyle = `rgba(190,205,255,${0.22 * k})`;
-      allPaths.forEach((p2) => ctx.stroke(p2));
-      ctx.fillStyle = `rgba(184,144,80,${0.10 * k})`;
-      uemoaPaths.forEach((p2) => ctx.fill(p2));
-      ctx.fillStyle = `rgba(217,182,114,${0.30 * k})`;
-      ciPath.forEach((p2) => ctx.fill(p2));
-      ctx.fillStyle = `rgba(246,226,178,${0.36 * k})`;
-      bfPath.forEach((p2) => ctx.fill(p2));
-      ctx.lineWidth = 2 / scale;
-      ctx.strokeStyle = `rgba(217,182,114,${0.95 * k})`;
-      ciPath.forEach((p2) => ctx.stroke(p2));
-      ctx.strokeStyle = `rgba(250,236,200,${k})`;
-      bfPath.forEach((p2) => ctx.stroke(p2));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    for (let k = 0; k < 4; k++) {
-      ctx.fillStyle = COLORS[k];
-      const base = ALPHA[k], sz = SIZE[k];
-      for (let i = 0; i < N; i++) {
-        if (kind[i] !== k) continue;
-        let x = mx + hx[i] * scale + Math.sin(t * 0.0011 + phase[i]) * 0.7;
-        let y = my + hy[i] * scale + float + Math.cos(t * 0.0013 + phase[i]) * 0.7;
-        // assemblage au chargement
-        const a = easeOut(Math.min(1, Math.max(0, (intro - delay[i]) / (1 - delay[i] + 1e-6))));
-        if (a < 1) {
-          x = sx0[i] * W + (x - sx0[i] * W) * a;
-          y = sy0[i] * H + (y - sy0[i] * H) * a;
-        }
-        // dispersion au défilement
-        if (p > 0) { const d = dist[i] * p * p; x += dirx[i] * d; y += diry[i] * d - p * 60; }
-        // la souris écarte les particules, un ressort les ramène
-        const ddx = x + ox[i] - mouseX, ddy = y + oy[i] - mouseY, d2 = ddx * ddx + ddy * ddy;
-        if (d2 < R2) { const n = Math.sqrt(d2) || 1; const f = (1 - n / R) * 2.2; vx[i] += (ddx / n) * f; vy[i] += (ddy / n) * f; }
-        vx[i] = (vx[i] - ox[i] * 0.06) * 0.86; vy[i] = (vy[i] - oy[i] * 0.06) * 0.86;
-        ox[i] += vx[i]; oy[i] += vy[i];
-        const twinkle = 0.75 + 0.25 * Math.sin(t * 0.002 + phase[i] * 3);
-        const size = sz * (0.85 + scale * 0.5) * (1 + p * 0.8) * (0.8 + 0.2 * (pz[i] + 1));
-        ctx.globalAlpha = base * twinkle * (1 - p * 0.55) * (0.25 + 0.75 * a);
-        ctx.fillRect(x + ox[i], y + oy[i], size, size);
+    const hx: number[] = [], hy: number[] = [], kind: number[] = [];
+    for (let y = 0; y < VB.h; y += STEP) {
+      for (let x = 0; x < VB.w; x += STEP) {
+        const sx = Math.min(VB.w - 1, Math.round(x + (rand() - 0.5) * STEP * 0.9));
+        const sy = Math.min(VB.h - 1, Math.round(y + (rand() - 0.5) * STEP * 0.9));
+        const i = (sy * VB.w + sx) * 4;
+        if (img[i + 3] < 200) continue;
+        hx.push(sx); hy.push(sy);
+        // 0 continent, 1 autres pays de l'UEMOA, 2 Burkina Faso, 3 Côte d'Ivoire
+        const r = img[i], gg = img[i + 1], b = img[i + 2];
+        kind.push(gg > 128 ? 2 : r > 128 && b > 128 ? 3 : r > 128 ? 1 : 0);
       }
     }
-    // repère de la BRVM (Abidjan), comme dans la légende
+    // particules regroupées par couleur : une seule couleur à régler par groupe
+    const ordre = [...hx.keys()].sort((a, b) => kind[a] - kind[b]);
+    const N = ordre.length;
+    const STARS = mobile ? 60 : 140;
+    const T = N + STARS;
+    const px = new Float32Array(N), py = new Float32Array(N), k8 = new Uint8Array(N);
+    ordre.forEach((src, i) => { px[i] = hx[src]; py[i] = hy[src]; k8[i] = kind[src]; });
+    const pz = new Float32Array(T);
+    const ox = new Float32Array(T), oy = new Float32Array(T), vx = new Float32Array(T), vy = new Float32Array(T);
+    const dirx = new Float32Array(T), diry = new Float32Array(T), dist = new Float32Array(T);
+    const delay = new Float32Array(T), phase = new Float32Array(T), sx0 = new Float32Array(T), sy0 = new Float32Array(T);
+    for (let i = 0; i < T; i++) {
+      pz[i] = rand() * 2 - 1;
+      const a = rand() * Math.PI * 2;
+      dirx[i] = Math.cos(a); diry[i] = Math.sin(a);
+      dist[i] = 180 + rand() * 720;
+      delay[i] = rand() * 0.55;
+      phase[i] = rand() * Math.PI * 2;
+      sx0[i] = rand(); sy0[i] = rand();
+    }
+    const centre = (k: number): [number, number] => { let x = 0, y = 0, n = 0; for (let i = 0; i < N; i++) if (k8[i] === k) { x += px[i]; y += py[i]; n++; } return [x / (n || 1), y / (n || 1)]; };
+    const [bfx, bfy] = centre(2), [cix, ciy] = centre(3);
+    const debutGroupe = [0, 1, 2, 3, 4].map((k) => { const i = k8.findIndex((v) => v >= k); return i === -1 ? N : i; });
+    const formes = (sel: string) => [...svg.querySelectorAll(sel)].map((p) => new Path2D(p.getAttribute("d") ?? ""));
+    const tousPays = formes("path.land, path.uemoa"), bfForme = formes("path.uemoa.bf"), ciForme = formes("path.uemoa.ci"), uemoaFormes = formes("path.uemoa");
+
+    // ---------- Toile et couches précalculées ----------
+    const canvas = document.createElement("canvas");
+    canvas.className = "hero-particles";
+    canvas.setAttribute("aria-hidden", "true");
+    hero.prepend(canvas);
+    const ctx = canvas.getContext("2d")!;
+    const nouvelleCouche = () => document.createElement("canvas");
+    const contours = nouvelleCouche();   // frontières et pays mis en avant, dessinés une fois
+    const repos = nouvelleCouche();      // particules au repos, dessinées une fois
+    const halo = nouvelleCouche();       // halo doré réutilisable
+    halo.width = halo.height = 128;
     {
-      const ax = mx + 160 * scale, ay = my + 337 * scale + float;
-      const ring = (t / 2200) % 1;
-      ctx.strokeStyle = "#fff";
-      ctx.globalAlpha = intro * (1 - p); ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.arc(ax, ay, 5.5, 0, Math.PI * 2); ctx.stroke();
-      ctx.globalAlpha = intro * (1 - p) * (1 - ring); ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(ax, ay, 6 + 16 * ring, 0, Math.PI * 2); ctx.stroke();
+      const h = halo.getContext("2d")!;
+      const g = h.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, "rgba(217,182,114,1)"); g.addColorStop(1, "rgba(217,182,114,0)");
+      h.fillStyle = g; h.fillRect(0, 0, 128, 128);
     }
-    // étiquettes reliées par un trait fin : Burkina Faso et Côte d'Ivoire
-    if (lines > 0 && p < 0.6 && W > 720) {
-      const k = lines * (1 - p / 0.6);
-      const callout = (x: number, y: number, lx: number, ly: number, text: string, color: string) => {
-        const ax = mx + x * scale, ay = my + y * scale + float;
-        const bx = mx + lx * scale, by = my + ly * scale + float;
-        ctx.globalAlpha = k;
-        ctx.strokeStyle = color; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(bx + (lx < x ? -14 : 14), by); ctx.stroke();
-        ctx.beginPath(); ctx.arc(ax, ay, 2.5, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
-        ctx.font = "500 14px Sora, system-ui, sans-serif";
-        ctx.textBaseline = "middle"; ctx.textAlign = lx < x ? "right" : "left";
-        const tx = bx + (lx < x ? -20 : 20);
-        ctx.lineWidth = 4; ctx.strokeStyle = "rgba(3,13,39,0.85)"; ctx.strokeText(text, tx, by);
-        ctx.fillStyle = color; ctx.fillText(text, tx, by);
+    let W = 0, H = 0, dpr = 1, scale = 1, mx = 0, my = 0, reposAJour = false;
+
+    // continent, autres pays de l'UEMOA, Burkina Faso, Côte d'Ivoire
+    const COLORS = ["rgb(150,172,240)", "rgb(176,138,78)", "rgb(252,238,205)", "rgb(226,190,118)"];
+    const ALPHA = [0.5, 0.75, 1, 1];
+    const SIZE = [1.25, 1.4, 1.8, 1.7];
+    const taille = (i: number) => SIZE[k8[i]] * (0.85 + scale * 0.5) * (0.8 + 0.2 * (pz[i] + 1));
+
+    const dessinerContours = () => {
+      contours.width = W * dpr; contours.height = H * dpr;
+      const c = contours.getContext("2d")!;
+      c.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * (mx - VB.x * scale), dpr * (my - VB.y * scale));
+      c.lineJoin = "round";
+      c.lineWidth = 0.9 / scale; c.strokeStyle = "rgba(190,205,255,0.22)";
+      tousPays.forEach((f) => c.stroke(f));
+      c.fillStyle = "rgba(184,144,80,0.10)"; uemoaFormes.forEach((f) => c.fill(f));
+      c.fillStyle = "rgba(217,182,114,0.30)"; ciForme.forEach((f) => c.fill(f));
+      c.fillStyle = "rgba(246,226,178,0.36)"; bfForme.forEach((f) => c.fill(f));
+      c.lineWidth = 2 / scale;
+      c.strokeStyle = "rgba(217,182,114,0.95)"; ciForme.forEach((f) => c.stroke(f));
+      c.strokeStyle = "rgba(250,236,200,1)"; bfForme.forEach((f) => c.stroke(f));
+    };
+    const dessinerRepos = () => {
+      repos.width = W * dpr; repos.height = H * dpr;
+      const c = repos.getContext("2d")!;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (let k = 0; k < 4; k++) {
+        c.fillStyle = COLORS[k]; c.globalAlpha = ALPHA[k] * 0.875;
+        for (let i = debutGroupe[k]; i < debutGroupe[k + 1]; i++) { const s = taille(i); c.fillRect(mx + px[i] * scale, my + py[i] * scale, s, s); }
+      }
+      reposAJour = true;
+    };
+    const layout = (): void => {
+      dpr = Math.min(window.devicePixelRatio || 1, modeste ? 1.5 : 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      const hr = hero.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+      scale = Math.min(sr.width / VB.w, sr.height / VB.h);
+      mx = sr.left - hr.left + (sr.width - VB.w * scale) / 2;
+      my = sr.top - hr.top + (sr.height - VB.h * scale) / 2;
+      dessinerContours();
+      reposAJour = false;
+    };
+    layout();
+    const observateur = new ResizeObserver(layout);
+    observateur.observe(hero);
+    observateur.observe(svg);
+    document.fonts?.ready.then(layout);
+
+    // ---------- Souris ----------
+    let mouseX = -9999, mouseY = -9999, dernierMouvement = -1e9;
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      mouseX = e.clientX - r.left; mouseY = e.clientY - r.top;
+      dernierMouvement = performance.now();
+      reveil();
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => { mouseX = mouseY = -9999; });
+
+    // ---------- Rendu ----------
+    const start = performance.now();
+    const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+    let running = true, derniereImage = 0, agitation = 1, fige = false, visible = true;
+    // Sur petit appareil, la carte au repos est figée : plus aucun calcul, le flottement passe par la carte graphique (CSS)
+    const reveil = (): void => {
+      if (!fige) return;
+      fige = false;
+      canvas.classList.remove("is-idle");
+      if (visible) { running = true; requestAnimationFrame(frame); }
+    };
+    state.reveil = reveil;
+
+    function frame(now: number): void {
+      if (!running) return;
+      requestAnimationFrame(frame);
+      if (IMAGE_MS && now - derniereImage < IMAGE_MS - 1) return;
+      derniereImage = now;
+
+      const t = now - start;
+      const intro = Math.min(1, t / 2600);
+      const lines = Math.min(1, Math.max(0, (t - 1500) / 1400));   // les contours apparaissent après l'assemblage
+      const p = state.p;
+      const float = Math.sin(t * 0.0006) * 4;                         // le continent flotte doucement
+      // calcul complet seulement quand quelque chose bouge ; sinon on recopie l'image au repos
+      const actif = intro < 1 || p > 0.001 || now - dernierMouvement < 1500 || agitation > 0.05;
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // halos : Burkina Faso et Côte d'Ivoire
+      const pulse = 0.6 + 0.4 * Math.sin(t * 0.0021);
+      const dessinerHalo = (x: number, y: number, rayon: number, a: number) => {
+        if (a <= 0.005) return;
+        const r = rayon * scale + 30;
+        ctx.globalAlpha = a;
+        ctx.drawImage(halo, mx + x * scale - r, my + y * scale + float - r, r * 2, r * 2);
       };
-      callout(bfx, bfy, bfx + 70, bfy - 150, "Burkina Faso", "rgb(252,238,205)");
-      callout(cix, ciy + 8, cix - 20, ciy + 120, "Côte d'Ivoire", "rgb(232,200,135)");
-      ctx.globalAlpha = 1; ctx.textAlign = "left";
+      dessinerHalo(bfx, bfy, 120, 0.30 * pulse * (1 - p) * intro);
+      dessinerHalo(cix, ciy, 110, 0.22 * (1.4 - pulse) * (1 - p) * intro);
+
+      // contours (couche précalculée)
+      if (lines > 0 && p < 1) {
+        ctx.globalAlpha = lines * (1 - p);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.drawImage(contours, 0, float * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      if (actif) {
+        reposAJour = reposAJour && intro >= 1;
+        const R = 80 * Math.max(scale, 0.6), R2 = R * R;
+        let energie = 0;
+        for (let k = 0; k < 4; k++) {
+          ctx.fillStyle = COLORS[k];
+          const base = ALPHA[k];
+          let alphaCourant = -1;
+          for (let i = debutGroupe[k]; i < debutGroupe[k + 1]; i++) {
+            let x = mx + px[i] * scale;
+            let y = my + py[i] * scale + float;
+            // assemblage au chargement
+            const a = intro < 1 ? easeOut(Math.min(1, Math.max(0, (intro - delay[i]) / (1 - delay[i] + 1e-6)))) : 1;
+            if (a < 1) { x = sx0[i] * W + (x - sx0[i] * W) * a; y = sy0[i] * H + (y - sy0[i] * H) * a; }
+            // dispersion au défilement
+            if (p > 0) { const d = dist[i] * p * p; x += dirx[i] * d; y += diry[i] * d - p * 60; }
+            // la souris écarte les particules, un ressort les ramène
+            const ddx = x + ox[i] - mouseX, ddy = y + oy[i] - mouseY, d2 = ddx * ddx + ddy * ddy;
+            if (d2 < R2) { const n = Math.sqrt(d2) || 1; const f = (1 - n / R) * 2.2; vx[i] += (ddx / n) * f; vy[i] += (ddy / n) * f; }
+            if (vx[i] !== 0 || ox[i] !== 0 || vy[i] !== 0 || oy[i] !== 0) {
+              vx[i] = (vx[i] - ox[i] * 0.06) * 0.86; vy[i] = (vy[i] - oy[i] * 0.06) * 0.86;
+              ox[i] += vx[i]; oy[i] += vy[i];
+              const e = Math.abs(ox[i]) + Math.abs(oy[i]);
+              if (e < 0.01 && Math.abs(vx[i]) + Math.abs(vy[i]) < 0.01) { ox[i] = oy[i] = vx[i] = vy[i] = 0; } else energie += e;
+            }
+            // transparence arrondie : moins de changements d'état, beaucoup plus rapide
+            const alpha = Math.round(base * (1 - p * 0.55) * (0.25 + 0.75 * a) * 16) / 16;
+            if (alpha !== alphaCourant) { ctx.globalAlpha = alpha; alphaCourant = alpha; }
+            const s = taille(i) * (1 + p * 0.8);
+            ctx.fillRect(x + ox[i], y + oy[i], s, s);
+          }
+        }
+        agitation = energie / Math.max(1, N) * 50;
+      } else {
+        if (!reposAJour) dessinerRepos();
+        if (modeste && lines >= 1) {
+          // dernière image complète, sans flottement ni scintillement, puis arrêt de la boucle
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          dessinerHalo(bfx, bfy, 120, 0.24);
+          dessinerHalo(cix, ciy, 110, 0.18);
+          ctx.globalAlpha = 1;
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.drawImage(contours, 0, float * dpr);
+          ctx.drawImage(repos, 0, float * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        ctx.globalAlpha = 1;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.drawImage(repos, 0, float * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // scintillement : quelques particules s'illuminent à tour de rôle
+        const pas = 18, decalage = Math.floor(t / 90) % pas;
+        ctx.fillStyle = "rgb(255,248,230)";
+        for (let i = decalage; i < N; i += pas) {
+          const lueur = Math.sin(t * 0.004 + phase[i] * 3);
+          if (lueur < 0.55) continue;
+          ctx.globalAlpha = (lueur - 0.55) * 1.6;
+          const s = taille(i);
+          ctx.fillRect(mx + px[i] * scale, my + py[i] * scale + float, s, s);
+        }
+      }
+
+      // repère de la BRVM (Abidjan), comme dans la légende
+      {
+        const ax = mx + 160 * scale, ay = my + 337 * scale + float;
+        const ring = (t / 2200) % 1;
+        ctx.strokeStyle = "#fff";
+        ctx.globalAlpha = intro * (1 - p); ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(ax, ay, 5.5, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = intro * (1 - p) * (1 - ring); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(ax, ay, 6 + 16 * ring, 0, Math.PI * 2); ctx.stroke();
+      }
+      // étiquettes reliées par un trait fin : Burkina Faso et Côte d'Ivoire
+      if (lines > 0 && p < 0.6 && W > 720) {
+        const k = lines * (1 - p / 0.6);
+        const etiquette = (x: number, y: number, lx: number, ly: number, text: string, color: string) => {
+          const ax = mx + x * scale, ay = my + y * scale + float;
+          const bx = mx + lx * scale, by = my + ly * scale + float;
+          ctx.globalAlpha = k;
+          ctx.strokeStyle = color; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(bx + (lx < x ? -14 : 14), by); ctx.stroke();
+          ctx.beginPath(); ctx.arc(ax, ay, 2.5, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+          ctx.font = "500 14px Sora, system-ui, sans-serif";
+          ctx.textBaseline = "middle"; ctx.textAlign = lx < x ? "right" : "left";
+          const tx = bx + (lx < x ? -20 : 20);
+          ctx.lineWidth = 4; ctx.strokeStyle = "rgba(3,13,39,0.85)"; ctx.strokeText(text, tx, by);
+          ctx.fillStyle = color; ctx.fillText(text, tx, by);
+        };
+        etiquette(bfx, bfy, bfx + 70, bfy - 150, "Burkina Faso", "rgb(252,238,205)");
+        etiquette(cix, ciy + 8, cix - 20, ciy + 120, "Côte d'Ivoire", "rgb(232,200,135)");
+        ctx.textAlign = "left";
+      }
+      // étoiles de fond
+      ctx.fillStyle = "#fff";
+      for (let i = N; i < T; i++) {
+        ctx.globalAlpha = (0.15 + 0.35 * (0.5 + 0.5 * Math.sin(t * 0.0012 + phase[i]))) * intro;
+        const s = 1 + (pz[i] + 1) * 0.6;
+        ctx.fillRect(sx0[i] * W, (sy0[i] * H - p * 120 * (pz[i] + 1.5) + H) % H, s, s);
+      }
+      ctx.globalAlpha = 1;
+      if (modeste && !actif && lines >= 1) { fige = true; running = false; canvas.classList.add("is-idle"); }
     }
-    // étoiles de fond
-    ctx.fillStyle = "#fff";
-    for (let i = N; i < T; i++) {
-      ctx.globalAlpha = (0.15 + 0.35 * (0.5 + 0.5 * Math.sin(t * 0.0012 + phase[i]))) * intro;
-      const s = 1 + (pz[i] + 1) * 0.6;
-      ctx.fillRect(sx0[i] * W, (sy0[i] * H - p * 120 * (pz[i] + 1.5) + H) % H, s, s);
-    }
-    ctx.globalAlpha = 1;
+    new IntersectionObserver(([e]) => {
+      visible = !!e?.isIntersecting;
+      const was = running; running = visible && !fige;
+      if (running && !was) requestAnimationFrame(frame);
+    }).observe(hero);
     requestAnimationFrame(frame);
-  }
-  new IntersectionObserver(([e]) => {
-    const was = running; running = e.isIntersecting;
-    if (running && !was) requestAnimationFrame(frame);
-  }).observe(hero);
-  requestAnimationFrame(frame);
+  };
+
+  if ("requestIdleCallback" in window) window.requestIdleCallback(lancer, { timeout: 500 });
+  else setTimeout(lancer, 60);
 
   // ---------- Défilement (GSAP + ScrollTrigger) ----------
   gsap.registerPlugin(ScrollTrigger);
@@ -238,7 +336,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: hero, start: () => `top ${headerH()}px`, end: "+=85%", scrub: 0.7, pin: true,
-        anticipatePin: 1, invalidateOnRefresh: true, onUpdate: (s) => { state.p = s.progress; },
+        anticipatePin: 1, invalidateOnRefresh: true, onUpdate: (s) => { state.p = s.progress; state.reveil(); },
       },
     });
     // on anime le bloc de texte entier : ses enfants ont déjà leur propre animation d'apparition en CSS
@@ -247,7 +345,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
     return () => { state.p = 0; };
   });
   mm.add("(max-width: 900px)", () => {
-    ScrollTrigger.create({ trigger: hero, start: "top top", end: "bottom top", scrub: true, onUpdate: (s) => { state.p = s.progress * 0.7; } });
+    ScrollTrigger.create({ trigger: hero, start: "top top", end: "bottom top", scrub: true, onUpdate: (s) => { state.p = s.progress * 0.7; state.reveil(); } });
   });
 
   // ---------- Le parcours s'allume étape par étape ----------
@@ -306,5 +404,5 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
   }
 
   // les polices et la carte modifient la mise en page : on recalcule
-  window.addEventListener("load", () => { layout(); ScrollTrigger.refresh(); });
+  window.addEventListener("load", () => ScrollTrigger.refresh());
 })();

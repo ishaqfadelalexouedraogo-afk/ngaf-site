@@ -106,6 +106,16 @@ test.describe("Accueil", () => {
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
   });
 
+  test("la vitrine NextGen apparaît avec ses cartes", async ({ page }) => {
+    await page.goto("index.html");
+    const scene = page.locator(".vitrine-scene");
+    await scene.scrollIntoViewIfNeeded();
+    await expect(scene).toHaveClass(/est-visible/);
+    await expect(page.locator(".vitrine .verre")).toHaveCount(4);
+    await expect(page.locator(".verre-chiffre .verre-nombre")).toHaveText("8");
+    await expect(page.locator(".verre-equipe")).toContainText("14 associés fondateurs");
+  });
+
   test("sans animations, la carte fixe s'affiche", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("index.html");

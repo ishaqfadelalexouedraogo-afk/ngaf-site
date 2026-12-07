@@ -7,6 +7,7 @@ import PoleCard from "../components/PoleCard.astro";
 import EventCard from "../components/EventCard.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Illustration from "../components/illustrations/Illustration.astro";
+import Vitrine from "../components/Vitrine.astro";
 import { SITE } from "../config";
 import { enLettres, majuscule, parOrdre } from "../lib/format";
 
@@ -47,6 +48,8 @@ const donnees = {
       <HeroMap />
     </div>
   </section>
+
+  <Vitrine />
 
   <section class="section intro">
     <div class="container intro-grid">

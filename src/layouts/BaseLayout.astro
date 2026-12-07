@@ -33,6 +33,8 @@ const image = new URL("og-image.png", base).href;
     {!indexer && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonique} />
     <meta name="theme-color" content="#030D27" />
+    <!-- version anglaise : traduction automatique de cette page -->
+    <link rel="alternate" hreflang="fr" href={canonique} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content={SITE.nom} />

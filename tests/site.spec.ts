@@ -374,3 +374,18 @@ test.describe("Espace membre", () => {
     });
   });
 });
+
+test.describe("Version anglaise", () => {
+  test("chaque page propose sa traduction automatique en anglais", async ({ page }) => {
+    await page.goto("formations.html");
+    const lien = page.locator(".langue-en");
+    await expect(lien).toBeVisible();
+    const href = await lien.getAttribute("href");
+    const url = new URL(href!);
+    expect(url.hostname).toMatch(/\.translate\.goog$/);
+    expect(url.pathname).toMatch(/formations\.html$/);
+    expect(url.searchParams.get("_x_tr_sl")).toBe("fr");
+    expect(url.searchParams.get("_x_tr_tl")).toBe("en");
+    await expect(page.locator(".brand")).toHaveAttribute("translate", "no");
+  });
+});

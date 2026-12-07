@@ -2,10 +2,14 @@
 import { Image } from "astro:assets";
 import logo from "../assets/img/logo-ngaf.png";
 import { NAVIGATION, SITE } from "../config";
+import { lienTraduction } from "../lib/traduction";
 
 interface Props { actif?: string | undefined }
 const { actif } = Astro.props;
 const courant = (href: string) => (href === actif ? "page" : undefined);
+// adresse publique de la page en cours, traduite automatiquement en anglais
+const fichier = Astro.url.pathname.split("/").pop() || "index.html";
+const anglais = lienTraduction(new URL(fichier === "index.html" ? "" : fichier, Astro.site ?? "https://example.org/"));
 ---
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header" transition:animate="none">
@@ -14,6 +18,11 @@ const courant = (href: string) => (href === actif ? "page" : undefined);
       <nav aria-label="Liens rapides">
         <a href="agenda.html" aria-current={courant("agenda.html")}>Agenda</a>
         <a href="faq.html" aria-current={courant("faq.html")}>Questions fréquentes</a>
+        <span class="langues" translate="no">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+          <span class="langue-active" aria-current="true" lang="fr">FR</span>
+          <a class="langue-en" href={anglais} hreflang="en" lang="en" title="Read this page in English (automatic translation by Google)">EN<span class="sr-only"> – read this page in English (automatic translation)</span></a>
+        </span>
         <a class="lien-compte" href="connexion.html" aria-current={courant("connexion.html") ?? courant("espace.html")}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
           <span>Connexion</span>
@@ -23,7 +32,7 @@ const courant = (href: string) => (href === actif ? "page" : undefined);
     </div>
   </div>
   <div class="container nav">
-    <a class="brand" href="index.html" aria-label="NextGen Africa Finance, retour à l'accueil">
+    <a class="brand" translate="no" href="index.html" aria-label="NextGen Africa Finance, retour à l'accueil">
       <Image src={logo} alt="NextGen Africa Finance" height={66} densities={[1, 2]} format="webp" loading="eager" fetchpriority="high" />
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">

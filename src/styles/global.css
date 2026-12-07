@@ -737,3 +737,18 @@ p { margin: 0; }
   .compte-historique { grid-column: auto; grid-row: auto; }
 }
 @media (max-width: 720px) { .lien-compte span { display: inline; } }
+
+/* =================== Choix de la langue =================== */
+.langues { display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border-left: 1px solid rgba(255,255,255,.2); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.langues svg { width: 15px; height: 15px; color: rgba(255,255,255,.7); }
+.langue-active { color: var(--gold-light); }
+.topbar .langues a.langue-en { padding: 0; border: 0; color: rgba(255,255,255,.75); }
+.topbar .langues a.langue-en:hover { color: var(--white); text-decoration: underline; }
+.langues .langue-active + a::before { content: "|"; color: rgba(255,255,255,.3); margin-right: 8px; font-weight: 400; }
+@media (max-width: 720px) {
+  .topbar nav > a[href="agenda.html"], .topbar nav > a[href="faq.html"] { display: none; }
+  .topbar .langues { border-left: 0; padding-left: 0; }
+  .topbar-inner { justify-content: space-between; }
+  .topbar nav { width: 100%; justify-content: space-between; }
+  .topbar .lien-compte { border-left: 0; padding-right: 0; }
+}

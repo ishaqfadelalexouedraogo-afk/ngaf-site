@@ -106,14 +106,11 @@ test.describe("Accueil", () => {
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
   });
 
-  test("la vitrine NextGen apparaît avec ses cartes", async ({ page }) => {
+  test("le bandeau présente le filigrane et les cartes NextGen", async ({ page }) => {
     await page.goto("index.html");
-    const scene = page.locator(".vitrine-scene");
-    await scene.scrollIntoViewIfNeeded();
-    await expect(scene).toHaveClass(/est-visible/);
-    await expect(page.locator(".vitrine .verre")).toHaveCount(4);
-    await expect(page.locator(".verre-chiffre .verre-nombre")).toHaveText("8");
-    await expect(page.locator(".verre-equipe")).toContainText("14 associés fondateurs");
+    await expect(page.locator(".hero-filigrane")).toHaveText("NEXTGEN");
+    await expect(page.locator(".hero .verre-engagement")).toContainText("Aucun argent reçu");
+    await expect(page.locator(".hero .verre-engagement")).toBeVisible({ timeout: 8000 });
   });
 
   test("sans animations, la carte fixe s'affiche", async ({ page }) => {
@@ -238,7 +235,7 @@ test.describe("Navigation sans rechargement", () => {
     expect(await page.evaluate(() => (window as unknown as { marqueur?: number }).marqueur)).toBe(marqueur);
     // retour à l'accueil : l'animation redémarre une seule fois, sans reste de la visite précédente
     await page.locator("a.brand").click();
-    await expect(page.locator("h1")).toContainText("Votre partenaire");
+    await expect(page.locator("h1")).toContainText("Comprendre la bourse");
     await expect(page.locator(".hero-particles")).toHaveCount(1);
     await ouvrirMenu();
     await page.locator('#menu a[href="contact.html"]').click();
@@ -247,7 +244,7 @@ test.describe("Navigation sans rechargement", () => {
     await page.getByRole("button", { name: "Envoyer le message" }).click();
     await expect(page.locator("#form-error")).toContainText("nom");
     await page.goBack();
-    await expect(page.locator("h1")).toContainText("Votre partenaire");
+    await expect(page.locator("h1")).toContainText("Comprendre la bourse");
     expect(problemes).toEqual([]);
   });
 });

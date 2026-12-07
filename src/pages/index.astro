@@ -7,7 +7,6 @@ import PoleCard from "../components/PoleCard.astro";
 import EventCard from "../components/EventCard.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Illustration from "../components/illustrations/Illustration.astro";
-import Vitrine from "../components/Vitrine.astro";
 import { SITE } from "../config";
 import { enLettres, majuscule, parOrdre } from "../lib/format";
 
@@ -36,20 +35,34 @@ const donnees = {
   donneesStructurees={donnees}
 >
   <section class="hero">
+    <p class="hero-filigrane" aria-hidden="true">NEXTGEN</p>
     <div class="container hero-inner">
       <div class="hero-text">
-      <h1>Votre partenaire de confiance pour comprendre la bourse et investir en connaissance de cause</h1>
+      <h1>Comprendre la bourse <span>&amp; investir en connaissance de cause</span></h1>
       <p class="hero-lead">Formations à la bourse régionale, ateliers en entreprise et accompagnement financier des PME&nbsp;: nous rendons l'investissement lisible pour faire de l'épargne des Burkinabè un moteur pour les entreprises de la région.</p>
       <div class="hero-cta">
-        <a class="btn btn-gold btn-lg" href="contact.html?objet=formation">Être prévenu de la prochaine formation</a>
-        <a class="btn btn-line btn-lg" href="#services">Découvrir nos services</a>
+        <a class="pilule" href="contact.html?objet=formation">Être prévenu de la prochaine formation <span aria-hidden="true"></span></a>
+        <a class="pilule pilule-verre" href="#services">Découvrir nos services</a>
       </div>
       </div>
-      <HeroMap />
+      <HeroMap>
+        <div class="verre-sombre verre-associes">
+          <span class="verre-avatars" aria-hidden="true">{poles.slice(0, 4).map((p) => <span>{p.data.initiales}</span>)}</span>
+          <span><strong>{SITE.associes}</strong> associés fondateurs</span>
+        </div>
+        <div class="verre-sombre verre-engagement">
+          <svg class="verre-icone" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 4 40 10v12c0 11-7 18-16 22C15 40 8 33 8 22V10Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M16 24l6 6 11-12" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <span class="verre-tag">Notre engagement</span>
+            <p>Aucun argent reçu, aucune recommandation d'achat.</p>
+          </div>
+        </div>
+      </HeroMap>
     </div>
   </section>
-
-  <Vitrine />
 
   <section class="section intro">
     <div class="container intro-grid">

@@ -22,6 +22,7 @@ Les contenus sont dans `src/content/`. On peut les modifier directement sur GitH
 | `glossaire.json` | Le lexique de la page Ressources |
 | `services.json` | Les 6 services de la page d'accueil |
 | `guides/*.md` | Les guides de la page Ressources, en Markdown. Un nouveau fichier crée un nouveau guide. |
+| Photo d'un guide | Déposer la photo dans `src/assets/guides/` puis ajouter dans l'en-tête du guide : `photo:` avec `fichier`, `alt` (description) et `credit` (auteur). Elle remplace alors l'illustration. **Uniquement une photo dont vous avez les droits** : la vôtre, ou une photo avec autorisation écrite de son auteur. |
 
 Chaque fichier est vérifié avant publication (`src/content.config.ts`). En cas d'oubli d'un champ obligatoire, la publication s'arrête et GitHub indique le fichier et le champ en cause : le site en ligne n'est jamais cassé.
 

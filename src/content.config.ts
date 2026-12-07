@@ -87,6 +87,9 @@ const guides = defineCollection({
     legende: texte,
     // chiffres repères affichés en tête du guide (facultatif)
     reperes: z.array(z.object({ valeur: texte, libelle: texte })).optional(),
+    // photo réelle (facultative) : fichier déposé dans src/assets/guides/, avec son crédit.
+    // N'utiliser qu'une photo dont vous avez les droits (votre photo, ou autorisation écrite).
+    photo: z.object({ fichier: texte, alt: texte, credit: texte }).optional(),
   }),
 });
 

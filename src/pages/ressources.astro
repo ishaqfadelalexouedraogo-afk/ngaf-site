@@ -5,6 +5,11 @@ import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Illustration from "../components/illustrations/Illustration.astro";
 import ParcoursOrdre from "../components/ParcoursOrdre.astro";
+import { Image } from "astro:assets";
+
+// photos réelles des guides, déposées dans src/assets/guides/
+const photos = import.meta.glob<{ default: ImageMetadata }>("../assets/guides/*.{jpg,jpeg,png,webp}", { eager: true });
+const photoDe = (fichier: string) => photos[`../assets/guides/${fichier}`]?.default;
 import { parOrdre } from "../lib/format";
 
 const guides = await Promise.all(
@@ -27,10 +32,17 @@ const glossaire = (await getCollection("glossaire")).sort(parOrdre);
           <article class="guide prose" id={g.id}>
             <p class="guide-kicker">Guide {g.data.ordre}</p>
             <h2>{g.data.titre}</h2>
-            <figure class="guide-figure">
-              <Illustration nom={g.data.illustration} />
-              <figcaption>{g.data.legende}</figcaption>
-            </figure>
+            {g.data.photo && photoDe(g.data.photo.fichier) ? (
+              <figure class="guide-figure">
+                <Image class="guide-photo" src={photoDe(g.data.photo.fichier)!} alt={g.data.photo.alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 800px" format="webp" />
+                <figcaption>{g.data.photo.alt}. Photo : {g.data.photo.credit}.</figcaption>
+              </figure>
+            ) : (
+              <figure class="guide-figure">
+                <Illustration nom={g.data.illustration} />
+                <figcaption>{g.data.legende}</figcaption>
+              </figure>
+            )}
             {g.data.reperes && (
               <dl class="reperes">
                 {g.data.reperes.map((r) => <div><dt>{r.valeur}</dt><dd>{r.libelle}</dd></div>)}

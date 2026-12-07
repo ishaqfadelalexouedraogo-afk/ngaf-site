@@ -2,9 +2,10 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// L'Afrique en particules : le continent se compose au chargement, puis son contour
-// se dessine ; le Burkina Faso et la Côte d'Ivoire sont mis en avant. Les particules
-// s'écartent au passage de la souris et se dispersent en étoiles au défilement.
+// L'Afrique en particules : le continent se compose au chargement, puis son contour se dessine ;
+// le Burkina Faso et la Côte d'Ivoire sont mis en avant. Ensuite, des vagues parcourent le continent
+// en permanence, avec un reflet doré, y compris pendant le défilement de la page. Les particules
+// s'écartent au passage de la souris.
 //
 // Le site navigue sans recharger la page (Astro ClientRouter) : l'animation démarre à chaque
 // arrivée sur l'accueil (« astro:page-load ») et s'arrête proprement avant de le quitter.
@@ -34,8 +35,6 @@ function demarrer(): void {
   const STEP = mobile ? 7.5 : modeste ? 6 : 5;          // écart entre particules : moins de particules sur petit appareil
   const IMAGE_MS = modeste ? 1000 / 30 : 0;               // 30 images par seconde suffisent sur petit appareil
 
-  // Le dispersement est piloté par le défilement (GSAP, plus bas) ; l'état est partagé.
-  const state: { p: number; reveil: () => void } = { p: 0, reveil: () => {} };
   hero.classList.add("has-particles");
 
   // Les calculs lourds attendent que la page soit affichée et interactive.
@@ -76,13 +75,9 @@ function demarrer(): void {
     ordre.forEach((src, i) => { px[i] = hx[src]; py[i] = hy[src]; k8[i] = kind[src]; });
     const pz = new Float32Array(T);
     const ox = new Float32Array(T), oy = new Float32Array(T), vx = new Float32Array(T), vy = new Float32Array(T);
-    const dirx = new Float32Array(T), diry = new Float32Array(T), dist = new Float32Array(T);
     const delay = new Float32Array(T), phase = new Float32Array(T), sx0 = new Float32Array(T), sy0 = new Float32Array(T);
     for (let i = 0; i < T; i++) {
       pz[i] = rand() * 2 - 1;
-      const a = rand() * Math.PI * 2;
-      dirx[i] = Math.cos(a); diry[i] = Math.sin(a);
-      dist[i] = 180 + rand() * 720;
       delay[i] = rand() * 0.55;
       phase[i] = rand() * Math.PI * 2;
       sx0[i] = rand(); sy0[i] = rand();
@@ -97,7 +92,10 @@ function demarrer(): void {
     const canvas = document.createElement("canvas");
     canvas.className = "hero-particles";
     canvas.setAttribute("aria-hidden", "true");
-    hero.prepend(canvas);
+    // sur téléphone, la toile ne couvre que la carte (trois fois moins de pixels à redessiner)
+    const conteneur: HTMLElement = mobile && figure ? figure : hero;
+    if (conteneur !== hero) canvas.classList.add("hero-particles-carte");
+    conteneur.prepend(canvas);
     const ctx = canvas.getContext("2d")!;
     const nouvelleCouche = () => document.createElement("canvas");
     const contours = nouvelleCouche();   // frontières et pays mis en avant, dessinés une fois
@@ -118,10 +116,15 @@ function demarrer(): void {
     const SIZE = [1.25, 1.4, 1.8, 1.7];
     const taille = (i: number) => SIZE[k8[i]] * (0.85 + scale * 0.5) * (0.8 + 0.2 * (pz[i] + 1));
 
+    // Les couches précalculées ne couvrent que le cadre de la carte (X0, Y0 : son coin, en pixels de la toile).
+    // Sur petit appareil, elles sont préparées en résolution standard puis agrandies : deux fois moins de pixels.
+    let X0 = 0, Y0 = 0, dprCouche = 1;
+    const cadre = () => ({ x: mx, y: my - 24, w: VB.w * scale, h: VB.h * scale + 48 });
     const dessinerContours = () => {
-      contours.width = W * dpr; contours.height = H * dpr;
+      const f = cadre();
+      contours.width = Math.ceil(f.w * dprCouche) + 2; contours.height = Math.ceil(f.h * dprCouche) + 2;
       const c = contours.getContext("2d")!;
-      c.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * (mx - VB.x * scale), dpr * (my - VB.y * scale));
+      c.setTransform(dprCouche * scale, 0, 0, dprCouche * scale, dprCouche * (mx - VB.x * scale - f.x), dprCouche * (my - VB.y * scale - f.y));
       c.lineJoin = "round";
       c.lineWidth = 0.9 / scale; c.strokeStyle = "rgba(190,205,255,0.22)";
       tousPays.forEach((f) => c.stroke(f));
@@ -132,10 +135,13 @@ function demarrer(): void {
       c.strokeStyle = "rgba(217,182,114,0.95)"; ciForme.forEach((f) => c.stroke(f));
       c.strokeStyle = "rgba(250,236,200,1)"; bfForme.forEach((f) => c.stroke(f));
     };
+    // image au repos : contours et particules fusionnés en une seule couche
     const dessinerRepos = () => {
-      repos.width = W * dpr; repos.height = H * dpr;
+      const f = cadre();
+      repos.width = contours.width; repos.height = contours.height;
       const c = repos.getContext("2d")!;
-      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.drawImage(contours, 0, 0);
+      c.setTransform(dprCouche, 0, 0, dprCouche, -f.x * dprCouche, -f.y * dprCouche);
       for (let k = 0; k < 4; k++) {
         c.fillStyle = COLORS[k]; c.globalAlpha = ALPHA[k] * 0.875;
         for (let i = debutGroupe[k]; i < debutGroupe[k + 1]; i++) { const s = taille(i); c.fillRect(mx + px[i] * scale, my + py[i] * scale, s, s); }
@@ -144,43 +150,63 @@ function demarrer(): void {
     };
     const layout = (): void => {
       dpr = Math.min(window.devicePixelRatio || 1, modeste ? 1.5 : 2);
-      W = hero.clientWidth; H = hero.clientHeight;
+      W = conteneur.clientWidth; H = conteneur.clientHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
-      const hr = hero.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+      const hr = conteneur.getBoundingClientRect(), sr = svg.getBoundingClientRect();
       scale = Math.min(sr.width / VB.w, sr.height / VB.h);
       mx = sr.left - hr.left + (sr.width - VB.w * scale) / 2;
       my = sr.top - hr.top + (sr.height - VB.h * scale) / 2;
+      dprCouche = modeste ? 1 : dpr;
+      X0 = Math.round(cadre().x * dpr); Y0 = Math.round(cadre().y * dpr);
       dessinerContours();
       reposAJour = false;
     };
     layout();
     const observateur = new ResizeObserver(layout);
-    observateur.observe(hero);
+    observateur.observe(conteneur);
     observateur.observe(svg);
     document.fonts?.ready.then(layout);
 
     // ---------- Souris ----------
     let mouseX = -9999, mouseY = -9999, dernierMouvement = -1e9;
     hero.addEventListener("pointermove", (e) => {
-      const r = hero.getBoundingClientRect();
+      const r = conteneur.getBoundingClientRect();
       mouseX = e.clientX - r.left; mouseY = e.clientY - r.top;
       dernierMouvement = performance.now();
-      reveil();
     }, { passive: true });
     hero.addEventListener("pointerleave", () => { mouseX = mouseY = -9999; });
 
     // ---------- Rendu ----------
     const start = performance.now();
     const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
-    let running = true, derniereImage = 0, agitation = 1, fige = false, visible = true;
-    // Sur petit appareil, la carte au repos est figée : plus aucun calcul, le flottement passe par la carte graphique (CSS)
-    const reveil = (): void => {
-      if (!fige || detruit) return;
-      fige = false;
-      canvas.classList.remove("is-idle");
-      if (visible) { running = true; requestAnimationFrame(frame); }
+    let running = true, derniereImage = 0, agitation = 1, visible = true;
+
+    // Vagues : le continent est découpé en fines bandes verticales, chacune décalée selon deux ondes
+    // qui se superposent. Toutes les couches (contours, particules, halos, repères) suivent la même onde.
+    const BANDE = modeste ? 6 : 3;                       // largeur d'une bande, en pixels écran
+    let decalages = new Float32Array(0);                 // décalage vertical de chaque bande pour l'image en cours
+    const vagueEn = (x: number): number => {
+      const i = Math.floor((x - mx) / BANDE);
+      return decalages[Math.min(Math.max(i, 0), decalages.length - 1)] ?? 0;
     };
-    state.reveil = reveil;
+    const calculerVagues = (t: number): void => {
+      const n = Math.ceil((VB.w * scale) / BANDE) + 1;
+      if (decalages.length !== n) decalages = new Float32Array(n);
+      const a1 = 9 * Math.max(scale, 0.55), a2 = 3.4 * Math.max(scale, 0.55);
+      for (let i = 0; i < n; i++) {
+        const x = i * BANDE;
+        decalages[i] = a1 * Math.sin(x * 0.026 - t * 0.0017) + a2 * Math.sin(x * 0.071 + t * 0.0023 + 1.3);
+      }
+    };
+    // recopie une couche précalculée en la faisant onduler, bande par bande (toile en pixels réels)
+    const onduler = (source: HTMLCanvasElement): void => {
+      const k = dpr / dprCouche;
+      const pas = Math.max(1, Math.round(BANDE * dprCouche));
+      for (let x = 0, i = 0; x < source.width; x += pas, i++) {
+        const l = Math.min(pas, source.width - x);
+        ctx.drawImage(source, x, 0, l, source.height, X0 + x * k, Y0 + (decalages[i] ?? 0) * dpr, l * k, source.height * k);
+      }
+    };
 
     function frame(now: number): void {
       if (!running) return;
@@ -191,10 +217,10 @@ function demarrer(): void {
       const t = now - start;
       const intro = Math.min(1, t / 2600);
       const lines = Math.min(1, Math.max(0, (t - 1500) / 1400));   // les contours apparaissent après l'assemblage
-      const p = state.p;
-      const float = Math.sin(t * 0.0006) * 4;                         // le continent flotte doucement
-      // calcul complet seulement quand quelque chose bouge ; sinon on recopie l'image au repos
-      const actif = intro < 1 || p > 0.001 || now - dernierMouvement < 1500 || agitation > 0.05;
+      calculerVagues(t);
+      // calcul particule par particule seulement pendant l'assemblage ou au passage de la souris ;
+      // le reste du temps, on fait onduler l'image déjà dessinée (beaucoup plus léger)
+      const actif = intro < 1 || now - dernierMouvement < 1500 || agitation > 0.05;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -204,23 +230,22 @@ function demarrer(): void {
       const pulse = 0.6 + 0.4 * Math.sin(t * 0.0021);
       const dessinerHalo = (x: number, y: number, rayon: number, a: number) => {
         if (a <= 0.005) return;
-        const r = rayon * scale + 30;
+        const r = rayon * scale + 30, cx = mx + x * scale;
         ctx.globalAlpha = a;
-        ctx.drawImage(halo, mx + x * scale - r, my + y * scale + float - r, r * 2, r * 2);
+        ctx.drawImage(halo, cx - r, my + y * scale + vagueEn(cx) - r, r * 2, r * 2);
       };
-      dessinerHalo(bfx, bfy, 120, 0.30 * pulse * (1 - p) * intro);
-      dessinerHalo(cix, ciy, 110, 0.22 * (1.4 - pulse) * (1 - p) * intro);
-
-      // contours (couche précalculée)
-      if (lines > 0 && p < 1) {
-        ctx.globalAlpha = lines * (1 - p);
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.drawImage(contours, 0, float * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
+      dessinerHalo(bfx, bfy, 120, 0.30 * pulse * intro);
+      dessinerHalo(cix, ciy, 110, 0.22 * (1.4 - pulse) * intro);
 
       if (actif) {
         reposAJour = reposAJour && intro >= 1;
+        // contours ondulés
+        if (lines > 0) {
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.globalAlpha = lines;
+          onduler(contours);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
         const R = 80 * Math.max(scale, 0.6), R2 = R * R;
         let energie = 0;
         for (let k = 0; k < 4; k++) {
@@ -229,12 +254,10 @@ function demarrer(): void {
           let alphaCourant = -1;
           for (let i = debutGroupe[k]; i < debutGroupe[k + 1]; i++) {
             let x = mx + px[i] * scale;
-            let y = my + py[i] * scale + float;
+            let y = my + py[i] * scale + vagueEn(x);
             // assemblage au chargement
             const a = intro < 1 ? easeOut(Math.min(1, Math.max(0, (intro - delay[i]) / (1 - delay[i] + 1e-6)))) : 1;
             if (a < 1) { x = sx0[i] * W + (x - sx0[i] * W) * a; y = sy0[i] * H + (y - sy0[i] * H) * a; }
-            // dispersion au défilement
-            if (p > 0) { const d = dist[i] * p * p; x += dirx[i] * d; y += diry[i] * d - p * 60; }
             // la souris écarte les particules, un ressort les ramène
             const ddx = x + ox[i] - mouseX, ddy = y + oy[i] - mouseY, d2 = ddx * ddx + ddy * ddy;
             if (d2 < R2) { const n = Math.sqrt(d2) || 1; const f = (1 - n / R) * 2.2; vx[i] += (ddx / n) * f; vy[i] += (ddy / n) * f; }
@@ -245,31 +268,29 @@ function demarrer(): void {
               if (e < 0.01 && Math.abs(vx[i]) + Math.abs(vy[i]) < 0.01) { ox[i] = oy[i] = vx[i] = vy[i] = 0; } else energie += e;
             }
             // transparence arrondie : moins de changements d'état, beaucoup plus rapide
-            const alpha = Math.round(base * (1 - p * 0.55) * (0.25 + 0.75 * a) * 16) / 16;
+            const alpha = Math.round(base * (0.25 + 0.75 * a) * 16) / 16;
             if (alpha !== alphaCourant) { ctx.globalAlpha = alpha; alphaCourant = alpha; }
-            const s = taille(i) * (1 + p * 0.8);
+            const s = taille(i);
             ctx.fillRect(x + ox[i], y + oy[i], s, s);
           }
         }
         agitation = energie / Math.max(1, N) * 50;
       } else {
         if (!reposAJour) dessinerRepos();
-        if (modeste && lines >= 1) {
-          // dernière image complète, sans flottement ni scintillement, puis arrêt de la boucle
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          dessinerHalo(bfx, bfy, 120, 0.24);
-          dessinerHalo(cix, ciy, 110, 0.18);
-          ctx.globalAlpha = 1;
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.drawImage(contours, 0, float * dpr);
-          ctx.drawImage(repos, 0, float * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        ctx.globalAlpha = 1;
+        // continent ondulé (une seule couche), puis reflet doré appliqué sur ce qui est déjà dessiné
         ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.drawImage(repos, 0, float * dpr);
+        ctx.globalAlpha = 1;
+        onduler(repos);
+        const bw = repos.width * (dpr / dprCouche), bh = repos.height * (dpr / dprCouche);
+        // le reflet traverse le continent d'ouest en est toutes les 7 secondes environ
+        const cycle = (t % 7000) / 7000;
+        const rx = X0 + (cycle * 1.6 - 0.3) * bw, larg = 150 * scale * dpr + 40;
+        const g = ctx.createLinearGradient(rx - larg, Y0, rx + larg, Y0 + bh * 0.35);
+        g.addColorStop(0, "rgba(255,244,214,0)"); g.addColorStop(0.5, "rgba(255,244,214,0.5)"); g.addColorStop(1, "rgba(255,244,214,0)");
+        ctx.globalCompositeOperation = "source-atop";
+        ctx.fillStyle = g;
+        ctx.fillRect(Math.max(X0, rx - larg), Y0, larg * 2, bh);
+        ctx.globalCompositeOperation = "source-over";
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         // scintillement : quelques particules s'illuminent à tour de rôle
         const pas = 18, decalage = Math.floor(t / 90) % pas;
@@ -278,36 +299,35 @@ function demarrer(): void {
           const lueur = Math.sin(t * 0.004 + phase[i] * 3);
           if (lueur < 0.55) continue;
           ctx.globalAlpha = (lueur - 0.55) * 1.6;
-          const s = taille(i);
-          ctx.fillRect(mx + px[i] * scale, my + py[i] * scale + float, s, s);
+          const s = taille(i), x = mx + px[i] * scale;
+          ctx.fillRect(x, my + py[i] * scale + vagueEn(x), s, s);
         }
       }
 
       // repère de la BRVM (Abidjan), comme dans la légende
       {
-        const ax = mx + 160 * scale, ay = my + 337 * scale + float;
+        const ax = mx + 160 * scale, ay = my + 337 * scale + vagueEn(ax);
         const ring = (t / 2200) % 1;
         ctx.strokeStyle = "#fff";
-        ctx.globalAlpha = intro * (1 - p); ctx.lineWidth = 2.5;
+        ctx.globalAlpha = intro; ctx.lineWidth = 2.5;
         ctx.beginPath(); ctx.arc(ax, ay, 5.5, 0, Math.PI * 2); ctx.stroke();
-        ctx.globalAlpha = intro * (1 - p) * (1 - ring); ctx.lineWidth = 1;
+        ctx.globalAlpha = intro * (1 - ring); ctx.lineWidth = 1;
         ctx.beginPath(); ctx.arc(ax, ay, 6 + 16 * ring, 0, Math.PI * 2); ctx.stroke();
       }
       // étiquettes reliées par un trait fin : Burkina Faso et Côte d'Ivoire
-      if (lines > 0 && p < 0.6 && W > 720) {
-        const k = lines * (1 - p / 0.6);
+      if (lines > 0 && W > 720) {
         const etiquette = (x: number, y: number, lx: number, ly: number, text: string, color: string) => {
-          const ax = mx + x * scale, ay = my + y * scale + float;
-          const bx = mx + lx * scale, by = my + ly * scale + float;
-          ctx.globalAlpha = k;
+          const ax0 = mx + x * scale, ay = my + y * scale + vagueEn(ax0);
+          const bx0 = mx + lx * scale, by0 = my + ly * scale + vagueEn(ax0);
+          ctx.globalAlpha = lines;
           ctx.strokeStyle = color; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(bx + (lx < x ? -14 : 14), by); ctx.stroke();
-          ctx.beginPath(); ctx.arc(ax, ay, 2.5, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+          ctx.beginPath(); ctx.moveTo(ax0, ay); ctx.lineTo(bx0, by0); ctx.lineTo(bx0 + (lx < x ? -14 : 14), by0); ctx.stroke();
+          ctx.beginPath(); ctx.arc(ax0, ay, 2.5, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
           ctx.font = "500 14px Sora, system-ui, sans-serif";
           ctx.textBaseline = "middle"; ctx.textAlign = lx < x ? "right" : "left";
-          const tx = bx + (lx < x ? -20 : 20);
-          ctx.lineWidth = 4; ctx.strokeStyle = "rgba(3,13,39,0.85)"; ctx.strokeText(text, tx, by);
-          ctx.fillStyle = color; ctx.fillText(text, tx, by);
+          const tx = bx0 + (lx < x ? -20 : 20);
+          ctx.lineWidth = 4; ctx.strokeStyle = "rgba(3,13,39,0.85)"; ctx.strokeText(text, tx, by0);
+          ctx.fillStyle = color; ctx.fillText(text, tx, by0);
         };
         etiquette(bfx, bfy, bfx + 70, bfy - 150, "Burkina Faso", "rgb(252,238,205)");
         etiquette(cix, ciy + 8, cix - 20, ciy + 120, "Côte d'Ivoire", "rgb(232,200,135)");
@@ -318,14 +338,13 @@ function demarrer(): void {
       for (let i = N; i < T; i++) {
         ctx.globalAlpha = (0.15 + 0.35 * (0.5 + 0.5 * Math.sin(t * 0.0012 + phase[i]))) * intro;
         const s = 1 + (pz[i] + 1) * 0.6;
-        ctx.fillRect(sx0[i] * W, (sy0[i] * H - p * 120 * (pz[i] + 1.5) + H) % H, s, s);
+        ctx.fillRect(sx0[i] * W, sy0[i] * H, s, s);
       }
       ctx.globalAlpha = 1;
-      if (modeste && !actif && lines >= 1) { fige = true; running = false; canvas.classList.add("is-idle"); }
     }
     const io = new IntersectionObserver(([e]) => {
       visible = !!e?.isIntersecting;
-      const was = running; running = visible && !fige && !detruit;
+      const was = running; running = visible && !detruit;
       if (running && !was) requestAnimationFrame(frame);
     });
     io.observe(hero);
@@ -339,27 +358,7 @@ function demarrer(): void {
 
   // ---------- Défilement (GSAP + ScrollTrigger) ----------
   // tout ce que crée GSAP est rangé dans une « portée » annulable d'un coup en quittant la page
-  const mm = gsap.matchMedia();
   const portee = gsap.context(() => {
-  const headerH = () => document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 0;
-
-  mm.add("(min-width: 901px)", () => {
-    // le bandeau reste en place pendant que le titre s'écarte et que le continent se disperse
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: hero, start: () => `top ${headerH()}px`, end: "+=85%", scrub: 0.7, pin: true,
-        anticipatePin: 1, invalidateOnRefresh: true, onUpdate: (s) => { state.p = s.progress; state.reveil(); },
-      },
-    });
-    // on anime le bloc de texte entier : ses enfants ont déjà leur propre animation d'apparition en CSS
-    tl.fromTo(".hero-text", { xPercent: 0, autoAlpha: 1 }, { xPercent: -28, autoAlpha: 0, ease: "power1.in", immediateRender: false }, 0)
-      .fromTo(".map-legend", { autoAlpha: 1 }, { autoAlpha: 0, ease: "none", immediateRender: false }, 0);
-    return () => { state.p = 0; };
-  });
-  mm.add("(max-width: 900px)", () => {
-    ScrollTrigger.create({ trigger: hero, start: "top top", end: "bottom top", scrub: true, onUpdate: (s) => { state.p = s.progress * 0.7; state.reveil(); } });
-  });
-
   // ---------- Le parcours s'allume étape par étape ----------
   const steps = document.querySelector(".journey .steps");
   if (steps) {
@@ -417,7 +416,7 @@ function demarrer(): void {
 
   // les polices et la carte modifient la mise en page : on recalcule
   });
-  nettoyages.push(() => { mm.revert(); portee.revert(); });
+  nettoyages.push(() => portee.revert());
 
   // les polices et images modifient la mise en page : on recalcule les déclencheurs
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

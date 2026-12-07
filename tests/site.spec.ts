@@ -85,10 +85,25 @@ test.describe("Accueil", () => {
     await expect(page.locator(".hero")).toHaveClass(/has-particles/);
   });
 
-  test("sur téléphone, la carte se fige une fois assemblée (aucun calcul au repos)", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "mode économe réservé aux petits appareils");
+  test("la carte ondule seule, au repos comme pendant le défilement", async ({ page }) => {
     await page.goto("index.html");
-    await expect(page.locator(".hero-particles")).toHaveClass(/is-idle/, { timeout: 10_000 });
+    await page.waitForTimeout(4500);   // assemblage terminé
+    const bouge = () => page.evaluate(async () => {
+      const c = document.querySelector<HTMLCanvasElement>(".hero-particles")!;
+      const ctx = c.getContext("2d")!;
+      const lire = () => ctx.getImageData(0, 0, c.width, c.height).data;
+      const a = lire();
+      await new Promise((r) => setTimeout(r, 500));
+      const b = lire();
+      let d = 0;
+      for (let i = 3; i < a.length; i += 16) d += Math.abs(a[i]! - b[i]!);
+      return d;
+    });
+    expect(await bouge(), "la carte bouge sans intervention").toBeGreaterThan(1000);
+    await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(600);
+    expect(await bouge(), "la carte bouge encore pendant le défilement").toBeGreaterThan(1000);
+    await expect(page.locator(".pin-spacer")).toHaveCount(0);
   });
 
   test("sans animations, la carte fixe s'affiche", async ({ page }) => {

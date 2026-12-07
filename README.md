@@ -130,8 +130,8 @@ Le service « Mise en relation » reste affiché « Bientôt » jusqu'à l'obten
 
 - **Navigation instantanée** (Astro ClientRouter) : au clic sur un onglet, seul le contenu change. Le style, les polices, les scripts et l'en-tête restent en place, sans rechargement complet. Les scripts se relancent à chaque arrivée sur une page (événement `astro:page-load`) et s'arrêtent proprement avant de la quitter (`astro:before-swap`).
 - Les pages liées sont préchargées dès que leur lien apparaît à l'écran, ou à l'ouverture du menu sur téléphone. Chrome et Edge préparent même la page suivante au survol : au clic, elle s'affiche presque instantanément.
-- La carte animée de l'accueil ne recalcule ses particules que lorsqu'elle bouge : au chargement, au défilement ou au passage de la souris. Au repos, elle réutilise une image déjà dessinée.
-- Sur téléphone et sur les petits ordinateurs : moins de particules, 30 images par seconde, et la carte est figée une fois assemblée (le léger flottement passe alors par la carte graphique).
+- La carte animée de l'accueil s'assemble au chargement, puis des vagues la parcourent en permanence, avec un reflet doré, y compris pendant le défilement. Les vagues sont obtenues en faisant onduler, bande par bande, une image du continent dessinée une seule fois : c'est très léger. Le calcul particule par particule ne sert qu'à l'assemblage et au passage de la souris.
+- Sur téléphone et sur les petits ordinateurs : moins de particules, 30 images par seconde, toile limitée à la carte et couches préparées en résolution standard.
 
 ## Animations et accessibilité
 

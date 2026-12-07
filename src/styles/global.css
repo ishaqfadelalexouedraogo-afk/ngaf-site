@@ -544,5 +544,6 @@ p { margin: 0; }
 @media (max-width: 720px) { .page-hero::before, .page-hero::after { width: 460px; height: 460px; right: -220px; top: -200px; } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
-@keyframes flotter { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(4px); } }
-@media (prefers-reduced-motion: no-preference) { .hero-particles.is-idle { animation: flotter 10s ease-in-out infinite; will-change: transform; } }
+/* téléphone : la toile animée est posée sur la carte seule ; la légende reste au-dessus */
+.hero-particles-carte { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.has-particles .map-legend { position: relative; z-index: 1; }

@@ -1,25 +1,20 @@
-// Tests du cœur de l'assistant, avec un faux client Claude (aucun appel réel, aucune clé nécessaire).
+// Tests du cœur de l'assistant, avec un faux client Gemini (aucun appel réel, aucune clé nécessaire).
 // Lancer : npm run test:assistant
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { DemandeInvalide, Limiteur, MODELE, repondre, valider } from "../supabase/functions/assistant/coeur.ts";
+import { DemandeInvalide, Limiteur, MODELE_PAR_DEFAUT, repondre, valider } from "../supabase/functions/assistant/coeur.ts";
 
 type Requete = Record<string, any>;
-function fauxClient(morceaux: string[], options: { stop?: string; erreur?: boolean } = {}) {
+function fauxClient(morceaux: Array<string | undefined>, options: { erreur?: boolean } = {}) {
   const requetes: Requete[] = [];
   const client = {
-    beta: {
-      messages: {
-        stream(params: Requete) {
-          requetes.push(params);
-          return {
-            async *[Symbol.asyncIterator]() {
-              for (const texte of morceaux) yield { type: "content_block_delta", delta: { type: "text_delta", text: texte } };
-              if (options.erreur) throw new Error("panne réseau");
-            },
-            async finalMessage() { return { stop_reason: options.stop ?? "end_turn" }; },
-          };
-        },
+    models: {
+      async generateContentStream(params: Requete) {
+        requetes.push(params);
+        return (async function* () {
+          for (const texte of morceaux) yield { text: texte };
+          if (options.erreur) throw new Error("panne réseau");
+        })();
       },
     },
   };
@@ -55,22 +50,27 @@ test("limite le nombre de questions par adresse", () => {
   assert.equal(l.autoriser("ip", 1500), true);       // la fenêtre est passée
 });
 
-test("transmet la réponse au fil de l'eau, avec consignes, connaissances en cache et repli de sécurité", async () => {
+test("transmet la réponse au fil de l'eau, avec consignes et base de connaissances à chaque question", async () => {
   const { client, requetes } = fauxClient(["La BRVM est ", "la bourse commune ", "de l'UEMOA."]);
-  const texte = await lire(repondre(client, "BASE-DE-TEST", [{ role: "user", content: "BRVM ?" }]));
+  const historique = [{ role: "user", content: "Bonjour" }, { role: "assistant", content: "Bonjour !" }, { role: "user", content: "BRVM ?" }] as const;
+  const texte = await lire(repondre(client, "BASE-DE-TEST", [...historique]));
   assert.equal(texte, "La BRVM est la bourse commune de l'UEMOA.");
   const r = requetes[0]!;
-  assert.equal(r.model, MODELE);
-  assert.equal(r.fallbacks, "default");
-  assert.deepEqual(r.betas, ["server-side-fallback-2026-07-01"]);
-  assert.match(r.system[0].text, /ne recommandes jamais d'acheter/);
-  assert.match(r.system[1].text, /BASE-DE-TEST/);
-  assert.deepEqual(r.system[1].cache_control, { type: "ephemeral" });
-  assert.equal(r.thinking, undefined);               // Claude Opus 5.5 : réflexion toujours active, réglée par l'effort
+  assert.equal(r.model, MODELE_PAR_DEFAUT);
+  assert.match(r.config.systemInstruction, /ne recommandes jamais d'acheter/);
+  assert.match(r.config.systemInstruction, /BASE-DE-TEST/);
+  assert.deepEqual(r.contents.map((c: Requete) => c.role), ["user", "model", "user"]);
+  assert.equal(r.contents[2].parts[0].text, "BRVM ?");
 });
 
-test("répond poliment si le modèle refuse", async () => {
-  const { client } = fauxClient([], { stop: "refusal" });
+test("utilise le modèle choisi", async () => {
+  const { client, requetes } = fauxClient(["ok"]);
+  await lire(repondre(client, "", [{ role: "user", content: "x" }], "gemini-autre"));
+  assert.equal(requetes[0]!.model, "gemini-autre");
+});
+
+test("répond poliment si la réponse est bloquée ou vide", async () => {
+  const { client } = fauxClient([undefined]);
   assert.match(await lire(repondre(client, "", [{ role: "user", content: "x" }])), /contact\.html/);
 });
 

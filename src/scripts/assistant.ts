@@ -1,4 +1,4 @@
-// Fenêtre de discussion de l'assistant. Avec Claude branché (data-url), la réponse s'affiche au fur et
+// Fenêtre de discussion de l'assistant. Avec Gemini branché (data-url), la réponse s'affiche au fur et
 // à mesure qu'elle arrive ; sinon, l'assistant répond à partir des fiches du site (mode sans IA).
 import { chercher, type Fiche } from "../lib/recherche";
 type Echange = { role: "user" | "assistant"; content: string };

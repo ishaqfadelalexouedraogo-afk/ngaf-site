@@ -17,13 +17,13 @@
     "test:assistant": "node --experimental-strip-types --no-warnings --test tests/assistant.test.ts"
   },
   "dependencies": {
+    "@google/genai": "^3.7.0",
     "@supabase/supabase-js": "^2.119.2",
     "astro": "7.4.13",
     "gsap": "3.13.0",
     "sharp": "0.35.6"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "^1.17.0",
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.63.0",

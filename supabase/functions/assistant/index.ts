@@ -1,13 +1,14 @@
-// Fonction Supabase « assistant » (Deno). Garde la clé Anthropic côté serveur.
+// Fonction Supabase « assistant » (Deno). Garde la clé Google AI Studio (Gemini) côté serveur.
 // Déploiement et réglages : voir README, section « Assistant IA ».
-import Anthropic from "@anthropic-ai/sdk";
-import { DemandeInvalide, Limiteur, repondre, valider } from "./coeur.ts";
+import { GoogleGenAI } from "@google/genai";
+import { DemandeInvalide, Limiteur, MODELE_PAR_DEFAUT, repondre, valider } from "./coeur.ts";
 
 const SITE_URL = (Deno.env.get("SITE_URL") ?? "").replace(/\/?$/, "/");
 // origines autorisées à appeler l'assistant (le site publié, et éventuellement un aperçu), séparées par des virgules
 const ORIGINES = (Deno.env.get("ORIGINES_AUTORISEES") ?? new URL(SITE_URL).origin).split(",").map((o) => o.trim()).filter(Boolean);
 
-const client = new Anthropic();          // lit ANTHROPIC_API_KEY (secret de la fonction)
+const client = new GoogleGenAI({ apiKey: Deno.env.get("GEMINI_API_KEY") ?? "" });   // clé créée dans Google AI Studio
+const MODELE = Deno.env.get("GEMINI_MODELE") || MODELE_PAR_DEFAUT;
 const limiteur = new Limiteur(20, 10 * 60_000);
 const limiteurGlobal = new Limiteur(400, 60 * 60_000);   // plafond général contre les abus
 
@@ -40,7 +41,7 @@ Deno.serve(async (req) => {
 
   try {
     const messages = valider(await req.json().catch(() => null));
-    const flux = repondre(client, await connaissances(), messages);
+    const flux = repondre(client, await connaissances(), messages, MODELE);
     return new Response(flux, { headers: { ...entetes, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
   } catch (erreur) {
     if (erreur instanceof DemandeInvalide) return new Response(erreur.message, { status: 400, headers: entetes });

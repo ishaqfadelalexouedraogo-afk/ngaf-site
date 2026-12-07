@@ -1,9 +1,10 @@
-// Cœur de l'assistant : vérifie la demande, interroge Claude et renvoie la réponse au fil de l'eau.
-// Indépendant de Deno pour pouvoir être testé avec Node (tests/assistant.test.ts).
-import type Anthropic from "@anthropic-ai/sdk";
+// Cœur de l'assistant : vérifie la demande, interroge Gemini (Google AI Studio) et renvoie la réponse
+// au fil de l'eau. Indépendant de Deno pour pouvoir être testé avec Node (tests/assistant.test.ts).
+import type { GoogleGenAI } from "@google/genai";
 import { CONSIGNES } from "./consignes.ts";
 
-export const MODELE = "claude-opus-5-5";
+/** Modèle Gemini utilisé par défaut ; modifiable avec le secret GEMINI_MODELE. */
+export const MODELE_PAR_DEFAUT = "gemini-3.8-flash";
 const MAX_MESSAGES = 12;          // historique conservé (6 échanges)
 const MAX_CARACTERES = 1000;      // longueur maximale d'un message du visiteur
 
@@ -47,34 +48,29 @@ export class Limiteur {
 const REPLI = "Je ne peux pas répondre à cette demande. Pour toute question, vous pouvez [nous écrire](contact.html).";
 const PANNE = "\n\nL'assistant rencontre un problème momentané. Réessayez dans un instant, ou [écrivez-nous](contact.html).";
 
-/** Interroge Claude et renvoie un flux de texte (la réponse s'affiche au fur et à mesure). */
-export function repondre(client: Anthropic, connaissances: string, messages: Echange[]): ReadableStream<Uint8Array> {
+/** Interroge Gemini et renvoie un flux de texte (la réponse s'affiche au fur et à mesure). */
+export function repondre(client: GoogleGenAI, connaissances: string, messages: Echange[], modele = MODELE_PAR_DEFAUT): ReadableStream<Uint8Array> {
   const encodeur = new TextEncoder();
   return new ReadableStream<Uint8Array>({
     async start(controleur) {
       let ecrit = false;
       try {
-        const flux = client.beta.messages.stream({
-          model: MODELE,
-          max_tokens: 2000,
-          output_config: { effort: "low" },            // réponses courtes de discussion : effort bas suffit
-          betas: ["server-side-fallback-2026-07-01"],
-          fallbacks: "default",                        // en cas de refus de sécurité, un autre modèle reprend
-          system: [
-            { type: "text", text: CONSIGNES },
-            // la base de connaissances change rarement : mise en cache, ~10 fois moins chère à relire
-            { type: "text", text: `Base de connaissances du site (à jour) :\n\n${connaissances}`, cache_control: { type: "ephemeral" } },
-          ],
-          messages,
+        const flux = await client.models.generateContentStream({
+          model: modele,
+          // Gemini nomme « model » les réponses de l'assistant
+          contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+          config: {
+            // chaque question est traitée avec les consignes de NGAF et toute la base de connaissances du site
+            systemInstruction: `${CONSIGNES}\n\nBase de connaissances du site (à jour) :\n\n${connaissances}`,
+            maxOutputTokens: 2000,
+          },
         });
-        for await (const evenement of flux) {
-          if (evenement.type === "content_block_delta" && evenement.delta.type === "text_delta") {
-            ecrit = true;
-            controleur.enqueue(encodeur.encode(evenement.delta.text));
-          }
+        for await (const morceau of flux) {
+          const texte = morceau.text;
+          if (texte) { ecrit = true; controleur.enqueue(encodeur.encode(texte)); }
         }
-        const final = await flux.finalMessage();
-        if (final.stop_reason === "refusal" && !ecrit) controleur.enqueue(encodeur.encode(REPLI));
+        // réponse bloquée par les filtres de sécurité de Google, ou vide : réponse polie
+        if (!ecrit) controleur.enqueue(encodeur.encode(REPLI));
       } catch (erreur) {
         console.error("assistant :", erreur instanceof Error ? erreur.message : erreur);
         controleur.enqueue(encodeur.encode(ecrit ? PANNE : PANNE.trim()));

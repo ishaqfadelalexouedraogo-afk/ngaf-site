@@ -83,17 +83,18 @@ Un assistant répond aux questions des visiteurs dans une fenêtre en bas à dro
 
 **Deux modes**
 - **Sans IA** (par défaut, tant que `PUBLIC_ASSISTANT_URL` est vide) : l'assistant cherche la fiche la plus proche dans les contenus du site (FAQ, guides, formations, services, lexique, publiés dans `assistant-fiches.json`) et renvoie vers la bonne page. Aucun coût, aucun service externe.
-- **Avec Claude** (une fois la fonction mise en service, ci-dessous) : réponses rédigées, au fil de l'eau.
+- **Avec Gemini** (Google AI Studio, une fois la fonction mise en service, ci-dessous) : chaque question est envoyée à Gemini avec les consignes de NGAF et toute la base de connaissances du site ; réponses rédigées, au fil de l'eau.
 
 **Comment il fonctionne**
-- **Le modèle** : Claude Opus 5.5 d'Anthropic. En cas de refus de sécurité, un autre modèle reprend automatiquement la question (« fallbacks »).
-- **Le serveur** : une fonction Supabase (`supabase/functions/assistant/`) garde la clé Anthropic secrète, vérifie chaque demande, limite les abus (20 questions par visiteur en 10 minutes, 400 par heure au total) et transmet la réponse mot à mot.
+- **Le modèle** : Gemini de Google (`gemini-3.8-flash` par défaut, modifiable avec le secret `GEMINI_MODELE`), via une clé Google AI Studio. Si Gemini bloque une réponse, le visiteur est poliment orienté vers le formulaire de contact.
+- **Le serveur** : une fonction Supabase (`supabase/functions/assistant/`) garde la clé Google AI Studio secrète, vérifie chaque demande, limite les abus (20 questions par visiteur en 10 minutes, 400 par heure au total) et transmet la réponse mot à mot.
 - **Ses connaissances** : le contenu du site, regroupé à chaque construction dans `assistant-connaissances.txt` (FAQ, formations, guides, lexique, agenda, pôles). Modifier un contenu met l'assistant à jour, sans rien d'autre à faire.
 - **Ses règles** (`supabase/functions/assistant/consignes.ts`) : éducation financière uniquement, jamais de recommandation d'achat ou de vente, jamais de date, de prix ni de nom inventé, alerte en cas de fraude au nom de NGAF, renvoi vers les pages du site.
 
 **Mise en service (environ 15 minutes)**
 
-1. Créer un compte sur [console.anthropic.com](https://console.anthropic.com), ajouter un moyen de paiement et créer une clé API. Fixer une limite de dépenses mensuelle dans les réglages de facturation.
+1. Sur [aistudio.google.com](https://aistudio.google.com), se connecter avec un compte Google, puis **Get API key → Create API key**. Activer la facturation du projet Google Cloud associé (niveau payant) : selon les conditions de Google, les échanges du niveau gratuit peuvent servir à améliorer leurs produits, ce qui ne convient pas aux questions de vos visiteurs. Fixer un budget et des alertes dans Google Cloud.
+   Pour tester des consignes dans AI Studio avant de les mettre en ligne : copier le contenu de `supabase/functions/assistant/consignes.ts` dans les « System instructions » d'AI Studio, puis reporter vos ajustements dans ce fichier.
 2. Installer l'outil Supabase sur votre ordinateur ([instructions](https://supabase.com/docs/guides/cli)) et se connecter au projet :
 
    ```bash
@@ -107,7 +108,7 @@ Un assistant répond aux questions des visiteurs dans une fenêtre en bas à dro
 3. Enregistrer les réglages secrets de la fonction (la clé ne va jamais dans GitHub ni dans le site) :
 
    ```bash
-   supabase secrets set ANTHROPIC_API_KEY=sk-ant-... SITE_URL=https://ishaqfadelalexouedraogo-afk.github.io/ngaf-site/ ORIGINES_AUTORISEES=https://ishaqfadelalexouedraogo-afk.github.io
+   supabase secrets set GEMINI_API_KEY=VOTRE_CLE_AI_STUDIO SITE_URL=https://ishaqfadelalexouedraogo-afk.github.io/ngaf-site/ ORIGINES_AUTORISEES=https://ishaqfadelalexouedraogo-afk.github.io
    ```
 
 4. Déployer la fonction :
@@ -118,7 +119,7 @@ Un assistant répond aux questions des visiteurs dans une fenêtre en bas à dro
 
 5. Dans GitHub, ajouter la variable `PUBLIC_ASSISTANT_URL` = `https://VOTRE_PROJET.supabase.co/functions/v1/assistant`, puis relancer la publication. Tant que cette variable est vide, l'assistant n'apparaît pas.
 
-**Coût indicatif** : chaque question coûte de l'ordre de 1 à 2 centimes d'euro avec Claude Opus 5.5 (la base de connaissances est marquée pour la mise en cache, qui divise son coût par vingt quand elle s'applique). Pour réduire la facture, on peut passer à un modèle plus économique en changeant `MODELE` dans `coeur.ts`.
+**Coût** : il dépend du modèle Gemini choisi et du nombre de questions ; chaque question envoie environ 4 000 jetons (consignes et base de connaissances) plus la conversation. Consultez la grille tarifaire de Google et suivez la consommation dans AI Studio les premiers jours.
 
 **Tests** : `npm run test:assistant` vérifie le cœur de l'assistant avec un faux modèle, sans clé ni frais. Les tests du site vérifient la fenêtre de discussion.
 

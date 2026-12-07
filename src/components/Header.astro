@@ -14,6 +14,10 @@ const courant = (href: string) => (href === actif ? "page" : undefined);
       <nav aria-label="Liens rapides">
         <a href="agenda.html" aria-current={courant("agenda.html")}>Agenda</a>
         <a href="faq.html" aria-current={courant("faq.html")}>Questions fréquentes</a>
+        <a class="lien-compte" href="connexion.html" aria-current={courant("connexion.html") ?? courant("espace.html")}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          <span>Connexion</span>
+        </a>
         {SITE.contact.whatsapp && <a href={`https://wa.me/${SITE.contact.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>}
       </nav>
     </div>

@@ -23,6 +23,23 @@ if (form) {
   const montrerErreur = (texte: string) => afficher(erreur, succes, texte);
   const montrerSucces = (texte: string) => afficher(succes, erreur, texte);
 
+  // Confirmation d'envoi : le formulaire laisse place à un récapitulatif
+  const recap = document.querySelector<HTMLElement>("#contact-confirmation");
+  const libelleObjetPiege = () => objet.options[objet.selectedIndex]?.text ?? "";
+  const confirmer = (nom: string, sujet: string, contact: string) => {
+    if (!recap) { montrerSucces("Message envoyé. Merci !"); return; }
+    recap.querySelector('[data-champ="nom"]')!.textContent = nom.split(/\s+/)[0] ?? nom;
+    recap.querySelector('[data-champ="objet"]')!.textContent = sujet;
+    recap.querySelector('[data-champ="contact"]')!.textContent = contact;
+    erreur.hidden = true; succes.hidden = true;
+    form.hidden = true; recap.hidden = false;
+    recap.scrollIntoView({ block: "center", behavior: "smooth" });
+    recap.focus({ preventScroll: true });
+  };
+  recap?.querySelector('[data-action="nouveau-message"]')?.addEventListener("click", () => {
+    recap.hidden = true; form.hidden = false; form.nom.focus();
+  });
+
   const contactValide = (v: string) =>
     /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || /^\d{8,15}$/.test(v.replace(/\D/g, ""));
 
@@ -41,7 +58,7 @@ if (form) {
     if (!consentement) { montrerErreur("Cochez la case d'acceptation pour que nous puissions vous répondre."); return; }
 
     // Un robot a rempli le champ piège : on fait comme si tout allait bien, sans rien envoyer
-    if (champ("site_web")) { form.reset(); montrerSucces("Message envoyé. Nous vous répondons dès que possible."); return; }
+    if (champ("site_web")) { form.reset(); confirmer(nom, libelleObjetPiege(), contact); return; }
 
     const libelleObjet = objet.options[objet.selectedIndex]?.text ?? "";
 
@@ -65,7 +82,7 @@ if (form) {
         }
         form.reset();
         objet.value = voulu ?? objet.options[0]?.value ?? "";
-        montrerSucces("Merci, votre demande est bien enregistrée. Nous vous répondons dès que possible.");
+        confirmer(nom, libelleObjet, contact);
       } catch (err) {
         const texte = err instanceof Error && err.message !== "envoi" ? err.message : "Le message n'a pas pu être envoyé. Vérifiez votre connexion et réessayez.";
         montrerErreur(texte);

@@ -1,0 +1,54 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { parOrdre } from "../lib/format";
+const formations = (await getCollection("formations")).sort(parOrdre);
+---
+<BaseLayout titre="Mon espace" description="Votre espace membre NextGen Africa Finance : vos questions sur les formations et nos réponses." actif="espace.html" indexer={false}>
+  <PageHero fil="Mon espace" titre="Mon espace" intro="Posez vos questions sur nos formations : l'équipe vous répond ici." />
+  <section class="section">
+    <div class="container compte" id="espace">
+      <p class="compte-attente" data-etat="chargement">Chargement de votre espace…</p>
+      <div class="compte-carte" data-etat="connecte" hidden>
+        <div class="compte-entete">
+          <p>Connecté avec <strong data-champ="email"></strong></p>
+          <button type="button" class="lien-bouton" data-action="deconnexion">Se déconnecter</button>
+        </div>
+        <div data-zone="question">
+          <h2>Poser une question sur une formation</h2>
+          <form class="form" id="form-question" novalidate>
+            <label>Formation concernée
+              <select name="formation" id="formation">
+                {formations.map((f) => <option value={f.id}>{f.data.niveau ? `${f.data.niveau} – ` : ""}{f.data.titre}</option>)}
+                <option value="autre">Autre question sur nos formations</option>
+              </select>
+            </label>
+            <label>Votre question<textarea name="question" rows="5" minlength="5" maxlength="2000" required></textarea></label>
+            <p class="form-error" role="alert" hidden></p>
+            <button class="btn btn-gold btn-lg" type="submit">Envoyer ma question</button>
+          </form>
+        </div>
+        <div class="confirmation" data-zone="question-envoyee" hidden tabindex="-1">
+          <span class="confirmation-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <h2>Question envoyée</h2>
+          <p>Merci&nbsp;! Votre question est bien enregistrée. Notre réponse apparaîtra ci-dessous, dans «&nbsp;Mes questions&nbsp;».</p>
+          <button type="button" class="btn btn-outline" data-action="nouvelle-question">Poser une autre question</button>
+        </div>
+      </div>
+      <section class="compte-historique" data-etat="connecte" hidden aria-labelledby="mes-questions">
+        <h2 id="mes-questions">Mes questions</h2>
+        <p class="compte-vide" hidden>Vous n'avez pas encore posé de question.</p>
+        <ol class="questions"></ol>
+      </section>
+      <div class="compte-carte" data-etat="indisponible" hidden>
+        <h2>Bientôt disponible</h2>
+        <p class="compte-intro">L'espace membre ouvrira très prochainement. En attendant, posez votre question depuis notre <a href="contact.html?objet=formation">formulaire de contact</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../scripts/espace";
+</script>

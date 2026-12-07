@@ -17,6 +17,7 @@
     "test:assistant": "node --experimental-strip-types --no-warnings --test tests/assistant.test.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "astro": "7.4.13",
     "gsap": "3.13.0",
     "sharp": "0.35.6"

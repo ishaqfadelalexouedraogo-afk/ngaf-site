@@ -23,6 +23,12 @@ run "do \$\$ begin
   if not exists (select from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
 end \$\$;" >/dev/null
 run "grant usage on schema public to anon, authenticated;" >/dev/null
+# Authentification Supabase simplifiée : table des comptes et identifiant de l'utilisateur connecté
+run "create schema if not exists auth;
+  create table if not exists auth.users (id uuid primary key, email text);
+  create or replace function auth.uid() returns uuid language sql stable as \$\$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid \$\$;
+  grant usage on schema auth to anon, authenticated;
+  insert into auth.users values ('11111111-1111-1111-1111-111111111111', 'awa@example.org'), ('22222222-2222-2222-2222-222222222222', 'issa@example.org'), ('33333333-3333-3333-3333-333333333333', 'equipe@ngaf.example');" >/dev/null
 
 for f in "$DIR"/migrations/*.sql; do
   psql "$TEST_URL" -X -q -v ON_ERROR_STOP=1 -f "$f" >/dev/null
@@ -63,11 +69,29 @@ ok "3e demande du même contact acceptée" "$INS values ('Awa Ouédraogo', 'awa@
 ko "4e demande du même contact en 10 minutes refusée" "$INS values ('Awa Ouédraogo', 'awa@example.org', 'autre', '', true, null)" "Trop de demandes"
 ok "les espaces superflus sont retirés" "reset role; select 1 from public.demandes where nom = 'Issa Kaboré' and contact = '+226 70 00 00 00'"
 
-echo "L'équipe connectée (authenticated)"
-ok "lit les demandes" "set role authenticated; select count(*) from public.demandes"
-ok "met à jour le suivi" "set role authenticated; update public.demandes set statut = 'en_cours', note_interne = 'Rappelé' where contact = 'awa@example.org'"
-ko "ne peut pas modifier le contenu d'une demande" "set role authenticated; update public.demandes set message = 'modifié'" "permission denied"
-ko "ne peut pas supprimer une demande" "set role authenticated; delete from public.demandes" "permission denied"
+echo "Un membre connecté (visiteur inscrit)"
+ok "ne voit aucune demande de contact" "set role authenticated; set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111'; do \$\$ begin if (select count(*) from public.demandes) <> 0 then raise exception 'fuite de données'; end if; end \$\$;"
+ok "ne peut modifier aucune demande" "set role authenticated; set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111'; update public.demandes set statut = 'traite'; reset role; do \$\$ begin if (select count(*) from public.demandes where statut = 'traite') <> 0 then raise exception 'fuite de données'; end if; end \$\$;"
+ok "pose une question sur une formation" "set role authenticated; set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111'; insert into public.questions_formation (formation, question) values ('decouverte', 'Faut-il un ordinateur pour la formation ?')"
+ok "retrouve sa question" "set role authenticated; set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111'; do \$\$ begin if (select count(*) from public.questions_formation) <> 1 then raise exception 'question absente'; end if; end \$\$;"
+ok "un autre membre ne la voit pas" "set role authenticated; set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222'; do \$\$ begin if (select count(*) from public.questions_formation) <> 0 then raise exception 'fuite de données'; end if; end \$\$;"
+ko "ne peut pas poser une question au nom d'un autre" "set role authenticated; set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222'; insert into public.questions_formation (user_id, formation, question) values ('11111111-1111-1111-1111-111111111111', 'avance', 'Question usurpée')" "permission denied"
+ok "ne peut pas se répondre à lui-même (modification ignorée)" "set role authenticated; set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111'; update public.questions_formation set reponse = 'Oui'; reset role; do \$\$ begin if (select count(*) from public.questions_formation where reponse is not null) <> 0 then raise exception 'fuite de données'; end if; end \$\$;"
+ko "refuse une formation inconnue" "set role authenticated; set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111'; insert into public.questions_formation (formation, question) values ('crypto', 'Une question valable')" "questions_formation_formation"
+ko "refuse une question trop courte" "set role authenticated; set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111'; insert into public.questions_formation (formation, question) values ('avance', 'ok')" "questions_formation_question"
+ko "un visiteur non connecté ne pose pas de question" "set role anon; insert into public.questions_formation (formation, question) values ('avance', 'Question anonyme')" "permission denied"
+ko "un visiteur non connecté ne lit pas les questions" "set role anon; select * from public.questions_formation" "permission denied"
+ko "un membre ne peut pas s'ajouter à l'équipe" "set role authenticated; set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111'; insert into public.equipe (user_id) values ('11111111-1111-1111-1111-111111111111')" "permission denied"
+
+echo "L'équipe NGAF"
+ok "un compte est ajouté à l'équipe" "reset role; insert into public.equipe (user_id) values ('33333333-3333-3333-3333-333333333333')"
+ok "lit les demandes" "set role authenticated; set request.jwt.claim.sub = '33333333-3333-3333-3333-333333333333'; do \$\$ begin if (select count(*) from public.demandes) = 0 then raise exception 'demandes invisibles'; end if; end \$\$;"
+ok "met à jour le suivi" "set role authenticated; set request.jwt.claim.sub = '33333333-3333-3333-3333-333333333333'; update public.demandes set statut = 'en_cours', note_interne = 'Rappelé' where contact = 'awa@example.org'"
+ko "ne peut pas modifier le contenu d'une demande" "set role authenticated; set request.jwt.claim.sub = '33333333-3333-3333-3333-333333333333'; update public.demandes set message = 'modifié'" "permission denied"
+ko "ne peut pas supprimer une demande" "set role authenticated; set request.jwt.claim.sub = '33333333-3333-3333-3333-333333333333'; delete from public.demandes" "permission denied"
+ok "répond à une question de formation" "set role authenticated; set request.jwt.claim.sub = '33333333-3333-3333-3333-333333333333'; update public.questions_formation set reponse = 'Un téléphone suffit.', repondu_le = now()"
+ok "le membre voit la réponse" "set role authenticated; set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111'; do \$\$ begin if (select reponse from public.questions_formation limit 1) is null then raise exception 'réponse invisible'; end if; end \$\$;"
+ok "limite de 10 questions par jour" "set role authenticated; set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111'; do \$\$ begin for i in 1..9 loop insert into public.questions_formation (formation, question) values ('autre', 'Question numéro ' || i); end loop; begin insert into public.questions_formation (formation, question) values ('autre', 'Une de trop ici'); raise exception 'limite absente'; exception when sqlstate 'P0001' then if sqlerrm like 'limite absente' then raise; end if; end; end \$\$;"
 
 echo "Conservation"
 ok "la purge supprime les demandes de plus de 24 mois" "reset role; alter table public.demandes disable trigger demandes_limiter; insert into public.demandes (nom, contact, objet, consentement, recue_le) values ('Ancien', 'ancien@example.org', 'autre', true, now() - interval '25 months'); do \$\$ begin if public.purger_demandes() <> 1 then raise exception 'purge incorrecte'; end if; end \$\$;"

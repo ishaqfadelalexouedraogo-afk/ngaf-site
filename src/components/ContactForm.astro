@@ -33,6 +33,18 @@ import { OBJETS_CONTACT, SITE } from "../config";
   <button class="btn btn-gold btn-lg" type="submit">Envoyer le message</button>
 </form>
 
+<div class="confirmation confirmation-contact" id="contact-confirmation" hidden tabindex="-1" role="status">
+  <span class="confirmation-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+  <h2>Message envoyé</h2>
+  <p>Merci <strong data-champ="nom"></strong>, votre message est bien arrivé chez NextGen Africa Finance.</p>
+  <dl class="confirmation-recap">
+    <div><dt>Objet</dt><dd data-champ="objet"></dd></div>
+    <div><dt>Nous vous répondrons à</dt><dd data-champ="contact"></dd></div>
+  </dl>
+  <p class="confirmation-note">Nous ne vous demanderons jamais de nous verser de l'argent à investir.</p>
+  <button type="button" class="btn btn-outline" data-action="nouveau-message">Envoyer un autre message</button>
+</div>
+
 <script>
   import "../scripts/contact-form";
 </script>

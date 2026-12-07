@@ -3,6 +3,7 @@
 // est relancé à chaque arrivée sur une page (« astro:page-load »).
 import { prefetch } from "astro:prefetch";
 import { qs, qsa } from "../lib/dom";
+import { sessionEnregistree } from "../lib/supabase";
 
 // ---------- Menu sur téléphone ----------
 const fermerMenu = () => {
@@ -58,7 +59,17 @@ function brancherApparitions(): void {
     });
 }
 
+// Lien du compte : « Mon espace » si le visiteur est connecté
+function majLienCompte(): void {
+  const lien = qs<HTMLAnchorElement>(".lien-compte");
+  if (!lien || !sessionEnregistree()) return;
+  lien.href = "espace.html";
+  const texte = qs("span", lien);
+  if (texte) texte.textContent = "Mon espace";
+}
+
 document.addEventListener("astro:page-load", () => {
+  majLienCompte();
   brancherMenu();
   majEntete();
   brancherApparitions();

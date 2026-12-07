@@ -9,6 +9,7 @@ const { niveau, titre, public: pourQui, objectifs, programme } = formation.data;
     {niveau && <p class="course-level">{niveau}</p>}
     <h3>{titre}</h3>
     <p><strong>Pour qui&nbsp;:</strong> {pourQui}</p>
+    <a class="course-question" href={`espace.html?formation=${formation.id}`}>Poser une question sur cette formation</a>
   </header>
   <div class="course-body">
     <div><h4>Objectifs</h4><ul>{objectifs.map((o) => <li>{o}</li>)}</ul></div>

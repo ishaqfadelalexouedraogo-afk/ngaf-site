@@ -60,6 +60,23 @@ La clé publique est faite pour être visible dans le navigateur. La sécurité 
 
 Sans base de données configurée, le formulaire ouvre la messagerie ou WhatsApp du visiteur avec le message prérempli.
 
+## Espace membre (connexion)
+
+Les visiteurs peuvent créer un compte pour poser leurs questions sur les formations : bouton « Connexion » en haut du site, et lien « Poser une question sur cette formation » sous chaque formation.
+
+- **Connexion par lien e-mail** (Supabase Auth) : pas de mot de passe. Le compte est créé à la première connexion.
+- **Mon espace** (`espace.html`) : poser une question sur une formation, voir ses questions et les réponses de NGAF.
+- **Confidentialité** : chaque membre ne voit que ses propres questions ; seuls les comptes de l'équipe voient tout (règles de la base, testées par `npm run test:db`).
+
+**Mise en service**, une fois la base de données en place :
+1. Dans Supabase, **SQL Editor** : exécuter `supabase/migrations/20261208000000_espace_membre.sql`.
+2. **Authentication → URL Configuration** : *Site URL* = l'adresse du site ; ajouter `…/espace.html` dans *Redirect URLs*.
+3. **Authentication → Emails** : personnaliser en français le modèle « Magic Link ». Pour un envoi fiable en volume, brancher un service d'e-mail (SMTP) : l'envoi fourni par défaut par Supabase est très limité.
+4. Ajouter chaque membre de l'équipe (après sa première connexion) : `insert into public.equipe (user_id) select id from auth.users where email = 'prenom@exemple.com';`
+5. Répondre aux questions : **Table Editor → questions_formation**, colonnes `reponse` et `repondu_le`. Le membre voit la réponse dans son espace.
+
+Sans base configurée, la page de connexion affiche « Bientôt disponible » et renvoie vers le formulaire de contact.
+
 ## Assistant IA
 
 Un assistant répond aux questions des visiteurs dans une fenêtre en bas à droite de toutes les pages.

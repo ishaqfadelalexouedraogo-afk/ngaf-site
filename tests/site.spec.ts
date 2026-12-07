@@ -188,7 +188,15 @@ test.describe("Formulaire de contact", () => {
     await configurer(page);
     await remplir(page);
     await page.getByRole("button", { name: "Envoyer le message" }).click();
-    await expect(page.locator("#form-success")).toContainText("bien enregistrée");
+    const confirmation = page.locator("#contact-confirmation");
+    await expect(confirmation).toBeVisible();
+    await expect(confirmation).toContainText("Message envoyé");
+    await expect(confirmation).toContainText("Awa");
+    await expect(confirmation).toContainText("awa@example.org");
+    await expect(confirmation).toContainText("Être prévenu de la prochaine formation");
+    await expect(page.locator("#contact-form")).toBeHidden();
+    await confirmation.getByRole("button", { name: "Envoyer un autre message" }).click();
+    await expect(page.locator("#contact-form")).toBeVisible();
     expect(requete?.headers["apikey"]).toBe("cle-publique-de-test");
     expect(requete?.corps).toMatchObject({
       nom: "Awa Ouédraogo", contact: "awa@example.org", objet: "formation", consentement: true,
@@ -215,7 +223,7 @@ test.describe("Formulaire de contact", () => {
     await remplir(page);
     await page.locator("input[name=site_web]").fill("http://spam.example", { force: true });
     await page.getByRole("button", { name: "Envoyer le message" }).click();
-    await expect(page.locator("#form-success")).toBeVisible();
+    await expect(page.locator("#contact-confirmation")).toBeVisible();
     expect(appels).toBe(0);
   });
 });
@@ -308,5 +316,61 @@ test.describe("Assistant sans IA (réponses tirées du site)", () => {
     await page.locator("#ia-question").fill("Quel temps fait-il demain ?");
     await page.keyboard.press("Enter");
     await expect(page.locator(".ia-msg-ia").last().locator('a[href="contact.html"]')).toBeVisible();
+  });
+});
+
+test.describe("Espace membre", () => {
+  const SB = process.env.PUBLIC_SUPABASE_URL ?? "";
+  const CLE_SESSION = SB ? `sb-${new URL(SB).hostname.split(".")[0]}-auth-token` : "";
+
+  test("sans base configurée, la connexion est annoncée « bientôt »", async ({ page }) => {
+    test.skip(!!SB, "base configurée dans cette construction");
+    await page.goto("connexion.html");
+    await expect(page.getByRole("heading", { name: "Bientôt disponible" })).toBeVisible();
+    await page.goto("formations.html");
+    await expect(page.locator(".course-question").first()).toHaveAttribute("href", "espace.html?formation=decouverte");
+  });
+
+  test.describe("avec la base configurée", () => {
+    test.skip(!SB, "base non configurée dans cette construction");
+
+    test("envoie un lien de connexion et le confirme", async ({ page }) => {
+      let corps: Record<string, unknown> | undefined;
+      await page.route(`${SB}/auth/v1/otp*`, async (route) => { corps = route.request().postDataJSON(); await route.fulfill({ status: 200, contentType: "application/json", body: "{}" }); });
+      await page.goto("connexion.html?retour=espace.html%3Fformation%3Davance");
+      await page.getByLabel("Adresse e-mail").fill("awa@example.org");
+      await page.locator("#form-connexion input[name=consentement]").check();
+      await page.getByRole("button", { name: "Recevoir mon lien de connexion" }).click();
+      await expect(page.getByRole("heading", { name: "Vérifiez votre boîte e-mail" })).toBeVisible();
+      await expect(page.locator('[data-champ="email"]')).toHaveText("awa@example.org");
+      expect(corps?.["email"]).toBe("awa@example.org");
+    });
+
+    test("sans connexion, l'espace renvoie vers la page de connexion", async ({ page }) => {
+      await page.goto("espace.html?formation=avance");
+      await expect(page).toHaveURL(/connexion\.html\?retour=espace\.html%3Fformation%3Davance/);
+    });
+
+    test("un membre connecté pose une question et voit la confirmation et les réponses", async ({ page }) => {
+      const maintenant = Math.floor(Date.now() / 1000);
+      const session = { access_token: "jeton-test", refresh_token: "r", token_type: "bearer", expires_in: 3600, expires_at: maintenant + 3600,
+        user: { id: "11111111-1111-1111-1111-111111111111", email: "awa@example.org", aud: "authenticated", role: "authenticated", app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() } };
+      await page.addInitScript(([cle, valeur]) => localStorage.setItem(cle!, valeur!), [CLE_SESSION, JSON.stringify(session)]);
+      const questions = [{ id: 1, formation: "decouverte", question: "Faut-il un ordinateur ?", reponse: "Un téléphone suffit.", repondu_le: new Date().toISOString(), cree_le: new Date().toISOString() }];
+      let insere: Record<string, unknown> | undefined;
+      await page.route(`${SB}/rest/v1/questions_formation*`, async (route) => {
+        if (route.request().method() === "POST") { insere = route.request().postDataJSON(); return route.fulfill({ status: 201, body: "" }); }
+        return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(questions) });
+      });
+      await page.goto("espace.html?formation=avance");
+      await expect(page.locator('[data-champ="email"]')).toHaveText("awa@example.org");
+      await expect(page.locator("#formation")).toHaveValue("avance");
+      await expect(page.locator(".question-repondue")).toContainText("Un téléphone suffit.");
+      await page.getByLabel("Votre question").fill("Quelle est la durée de la formation avancée ?");
+      await page.getByRole("button", { name: "Envoyer ma question" }).click();
+      await expect(page.getByRole("heading", { name: "Question envoyée" })).toBeVisible();
+      expect(insere).toEqual({ formation: "avance", question: "Quelle est la durée de la formation avancée ?" });
+      await expect(page.locator(".lien-compte")).toContainText("Mon espace");
+    });
   });
 });

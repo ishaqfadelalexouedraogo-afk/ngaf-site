@@ -17,7 +17,7 @@ const SUGGESTIONS = [
       <span class="ia-orbe" aria-hidden="true"></span>
       <div>
         <h2 id="ia-titre">Assistant NGAF</h2>
-        <p>Réponses pédagogiques, jamais de conseil d'achat.</p>
+        <p>{SITE.assistant ? "Réponses pédagogiques, jamais de conseil d'achat." : "Réponses tirées de nos guides et de notre FAQ."}</p>
       </div>
       <button class="ia-fermer" type="button" aria-label="Fermer l'assistant">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
@@ -36,7 +36,9 @@ const SUGGESTIONS = [
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </button>
     </form>
-    <p class="ia-mention">Assistant automatisé (IA). N'indiquez pas de données personnelles. Vos questions sont traitées par Anthropic pour générer la réponse. <a href="confidentialite.html">En savoir plus</a></p>
+    <p class="ia-mention">{SITE.assistant
+      ? <>Assistant automatisé (IA). N'indiquez pas de données personnelles. Vos questions sont traitées par Anthropic pour générer la réponse. <a href="confidentialite.html">En savoir plus</a></>
+      : <>Assistant automatique : il cherche la réponse dans les contenus du site. Vos questions restent dans votre navigateur.</>}</p>
   </section>
 </div>
 

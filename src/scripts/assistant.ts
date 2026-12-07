@@ -1,4 +1,6 @@
-// Fenêtre de discussion de l'assistant IA. La réponse s'affiche au fur et à mesure qu'elle arrive.
+// Fenêtre de discussion de l'assistant. Avec Claude branché (data-url), la réponse s'affiche au fur et
+// à mesure qu'elle arrive ; sinon, l'assistant répond à partir des fiches du site (mode sans IA).
+import { chercher, type Fiche } from "../lib/recherche";
 type Echange = { role: "user" | "assistant"; content: string };
 
 const CLE_STOCKAGE = "ngaf-assistant";
@@ -61,8 +63,21 @@ function brancher(): void {
   racine.querySelector(".ia-fermer")!.addEventListener("click", () => ouvrir(false));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !fenetre.hidden) ouvrir(false); });
 
+  let fiches: Promise<Fiche[]> | undefined;
+  const reponseLocale = async (question: string): Promise<string> => {
+    fiches ??= fetch("assistant-fiches.json").then((r) => r.json() as Promise<Fiche[]>);
+    const trouvees = chercher(question, await fiches);
+    if (!trouvees.length) {
+      return "Je n'ai pas trouvé de réponse à cette question dans nos contenus. Vous pouvez consulter [les questions fréquentes](faq.html) ou [nous écrire](contact.html) : nous vous répondrons.";
+    }
+    const [premiere, autre] = trouvees;
+    let texte = `**${premiere!.titre}**\n${premiere!.texte}\n\nPour aller plus loin : [${premiere!.libelle}](${premiere!.lien}).`;
+    if (autre && autre.lien !== premiere!.lien) texte += `\n\nÀ lire aussi : [${autre.titre}](${autre.lien}).`;
+    return texte;
+  };
+
   const poser = async (question: string) => {
-    if (occupe || !url) return;
+    if (occupe) return;
     const texte = question.trim().slice(0, 1000);
     if (!texte) return;
     occupe = true; envoyer.disabled = true;
@@ -71,6 +86,16 @@ function brancher(): void {
     bulle("user", `<p>${echapper(texte)}</p>`);
     const reponse = bulle("assistant", '<span class="ia-attente" aria-label="L\'assistant écrit"><i></i><i></i><i></i></span>');
     let recu = "";
+    if (!url) {
+      try { recu = await reponseLocale(texte); } catch { recu = "Le service est momentanément indisponible. Vous pouvez [nous écrire](contact.html)."; }
+      await new Promise((r) => setTimeout(r, 350));          // laisse voir l'indicateur d'écriture
+      reponse.innerHTML = versHtml(recu);
+      fil.scrollTop = fil.scrollHeight;
+      historique.push({ role: "assistant", content: recu });
+      sauver();
+      occupe = false; envoyer.disabled = false; champ.focus();
+      return;
+    }
     try {
       const r = await fetch(url, {
         method: "POST",

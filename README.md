@@ -64,6 +64,10 @@ Sans base de données configurée, le formulaire ouvre la messagerie ou WhatsApp
 
 Un assistant répond aux questions des visiteurs dans une fenêtre en bas à droite de toutes les pages.
 
+**Deux modes**
+- **Sans IA** (par défaut, tant que `PUBLIC_ASSISTANT_URL` est vide) : l'assistant cherche la fiche la plus proche dans les contenus du site (FAQ, guides, formations, services, lexique, publiés dans `assistant-fiches.json`) et renvoie vers la bonne page. Aucun coût, aucun service externe.
+- **Avec Claude** (une fois la fonction mise en service, ci-dessous) : réponses rédigées, au fil de l'eau.
+
 **Comment il fonctionne**
 - **Le modèle** : Claude Opus 5.5 d'Anthropic. En cas de refus de sécurité, un autre modèle reprend automatiquement la question (« fallbacks »).
 - **Le serveur** : une fonction Supabase (`supabase/functions/assistant/`) garde la clé Anthropic secrète, vérifie chaque demande, limite les abus (20 questions par visiteur en 10 minutes, 400 par heure au total) et transmet la réponse mot à mot.

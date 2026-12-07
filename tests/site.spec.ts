@@ -291,3 +291,22 @@ test.describe("Assistant IA", () => {
     await expect(page.locator(".ia-msg-erreur")).toContainText("beaucoup de questions");
   });
 });
+
+test.describe("Assistant sans IA (réponses tirées du site)", () => {
+  test.skip(!!process.env.PUBLIC_ASSISTANT_URL, "assistant IA configuré dans cette construction");
+
+  test("répond à partir des guides et de la FAQ, et oriente sinon vers le contact", async ({ page }) => {
+    await page.goto("index.html");
+    await page.locator(".ia-bouton").click();
+    await page.locator(".ia-suggestion", { hasText: "SGI" }).click();
+    const reponse = page.locator(".ia-msg-ia").last();
+    await expect(reponse).toContainText("Choisir une SGI");
+    await expect(reponse.locator('a[href="ressources.html#choisir-sgi"]')).toBeVisible();
+    await page.locator("#ia-question").fill("Est-ce que vous gérez mon argent ?");
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".ia-msg-ia").last()).toContainText("Nous ne recevons jamais de fonds");
+    await page.locator("#ia-question").fill("Quel temps fait-il demain ?");
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".ia-msg-ia").last().locator('a[href="contact.html"]')).toBeVisible();
+  });
+});

@@ -1,0 +1,11 @@
+---
+// Choisit l'illustration d'un guide
+import Brvm from "./Brvm.astro";
+import Sgi from "./Sgi.astro";
+import Arnaque from "./Arnaque.astro";
+interface Props { nom: "brvm" | "sgi" | "arnaque"; titre?: boolean }
+const { nom, titre = true } = Astro.props;
+---
+{nom === "brvm" && <Brvm titre={titre} />}
+{nom === "sgi" && <Sgi titre={titre} />}
+{nom === "arnaque" && <Arnaque titre={titre} />}

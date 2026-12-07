@@ -2,7 +2,17 @@
 titre: La BRVM en bref
 ordre: 1
 resume: Comment fonctionne la bourse commune aux huit pays de l'UEMOA, et comment y accéder.
-visuel: anneaux
+illustration: brvm
+legende: "Le Plateau, quartier d'affaires d'Abidjan où siège la BRVM, au bord de la lagune Ébrié. Illustration NextGen Africa Finance."
+reperes:
+  - valeur: "8"
+    libelle: pays membres de l'UEMOA
+  - valeur: "1"
+    libelle: bourse commune, siège à Abidjan
+  - valeur: "1998"
+    libelle: premières cotations
+  - valeur: "XOF"
+    libelle: franc CFA, monnaie des échanges
 ---
 
 La Bourse régionale des valeurs mobilières (BRVM) est la bourse commune aux huit pays de l'UEMOA : Bénin, Burkina Faso, Côte d'Ivoire, Guinée-Bissau, Mali, Niger, Sénégal et Togo. Son siège est à Abidjan, et elle dispose d'une antenne dans chaque pays membre.

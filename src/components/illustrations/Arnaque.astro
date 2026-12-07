@@ -1,0 +1,75 @@
+---
+// Illustration originale : un téléphone reçoit les messages typiques d'une arnaque à l'investissement ;
+// les signaux d'alerte sont pointés en rouge.
+interface Props { titre?: boolean }
+const { titre = true } = Astro.props;
+const messages = [
+  { y: 150, l: 230, lignes: ["Placement garanti :", "+30 % par mois !"] },
+  { y: 250, l: 220, lignes: ["Offre limitée, décidez", "aujourd'hui !"] },
+  { y: 350, l: 236, lignes: ["Envoyez l'argent sur", "ce numéro : 70 XX XX XX"] },
+];
+const alertes = [
+  { y: 172, texte: "Gain « garanti »", cote: -1 },
+  { y: 272, texte: "Pression pour décider", cote: 1 },
+  { y: 372, texte: "Paiement à un particulier", cote: -1 },
+];
+---
+<svg viewBox="0 0 960 540" role="img" aria-labelledby={titre ? "illu-arnaque-titre" : undefined} aria-hidden={titre ? undefined : "true"} preserveAspectRatio="xMidYMid slice" class="illustration">
+  {titre && <title id="illu-arnaque-titre">Illustration : un téléphone reçoit des messages promettant un gain garanti, pressant de décider et demandant un paiement à un particulier ; trois signaux d'alerte sont pointés en rouge</title>}
+  <defs>
+    <linearGradient id="arnaque-fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C2A78" /><stop offset="1" stop-color="#030D27" />
+    </linearGradient>
+    <radialGradient id="arnaque-lueur" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#E5484D" stop-opacity="0.22" /><stop offset="1" stop-color="#E5484D" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#arnaque-fond)" />
+  <rect width="960" height="540" fill="url(#arnaque-lueur)" />
+  {[[120, 80], [200, 420], [820, 90], [880, 460], [60, 300], [760, 300]].map(([x, y]) => <circle cx={x} cy={y} r="1.8" fill="#fff" opacity="0.5" />)}
+
+  <!-- téléphone -->
+  <g transform="translate(330 40)">
+    <rect width="300" height="470" rx="40" fill="#020818" stroke="#3A4A78" stroke-width="3" />
+    <rect x="16" y="16" width="268" height="438" rx="28" fill="#EEF1F7" />
+    <rect x="16" y="16" width="268" height="64" rx="28" fill="#030D27" />
+    <rect x="16" y="56" width="268" height="24" fill="#030D27" />
+    <circle cx="54" cy="52" r="16" fill="#3A4A78" />
+    <text x="54" y="57" text-anchor="middle" font-family="Sora, system-ui, sans-serif" font-size="14" font-weight="600" fill="#fff">?</text>
+    <text x="80" y="50" font-family="Sora, system-ui, sans-serif" font-size="15" font-weight="600" fill="#fff">Numéro inconnu</text>
+    <text x="80" y="68" font-family="Sora, system-ui, sans-serif" font-size="11" fill="#9FB2EA">« Conseiller en placement »</text>
+    {messages.map((m) => (
+      <g transform={`translate(30 ${m.y - 40})`}>
+        <rect width={m.l} height="70" rx="16" fill="#fff" stroke="#E5484D" stroke-width="2" />
+        <text x="16" y="30" font-family="Sora, system-ui, sans-serif" font-size="15" fill="#030D27">{m.lignes[0]}</text>
+        <text x="16" y="52" font-family="Sora, system-ui, sans-serif" font-size="15" font-weight="600" fill="#030D27">{m.lignes[1]}</text>
+      </g>
+    ))}
+  </g>
+
+  <!-- signaux d'alerte -->
+  {alertes.map((a) => {
+    const xTel = a.cote < 0 ? 360 : 600;
+    const xEtiq = a.cote < 0 ? 40 : 676;
+    return (
+      <g>
+        <line x1={xTel} y1={a.y} x2={a.cote < 0 ? 296 : 676} y2={a.y} stroke="#E5484D" stroke-width="2" stroke-dasharray="5 5" />
+        <circle cx={xTel} cy={a.y} r="5" fill="#E5484D" />
+        <g transform={`translate(${xEtiq} ${a.y - 24})`}>
+          <rect width="256" height="48" rx="24" fill="#E5484D" />
+          <path d="M24 34 L34 14 L44 34 Z" fill="#fff" />
+          <rect x="33" y="21" width="2.4" height="7" fill="#E5484D" />
+          <circle cx="34.2" cy="31" r="1.4" fill="#E5484D" />
+          <text x="56" y="30" font-family="Sora, system-ui, sans-serif" font-size="16" font-weight="600" fill="#fff">{a.texte}</text>
+        </g>
+      </g>
+    );
+  })}
+
+  <!-- grand panneau d'alerte -->
+  <g transform="translate(800 400)">
+    <path d="M0 -70 L72 54 L-72 54 Z" fill="#E5484D" stroke="#fff" stroke-width="5" stroke-linejoin="round" />
+    <rect x="-6" y="-26" width="12" height="46" rx="6" fill="#fff" />
+    <circle cx="0" cy="36" r="7" fill="#fff" />
+  </g>
+</svg>

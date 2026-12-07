@@ -2,7 +2,8 @@
 titre: "Choisir une SGI : les bonnes questions"
 ordre: 2
 resume: "Agrément, frais, suivi du compte : ce qu'il faut vérifier avant d'ouvrir un compte-titres."
-visuel: grille
+illustration: sgi
+legende: "Avant d'ouvrir un compte-titres : quatre points à vérifier. Illustration NextGen Africa Finance."
 ---
 
 La SGI est votre porte d'entrée vers la bourse. Avant d'ouvrir un compte, posez ces questions.

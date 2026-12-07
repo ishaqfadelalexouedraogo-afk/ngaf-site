@@ -3,6 +3,8 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
+import Illustration from "../components/illustrations/Illustration.astro";
+import ParcoursOrdre from "../components/ParcoursOrdre.astro";
 import { parOrdre } from "../lib/format";
 
 const guides = await Promise.all(
@@ -25,7 +27,17 @@ const glossaire = (await getCollection("glossaire")).sort(parOrdre);
           <article class="guide prose" id={g.id}>
             <p class="guide-kicker">Guide {g.data.ordre}</p>
             <h2>{g.data.titre}</h2>
+            <figure class="guide-figure">
+              <Illustration nom={g.data.illustration} />
+              <figcaption>{g.data.legende}</figcaption>
+            </figure>
+            {g.data.reperes && (
+              <dl class="reperes">
+                {g.data.reperes.map((r) => <div><dt>{r.valeur}</dt><dd>{r.libelle}</dd></div>)}
+              </dl>
+            )}
             <Contenu />
+            {g.id === "brvm" && <ParcoursOrdre />}
           </article>
         ))}
 

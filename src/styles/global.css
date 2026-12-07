@@ -499,18 +499,13 @@ p { margin: 0; }
 .insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
 .insight { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
 .insight-visual { display: block; aspect-ratio: 16 / 10; margin-bottom: 22px; position: relative; overflow: hidden; background-color: var(--navy-950); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.insight-visual::after { content: ""; position: absolute; inset: 0; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.insight-visual.v1::after { background: radial-gradient(circle at 70% 120%, transparent 0 18%, rgba(217,182,114,.55) 18.3% 18.8%, transparent 19% 30%, rgba(217,182,114,.35) 30.3% 30.7%, transparent 31% 44%, rgba(217,182,114,.2) 44.3% 44.6%, transparent 45%), radial-gradient(ellipse at 20% 0%, var(--navy-800), transparent 60%); }
-.insight-visual.v2::after { background: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(160deg, transparent 40%, rgba(217,182,114,.6) 40.4% 41%, transparent 41.4%), radial-gradient(ellipse at 100% 100%, var(--navy-800), transparent 60%); }
-.insight-visual.v3::after { background: conic-gradient(from 200deg at 50% 110%, transparent 0 10deg, rgba(217,182,114,.45) 12deg 13deg, transparent 15deg 30deg, rgba(217,182,114,.25) 32deg 33deg, transparent 35deg), radial-gradient(ellipse at 50% 110%, rgba(246,226,178,.35), transparent 45%), radial-gradient(ellipse at 0% 0%, var(--navy-800), transparent 60%); }
-.insight:hover .insight-visual::after { transform: scale(1.08); }
 .insight-kicker { font-size: 14px; font-weight: 600; color: var(--gold-dark); }
 .insight-title { font-family: var(--serif); font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.2; color: var(--navy-950); margin-top: 8px; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1.5px no-repeat; transition: background-size .5s cubic-bezier(.2,.7,.2,1); padding-bottom: 4px; align-self: start; }
 .insight:hover .insight-title, .insight:focus-visible .insight-title { background-size: 100% 1.5px; }
 .insight-text { color: var(--muted); font-size: 16px; margin-top: 10px; }
 @media (max-width: 1080px) { .insight-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 720px) { .insight-grid { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .insight-visual::after, .insight-title { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .insight-title { transition: none; } }
 
 /* =================== Formulaire et guides (version 2) =================== */
 .form-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
@@ -547,3 +542,39 @@ p { margin: 0; }
 /* téléphone : la toile animée est posée sur la carte seule ; la légende reste au-dessus */
 .hero-particles-carte { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .has-particles .map-legend { position: relative; z-index: 1; }
+
+/* =================== Illustrations des guides =================== */
+.illustration { display: block; width: 100%; height: 100%; }
+.guide-figure { margin: 28px 0 8px; }
+.guide-figure .illustration { aspect-ratio: 16 / 9; height: auto; border-radius: 6px; box-shadow: 0 18px 40px rgba(3,13,39,.14); }
+.guide-figure figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
+.reperes { display: grid; grid-template-columns: repeat(4, 1fr); margin: 28px 0 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.reperes div { padding: 18px 16px 18px 0; }
+.reperes div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.reperes dt { font-family: var(--serif); font-size: 2.2rem; line-height: 1; color: var(--gold-dark); }
+.reperes dd { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); line-height: 1.45; }
+.flux { margin: 40px 0 0; padding: 28px; background: var(--navy-950); color: var(--white); border-radius: 6px; }
+.flux figcaption { font-size: 1.15rem; margin-bottom: 20px; color: var(--gold-light); }
+.flux figcaption strong { font-weight: 500; }
+.flux ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: flux; }
+.flux li { counter-increment: flux; position: relative; padding: 52px 16px 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(217,182,114,.25); border-radius: 6px; margin: 0; }
+.flux li::before { content: counter(flux); position: absolute; top: 14px; left: 16px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-light); color: var(--navy-950); font-weight: 600; font-size: 14px; }
+.flux li:not(:last-child)::after { content: ""; position: absolute; top: 27px; right: -12px; width: 12px; height: 2px; background: var(--gold); }
+.flux li strong { display: block; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+.flux li span { font-size: 14.5px; color: rgba(255,255,255,.78); line-height: 1.5; }
+.flux-note { margin: 18px 0 0; font-size: 14px; color: rgba(255,255,255,.7); }
+.insight-visual .illustration { position: absolute; inset: 0; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.insight:hover .insight-visual .illustration { transform: scale(1.06); }
+@media (max-width: 900px) {
+  .reperes { grid-template-columns: 1fr 1fr; }
+  .reperes div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .reperes div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .flux ol { grid-template-columns: 1fr 1fr; }
+  .flux li:nth-child(2)::after { display: none; }
+}
+@media (max-width: 560px) {
+  .flux ol { grid-template-columns: 1fr; }
+  .flux li::after { display: none; }
+  .flux { padding: 22px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .insight-visual .illustration { transition: none; } }

@@ -13,7 +13,8 @@ export default defineConfig({
     { name: "telephone", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: "npx astro preview --port 4321",
+    // « astro preview stop » libère un éventuel serveur resté actif lors d'un lancement précédent
+    command: "npx astro preview stop >/dev/null 2>&1; npx astro preview --port 4321",
     url: "http://localhost:4321/",
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

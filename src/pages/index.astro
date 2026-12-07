@@ -6,6 +6,7 @@ import Icon from "../components/Icon.astro";
 import PoleCard from "../components/PoleCard.astro";
 import EventCard from "../components/EventCard.astro";
 import CtaBand from "../components/CtaBand.astro";
+import Illustration from "../components/illustrations/Illustration.astro";
 import { SITE } from "../config";
 import { enLettres, majuscule, parOrdre } from "../lib/format";
 
@@ -15,7 +16,6 @@ const guides = (await getCollection("guides")).sort(parOrdre);
 const evenements = (await getCollection("evenements")).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 const premier = evenements[0];
 const mois = (d: Date) => new Intl.DateTimeFormat("fr-FR", { month: "long", timeZone: "UTC" }).format(d);
-const VISUELS = { anneaux: "v1", grille: "v2", faisceau: "v3" } as const;
 
 const donnees = {
   "@context": "https://schema.org",
@@ -119,7 +119,7 @@ const donnees = {
       <div class="insight-grid">
         {guides.map((g) => (
           <a class="insight" href={`ressources.html#${g.id}`}>
-            <span class={`insight-visual ${VISUELS[g.data.visuel]}`} aria-hidden="true"></span>
+            <span class="insight-visual"><Illustration nom={g.data.illustration} titre={false} /></span>
             <span class="insight-kicker">Guide</span>
             <span class="insight-title">{g.data.titre}</span>
             <span class="insight-text">{g.data.resume}</span>

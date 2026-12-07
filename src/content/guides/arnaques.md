@@ -2,7 +2,8 @@
 titre: Repérer une arnaque à l'investissement
 ordre: 3
 resume: Les signaux qui doivent alerter, et les bons réflexes pour protéger son épargne.
-visuel: faisceau
+illustration: arnaque
+legende: "Les messages typiques d'une arnaque, et les signaux qui doivent alerter. Illustration NextGen Africa Finance."
 ---
 
 Les fraudes se multiplient, notamment sur les réseaux sociaux et les messageries. Quelques signaux doivent vous alerter.

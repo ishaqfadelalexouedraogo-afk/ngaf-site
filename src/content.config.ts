@@ -83,7 +83,10 @@ const guides = defineCollection({
     titre: texte,
     ordre: z.number().int().positive(),
     resume: texte,
-    visuel: z.enum(["anneaux", "grille", "faisceau"]),
+    illustration: z.enum(["brvm", "sgi", "arnaque"]),
+    legende: texte,
+    // chiffres repères affichés en tête du guide (facultatif)
+    reperes: z.array(z.object({ valeur: texte, libelle: texte })).optional(),
   }),
 });
 

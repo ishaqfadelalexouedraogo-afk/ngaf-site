@@ -1,0 +1,16 @@
+---
+// Schéma pédagogique : le chemin d'un ordre de bourse, de l'épargnant jusqu'au règlement
+const etapes = [
+  { titre: "Vous", texte: "Vous donnez un ordre d'achat ou de vente, avec un prix limite." },
+  { titre: "Votre SGI", texte: "L'intermédiaire agréé vérifie votre compte et transmet l'ordre." },
+  { titre: "La BRVM", texte: "Les ordres d'achat et de vente se rencontrent : le cours se forme." },
+  { titre: "Le DC/BR", texte: "Les titres et l'argent changent de compte : l'opération est réglée." },
+];
+---
+<figure class="flux">
+  <figcaption><strong>Le parcours d'un ordre de bourse</strong></figcaption>
+  <ol>
+    {etapes.map((e) => <li><strong>{e.titre}</strong><span>{e.texte}</span></li>)}
+  </ol>
+  <p class="flux-note">À chaque étape, l'AMF-UMOA surveille le marché et agrée les intervenants.</p>
+</figure>

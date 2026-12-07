@@ -12,6 +12,8 @@ export const SITE = {
     email: (env.PUBLIC_CONTACT_EMAIL ?? "").trim(),
     whatsapp: (env.PUBLIC_CONTACT_WHATSAPP ?? "").replace(/\D/g, ""),
   },
+  // adresse de la fonction de l'assistant IA (vide : l'assistant n'apparaît pas)
+  assistant: (env.PUBLIC_ASSISTANT_URL ?? "").trim(),
   supabase: {
     url: (env.PUBLIC_SUPABASE_URL ?? "").trim().replace(/\/$/, ""),
     cle: (env.PUBLIC_SUPABASE_ANON_KEY ?? "").trim(),

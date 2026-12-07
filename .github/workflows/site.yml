@@ -23,6 +23,7 @@ jobs:
       PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
       PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
       PUBLIC_CONTACT_WHATSAPP: ${{ vars.PUBLIC_CONTACT_WHATSAPP }}
+      PUBLIC_ASSISTANT_URL: ${{ vars.PUBLIC_ASSISTANT_URL }}
       PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
       PUBLIC_SUPABASE_ANON_KEY: ${{ vars.PUBLIC_SUPABASE_ANON_KEY }}
     steps:
@@ -38,6 +39,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Tester le site
         run: npm test
+      - name: Tester le cœur de l'assistant IA
+        run: npm run test:assistant
       - name: Tester les règles de la base de données
         run: |
           sudo systemctl start postgresql

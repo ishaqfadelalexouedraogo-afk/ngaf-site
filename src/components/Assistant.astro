@@ -1,0 +1,45 @@
+---
+// Assistant IA : bouton flottant et fenêtre de discussion. Reste ouvert d'une page à l'autre.
+import { SITE } from "../config";
+const SUGGESTIONS = [
+  "Qu'est-ce que la BRVM ?",
+  "Comment choisir une SGI ?",
+  "Quelle formation pour débuter ?",
+];
+---
+<div class="ia" transition:persist="assistant" data-url={SITE.assistant} data-cle={SITE.supabase.cle}>
+  <button class="ia-bouton" type="button" aria-expanded="false" aria-controls="ia-fenetre" aria-label="Poser une question à l'assistant">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+    <span>Une question&nbsp;?</span>
+  </button>
+  <section id="ia-fenetre" class="ia-fenetre" role="dialog" aria-modal="false" aria-labelledby="ia-titre" hidden>
+    <header class="ia-entete">
+      <span class="ia-orbe" aria-hidden="true"></span>
+      <div>
+        <h2 id="ia-titre">Assistant NGAF</h2>
+        <p>Réponses pédagogiques, jamais de conseil d'achat.</p>
+      </div>
+      <button class="ia-fermer" type="button" aria-label="Fermer l'assistant">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
+    </header>
+    <div class="ia-fil" aria-live="polite">
+      <div class="ia-msg ia-msg-ia">Bonjour&nbsp;! Je peux vous expliquer la bourse régionale, l'épargne ou nos formations. Que souhaitez-vous savoir&nbsp;?</div>
+      <div class="ia-suggestions">
+        {SUGGESTIONS.map((s) => <button type="button" class="ia-suggestion">{s}</button>)}
+      </div>
+    </div>
+    <form class="ia-saisie">
+      <label class="sr-only" for="ia-question">Votre question</label>
+      <textarea id="ia-question" name="question" rows="1" maxlength="1000" placeholder="Posez votre question…" required></textarea>
+      <button type="submit" aria-label="Envoyer la question">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+    </form>
+    <p class="ia-mention">Assistant automatisé (IA). N'indiquez pas de données personnelles. Vos questions sont traitées par Anthropic pour générer la réponse. <a href="confidentialite.html">En savoir plus</a></p>
+  </section>
+</div>
+
+<script>
+  import "../scripts/assistant";
+</script>

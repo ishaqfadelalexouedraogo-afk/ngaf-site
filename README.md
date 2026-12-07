@@ -37,6 +37,7 @@ Les réglages se font dans GitHub, onglet **Settings → Secrets and variables �
 | `PUBLIC_SITE_URL` | Adresse du site, par exemple `https://ishaqfadelalexouedraogo-afk.github.io/ngaf-site/` |
 | `PUBLIC_CONTACT_EMAIL` | E-mail de contact (laisser vide pour le masquer) |
 | `PUBLIC_CONTACT_WHATSAPP` | Numéro WhatsApp au format international sans « + », par exemple `22670000000` |
+| `PUBLIC_ASSISTANT_URL` | Adresse de la fonction de l'assistant IA (vide : assistant masqué) |
 | `PUBLIC_SUPABASE_URL` | URL du projet Supabase |
 | `PUBLIC_SUPABASE_ANON_KEY` | Clé publique Supabase (« publishable » ou « anon ») |
 
@@ -58,6 +59,47 @@ La clé publique est faite pour être visible dans le navigateur. La sécurité 
 **Ne jamais** mettre la clé secrète (« service_role » ou « secret ») dans le site ou dans GitHub.
 
 Sans base de données configurée, le formulaire ouvre la messagerie ou WhatsApp du visiteur avec le message prérempli.
+
+## Assistant IA
+
+Un assistant répond aux questions des visiteurs dans une fenêtre en bas à droite de toutes les pages.
+
+**Comment il fonctionne**
+- **Le modèle** : Claude Opus 5.5 d'Anthropic. En cas de refus de sécurité, un autre modèle reprend automatiquement la question (« fallbacks »).
+- **Le serveur** : une fonction Supabase (`supabase/functions/assistant/`) garde la clé Anthropic secrète, vérifie chaque demande, limite les abus (20 questions par visiteur en 10 minutes, 400 par heure au total) et transmet la réponse mot à mot.
+- **Ses connaissances** : le contenu du site, regroupé à chaque construction dans `assistant-connaissances.txt` (FAQ, formations, guides, lexique, agenda, pôles). Modifier un contenu met l'assistant à jour, sans rien d'autre à faire.
+- **Ses règles** (`supabase/functions/assistant/consignes.ts`) : éducation financière uniquement, jamais de recommandation d'achat ou de vente, jamais de date, de prix ni de nom inventé, alerte en cas de fraude au nom de NGAF, renvoi vers les pages du site.
+
+**Mise en service (environ 15 minutes)**
+
+1. Créer un compte sur [console.anthropic.com](https://console.anthropic.com), ajouter un moyen de paiement et créer une clé API. Fixer une limite de dépenses mensuelle dans les réglages de facturation.
+2. Installer l'outil Supabase sur votre ordinateur ([instructions](https://supabase.com/docs/guides/cli)) et se connecter au projet :
+
+   ```bash
+   supabase login
+   ```
+
+   ```bash
+   supabase link --project-ref VOTRE_PROJET
+   ```
+
+3. Enregistrer les réglages secrets de la fonction (la clé ne va jamais dans GitHub ni dans le site) :
+
+   ```bash
+   supabase secrets set ANTHROPIC_API_KEY=sk-ant-... SITE_URL=https://ishaqfadelalexouedraogo-afk.github.io/ngaf-site/ ORIGINES_AUTORISEES=https://ishaqfadelalexouedraogo-afk.github.io
+   ```
+
+4. Déployer la fonction :
+
+   ```bash
+   supabase functions deploy assistant --no-verify-jwt
+   ```
+
+5. Dans GitHub, ajouter la variable `PUBLIC_ASSISTANT_URL` = `https://VOTRE_PROJET.supabase.co/functions/v1/assistant`, puis relancer la publication. Tant que cette variable est vide, l'assistant n'apparaît pas.
+
+**Coût indicatif** : chaque question coûte de l'ordre de 1 à 2 centimes d'euro avec Claude Opus 5.5 (la base de connaissances est marquée pour la mise en cache, qui divise son coût par vingt quand elle s'applique). Pour réduire la facture, on peut passer à un modèle plus économique en changeant `MODELE` dans `coeur.ts`.
+
+**Tests** : `npm run test:assistant` vérifie le cœur de l'assistant avec un faux modèle, sans clé ni frais. Les tests du site vérifient la fenêtre de discussion.
 
 ## Publication sur GitHub Pages
 

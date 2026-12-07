@@ -248,3 +248,46 @@ test.describe("Navigation sans rechargement", () => {
     expect(problemes).toEqual([]);
   });
 });
+
+test.describe("Assistant IA", () => {
+  const URL_ASSISTANT = "https://projet-test.supabase.co/functions/v1/assistant";
+  test.skip(!process.env.PUBLIC_ASSISTANT_URL, "assistant non configuré dans cette construction");
+
+  test("répond au fil de l'eau, garde la conversation d'une page à l'autre", async ({ page, isMobile }) => {
+    let corps: { messages: Array<{ role: string; content: string }> } | undefined;
+    await page.route(URL_ASSISTANT, async (route) => {
+      corps = route.request().postDataJSON();
+      await route.fulfill({ status: 200, contentType: "text/plain; charset=utf-8",
+        body: "La **BRVM** est la bourse commune aux huit pays de l'UEMOA.\n- Siège à Abidjan\n- Accès par une SGI agréée\n\nVoir [nos formations](formations.html)." });
+    });
+    await page.goto("index.html");
+    await page.locator(".ia-bouton").click();
+    await expect(page.locator("#ia-fenetre")).toBeVisible();
+    await page.locator(".ia-suggestion").first().click();
+    const reponse = page.locator(".ia-msg-ia").last();
+    await expect(reponse.locator("strong")).toHaveText("BRVM");
+    await expect(reponse.locator("li")).toHaveCount(2);
+    await expect(reponse.locator('a[href="formations.html"]')).toHaveText("nos formations");
+    expect(corps?.messages.at(-1)).toEqual({ role: "user", content: "Qu'est-ce que la BRVM ?" });
+    // la conversation reste ouverte en changeant de page
+    if (isMobile) await page.locator(".ia-fermer").click();
+    await page.locator('#menu a[href="formations.html"], a.brand').first().click({ force: true });
+    await expect(page.locator(".ia-msg-moi")).toHaveCount(1);
+  });
+
+  test("n'interprète jamais le HTML reçu et signale les pannes", async ({ page }) => {
+    await page.route(URL_ASSISTANT, (route) => route.fulfill({ status: 200, contentType: "text/plain", body: '<img src=x onerror="window.pirate=1">[piège](javascript:alert(1))' }));
+    await page.goto("index.html");
+    await page.locator(".ia-bouton").click();
+    await page.locator("#ia-question").fill("test");
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".ia-msg-ia").last()).toContainText("<img");
+    expect(await page.evaluate(() => (window as unknown as { pirate?: number }).pirate)).toBeUndefined();
+    await expect(page.locator(".ia-msg-ia a")).toHaveCount(0);
+    await page.unroute(URL_ASSISTANT);
+    await page.route(URL_ASSISTANT, (route) => route.fulfill({ status: 429, body: "Vous avez posé beaucoup de questions en peu de temps." }));
+    await page.locator("#ia-question").fill("encore");
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".ia-msg-erreur")).toContainText("beaucoup de questions");
+  });
+});

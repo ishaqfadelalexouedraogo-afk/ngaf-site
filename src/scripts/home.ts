@@ -111,8 +111,8 @@ function demarrer(): void {
     let W = 0, H = 0, dpr = 1, scale = 1, mx = 0, my = 0, reposAJour = false;
 
     // continent, autres pays de l'UEMOA, Burkina Faso, Côte d'Ivoire
-    const COLORS = ["rgb(150,172,240)", "rgb(176,138,78)", "rgb(252,238,205)", "rgb(226,190,118)"];
-    const ALPHA = [0.5, 0.75, 1, 1];
+    const COLORS = ["rgb(255,240,205)", "rgb(255,236,190)", "rgb(255,255,250)", "rgb(255,246,220)"];
+    const ALPHA = [0.38, 0.5, 0.9, 0.8];
     const SIZE = [1.25, 1.4, 1.8, 1.7];
     const taille = (i: number) => SIZE[k8[i]] * (0.85 + scale * 0.5) * (0.8 + 0.2 * (pz[i] + 1));
 
@@ -126,14 +126,27 @@ function demarrer(): void {
       const c = contours.getContext("2d")!;
       c.setTransform(dprCouche * scale, 0, 0, dprCouche * scale, dprCouche * (mx - VB.x * scale - f.x), dprCouche * (my - VB.y * scale - f.y));
       c.lineJoin = "round";
-      c.lineWidth = 0.9 / scale; c.strokeStyle = "rgba(190,205,255,0.22)";
+      // continent doré en volume : dégradé or, ombre portée, puis reflet clair en haut à gauche
+      const or = c.createLinearGradient(40, 0, 620, 740);
+      or.addColorStop(0, "#F1D9A2"); or.addColorStop(0.35, "#DDB872"); or.addColorStop(0.7, "#B89050"); or.addColorStop(1, "#7A5A24");
+      c.save();
+      c.shadowColor = "rgba(0,0,0,0.55)"; c.shadowBlur = 30 * dprCouche; c.shadowOffsetY = 18 * dprCouche;
+      c.fillStyle = or; tousPays.forEach((f) => c.fill(f));
+      c.restore();
+      // second passage sans ombre : chaque pays projetait son ombre sur ses voisins
+      c.fillStyle = or; tousPays.forEach((f) => c.fill(f));
+      const reflet = c.createLinearGradient(0, 0, 700, 740);
+      reflet.addColorStop(0, "rgba(255,255,255,0.3)"); reflet.addColorStop(0.4, "rgba(255,255,255,0)");
+      c.fillStyle = reflet; tousPays.forEach((f) => c.fill(f));
+      // frontières fines et pays mis en avant
+      c.lineWidth = 0.8 / scale; c.strokeStyle = "rgba(3,13,39,0.28)";
       tousPays.forEach((f) => c.stroke(f));
-      c.fillStyle = "rgba(184,144,80,0.10)"; uemoaFormes.forEach((f) => c.fill(f));
-      c.fillStyle = "rgba(217,182,114,0.30)"; ciForme.forEach((f) => c.fill(f));
-      c.fillStyle = "rgba(246,226,178,0.36)"; bfForme.forEach((f) => c.fill(f));
+      c.fillStyle = "rgba(255,244,214,0.16)"; uemoaFormes.forEach((f) => c.fill(f));
+      c.fillStyle = "rgba(255,241,208,0.6)"; ciForme.forEach((f) => c.fill(f));
+      c.fillStyle = "rgba(255,247,226,0.88)"; bfForme.forEach((f) => c.fill(f));
       c.lineWidth = 2 / scale;
-      c.strokeStyle = "rgba(217,182,114,0.95)"; ciForme.forEach((f) => c.stroke(f));
-      c.strokeStyle = "rgba(250,236,200,1)"; bfForme.forEach((f) => c.stroke(f));
+      c.strokeStyle = "rgba(255,250,235,0.95)"; ciForme.forEach((f) => c.stroke(f));
+      c.strokeStyle = "rgba(255,255,255,1)"; bfForme.forEach((f) => c.stroke(f));
     };
     // image au repos : contours et particules fusionnés en une seule couche
     const dessinerRepos = () => {
@@ -289,7 +302,7 @@ function demarrer(): void {
         g.addColorStop(0, "rgba(255,244,214,0)"); g.addColorStop(0.5, "rgba(255,244,214,0.5)"); g.addColorStop(1, "rgba(255,244,214,0)");
         ctx.globalCompositeOperation = "source-atop";
         ctx.fillStyle = g;
-        ctx.fillRect(Math.max(X0, rx - larg), Y0, larg * 2, bh);
+        ctx.fillRect(X0, Y0, bw, bh);
         ctx.globalCompositeOperation = "source-over";
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         // scintillement : quelques particules s'illuminent à tour de rôle
@@ -326,7 +339,10 @@ function demarrer(): void {
           ctx.font = "500 14px Sora, system-ui, sans-serif";
           ctx.textBaseline = "middle"; ctx.textAlign = lx < x ? "right" : "left";
           const tx = bx0 + (lx < x ? -20 : 20);
-          ctx.lineWidth = 4; ctx.strokeStyle = "rgba(3,13,39,0.85)"; ctx.strokeText(text, tx, by0);
+          // étiquette sur pastille bleu nuit, lisible sur le continent doré comme sur le fond
+          const lt = ctx.measureText(text).width, px0 = lx < x ? tx - lt - 10 : tx - 10;
+          ctx.fillStyle = "rgba(3,13,39,0.88)";
+          ctx.beginPath(); ctx.roundRect(px0, by0 - 13, lt + 20, 26, 13); ctx.fill();
           ctx.fillStyle = color; ctx.fillText(text, tx, by0);
         };
         etiquette(bfx, bfy, bfx + 70, bfy - 150, "Burkina Faso", "rgb(252,238,205)");

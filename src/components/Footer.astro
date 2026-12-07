@@ -1,14 +1,15 @@
 ---
 import { Image } from "astro:assets";
-import icone from "../assets/img/logo-icon.png";
+import logoClair from "../assets/img/logo-ngaf-clair.png";
 import { SITE } from "../config";
 const annee = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <Image src={icone} alt="" width={56} height={56} densities={[1, 2]} format="webp" />
-      <p><strong>{SITE.nom}</strong><br />{SITE.signature}</p>
+      <a href="index.html" aria-label={`${SITE.nom}, retour à l'accueil`}>
+        <Image src={logoClair} alt={`${SITE.nom} – ${SITE.signature}`} height={78} densities={[1, 2]} format="webp" />
+      </a>
     </div>
     <nav aria-label="Le cabinet">
       <h2>Le cabinet</h2>

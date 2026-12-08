@@ -78,74 +78,4219 @@
     "capitalisation": {
       "actions": 19157757864580,
       "obligations": 13442234594668
-    }
+    },
+    "cote": [
+      {
+        "symbole": "NTLC",
+        "nom": "NESTLE CI",
+        "compartiment": "Prestige",
+        "secteur": "Consommation de base",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 12500,
+        "precedent": 12040,
+        "ouverture": 12800,
+        "variationJour": 3.82,
+        "volume": 244,
+        "valeur": 3122500,
+        "variationAnnuelle": 17.37,
+        "dividende": 369.6,
+        "dateDividende": "2026-09-07",
+        "rendement": 2.96,
+        "per": 14.97
+      },
+      {
+        "symbole": "PALC",
+        "nom": "PALM CI",
+        "compartiment": "Prestige",
+        "secteur": "Consommation de base",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 7400,
+        "precedent": 7440,
+        "ouverture": 7440,
+        "variationJour": -0.54,
+        "volume": 624,
+        "valeur": 4632030,
+        "variationAnnuelle": -8.64,
+        "dividende": 441.04,
+        "dateDividende": "2026-06-29",
+        "rendement": 5.96,
+        "per": 7.38
+      },
+      {
+        "symbole": "SPHC",
+        "nom": "SAPH CI",
+        "compartiment": "Prestige",
+        "secteur": "Consommation de base",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 7770,
+        "precedent": 7500,
+        "ouverture": 7500,
+        "variationJour": 3.6,
+        "volume": 320,
+        "valeur": 2471885,
+        "variationAnnuelle": -1.65,
+        "dividende": 430.32,
+        "dateDividende": "2026-08-28",
+        "rendement": 5.54,
+        "per": 7.95
+      },
+      {
+        "symbole": "SMBC",
+        "nom": "SMB CI",
+        "compartiment": "Prestige",
+        "secteur": "Énergie",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 17500,
+        "precedent": 17490,
+        "ouverture": 17495,
+        "variationJour": 0.06,
+        "volume": 462,
+        "valeur": 8090700,
+        "variationAnnuelle": 84.21,
+        "dividende": 704,
+        "dateDividende": "2026-09-18",
+        "rendement": 4.02,
+        "per": 10.43
+      },
+      {
+        "symbole": "TTLC",
+        "nom": "TOTALENERGIES MARKETING CI",
+        "compartiment": "Prestige",
+        "secteur": "Énergie",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 2900,
+        "precedent": 2810,
+        "ouverture": 2935,
+        "variationJour": 3.2,
+        "volume": 933,
+        "valeur": 2724640,
+        "variationAnnuelle": 24.2,
+        "dividende": 139.77,
+        "dateDividende": "2026-08-31",
+        "rendement": 4.82,
+        "per": 20.09
+      },
+      {
+        "symbole": "TTLS",
+        "nom": "TOTALENERGIES MARKETING SN",
+        "compartiment": "Prestige",
+        "secteur": "Énergie",
+        "pays": "Sénégal",
+        "suspendu": false,
+        "cours": 3550,
+        "precedent": 3595,
+        "ouverture": 3550,
+        "variationJour": -1.25,
+        "volume": 4871,
+        "valeur": 17311405,
+        "variationAnnuelle": 42,
+        "dividende": 176.65,
+        "dateDividende": "2026-07-17",
+        "rendement": 4.98,
+        "per": 17.06
+      },
+      {
+        "symbole": "ECOC",
+        "nom": "ECOBANK COTE D'IVOIRE",
+        "compartiment": "Prestige",
+        "secteur": "Services financiers",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 13700,
+        "precedent": 13700,
+        "ouverture": 13700,
+        "variationJour": 0,
+        "volume": 3708,
+        "valeur": 50795825,
+        "variationAnnuelle": -14.38,
+        "dividende": 781.44,
+        "dateDividende": "2026-05-26",
+        "rendement": 5.7,
+        "per": 11.88
+      },
+      {
+        "symbole": "SGBC",
+        "nom": "SOCIETE GENERALE COTE D'IVOIRE",
+        "compartiment": "Prestige",
+        "secteur": "Services financiers",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 37370,
+        "precedent": 37000,
+        "ouverture": 37010,
+        "variationJour": 1,
+        "volume": 4225,
+        "valeur": 157036035,
+        "variationAnnuelle": 25,
+        "dividende": 2298.75,
+        "dateDividende": "2026-08-24",
+        "rendement": 6.15,
+        "per": 11.47
+      },
+      {
+        "symbole": "SIBC",
+        "nom": "SOCIETE IVOIRIENNE DE BANQUE",
+        "compartiment": "Prestige",
+        "secteur": "Services financiers",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 7550,
+        "precedent": 7495,
+        "ouverture": 7500,
+        "variationJour": 0.73,
+        "volume": 25822,
+        "valeur": 182069070,
+        "variationAnnuelle": 31.3,
+        "dividende": 374,
+        "dateDividende": "2026-07-31",
+        "rendement": 4.95,
+        "per": 13.58
+      },
+      {
+        "symbole": "ONTBF",
+        "nom": "ONATEL BF",
+        "compartiment": "Prestige",
+        "secteur": "Télécommunications",
+        "pays": "Burkina Faso",
+        "suspendu": false,
+        "cours": 2880,
+        "precedent": 2820,
+        "ouverture": 2895,
+        "variationJour": 2.13,
+        "volume": 1203,
+        "valeur": 3407520,
+        "variationAnnuelle": 15.9,
+        "dividende": 145.32,
+        "dateDividende": "2026-06-15",
+        "rendement": 5.05,
+        "per": 13.49
+      },
+      {
+        "symbole": "ORAC",
+        "nom": "ORANGE COTE D'IVOIRE",
+        "compartiment": "Prestige",
+        "secteur": "Télécommunications",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 19350,
+        "precedent": 19350,
+        "ouverture": 19400,
+        "variationJour": 0,
+        "volume": 1520,
+        "valeur": 29247750,
+        "variationAnnuelle": 35.79,
+        "dividende": 704,
+        "dateDividende": "2026-06-08",
+        "rendement": 3.64,
+        "per": 17.37
+      },
+      {
+        "symbole": "SNTS",
+        "nom": "SONATEL SN",
+        "compartiment": "Prestige",
+        "secteur": "Télécommunications",
+        "pays": "Sénégal",
+        "suspendu": false,
+        "cours": 4100,
+        "precedent": 4080,
+        "ouverture": 4100,
+        "variationJour": 0.49,
+        "volume": 86244,
+        "valeur": 353307025,
+        "variationAnnuelle": 56.97,
+        "dividende": 174,
+        "dateDividende": "2026-05-26",
+        "rendement": 4.24,
+        "per": 9.91
+      },
+      {
+        "symbole": "SCRC",
+        "nom": "SUCRIVOIRE",
+        "compartiment": "Principal",
+        "secteur": "Consommation de base",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 1390,
+        "precedent": 1400,
+        "ouverture": 1350,
+        "variationJour": -0.71,
+        "volume": 4938,
+        "valeur": 6762595,
+        "variationAnnuelle": 31.13,
+        "dividende": 40.5,
+        "dateDividende": "2021-08-20",
+        "rendement": 2.91,
+        "per": null
+      },
+      {
+        "symbole": "SICC",
+        "nom": "SICOR CI",
+        "compartiment": "Principal",
+        "secteur": "Consommation de base",
+        "pays": "Côte d'Ivoire",
+        "suspendu": true,
+        "cours": 8400,
+        "precedent": 8400,
+        "ouverture": null,
+        "variationJour": 0,
+        "volume": 0,
+        "valeur": 0,
+        "variationAnnuelle": 154.55,
+        "dividende": 1919,
+        "dateDividende": "2000-09-25",
+        "rendement": null,
+        "per": null
+      },
+      {
+        "symbole": "SLBC",
+        "nom": "SOLIBRA CI",
+        "compartiment": "Principal",
+        "secteur": "Consommation de base",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 37600,
+        "precedent": 38000,
+        "ouverture": 38000,
+        "variationJour": -1.05,
+        "volume": 49,
+        "valeur": 1852600,
+        "variationAnnuelle": 30.1,
+        "dividende": 1871.76,
+        "dateDividende": "2026-07-30",
+        "rendement": 4.98,
+        "per": 13.52
+      },
+      {
+        "symbole": "SOGC",
+        "nom": "SOGB CI",
+        "compartiment": "Principal",
+        "secteur": "Consommation de base",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 7350,
+        "precedent": 7300,
+        "ouverture": 7305,
+        "variationJour": 0.68,
+        "volume": 438,
+        "valeur": 3221145,
+        "variationAnnuelle": -6.96,
+        "dividende": 501.6,
+        "dateDividende": "2026-08-06",
+        "rendement": 6.82,
+        "per": 12.71
+      },
+      {
+        "symbole": "STBC",
+        "nom": "SITAB CI",
+        "compartiment": "Principal",
+        "secteur": "Consommation de base",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 20500,
+        "precedent": 20800,
+        "ouverture": 21000,
+        "variationJour": -1.44,
+        "volume": 487,
+        "valeur": 10124250,
+        "variationAnnuelle": 3.64,
+        "dividende": 1707.2,
+        "dateDividende": "2026-08-13",
+        "rendement": 8.33,
+        "per": 10.09
+      },
+      {
+        "symbole": "UNLC",
+        "nom": "UNILEVER CI",
+        "compartiment": "Principal",
+        "secteur": "Consommation de base",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 40000,
+        "precedent": 38850,
+        "ouverture": 40000,
+        "variationJour": 2.96,
+        "volume": 1,
+        "valeur": 40000,
+        "variationAnnuelle": 16.87,
+        "dividende": 1233,
+        "dateDividende": "2012-07-09",
+        "rendement": null,
+        "per": 573.66
+      },
+      {
+        "symbole": "ABJC",
+        "nom": "SERVAIR ABIDJAN CI",
+        "compartiment": "Principal",
+        "secteur": "Consommation discrétionnaire",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 2550,
+        "precedent": 2590,
+        "ouverture": 2590,
+        "variationJour": -1.54,
+        "volume": 1579,
+        "valeur": 4081025,
+        "variationAnnuelle": -12.07,
+        "dividende": 201.52,
+        "dateDividende": "2026-09-30",
+        "rendement": 7.9,
+        "per": 20.91
+      },
+      {
+        "symbole": "BNBC",
+        "nom": "BERNABE CI",
+        "compartiment": "Principal",
+        "secteur": "Consommation discrétionnaire",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 1880,
+        "precedent": 1890,
+        "ouverture": 1880,
+        "variationJour": -0.53,
+        "volume": 250,
+        "valeur": 472670,
+        "variationAnnuelle": 33.33,
+        "dividende": 150,
+        "dateDividende": "2023-07-24",
+        "rendement": 7.98,
+        "per": 557.98
+      },
+      {
+        "symbole": "CFAC",
+        "nom": "CFAO MOTORS CI",
+        "compartiment": "Principal",
+        "secteur": "Consommation discrétionnaire",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 1195,
+        "precedent": 1195,
+        "ouverture": 1195,
+        "variationJour": 0,
+        "volume": 3311,
+        "valeur": 3949920,
+        "variationAnnuelle": -16.43,
+        "dividende": 55.44,
+        "dateDividende": "2026-08-14",
+        "rendement": 4.64,
+        "per": 25.75
+      },
+      {
+        "symbole": "LNBB",
+        "nom": "LOTERIE NATIONALE DU BENIN",
+        "compartiment": "Principal",
+        "secteur": "Consommation discrétionnaire",
+        "pays": "Bénin",
+        "suspendu": false,
+        "cours": 3800,
+        "precedent": 3820,
+        "ouverture": 3800,
+        "variationJour": -0.52,
+        "volume": 711,
+        "valeur": 2701800,
+        "variationAnnuelle": -11.53,
+        "dividende": 164.17,
+        "dateDividende": "2026-08-03",
+        "rendement": 4.32,
+        "per": 16.44
+      },
+      {
+        "symbole": "NEIC",
+        "nom": "NEI-CEDA CI",
+        "compartiment": "Principal",
+        "secteur": "Consommation discrétionnaire",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 1600,
+        "precedent": 1700,
+        "ouverture": 1700,
+        "variationJour": -5.88,
+        "volume": 360,
+        "valeur": 593320,
+        "variationAnnuelle": 33.33,
+        "dividende": 140.4,
+        "dateDividende": "2026-09-10",
+        "rendement": 8.77,
+        "per": 10.03
+      },
+      {
+        "symbole": "PRSC",
+        "nom": "TRACTAFRIC MOTORS CI",
+        "compartiment": "Principal",
+        "secteur": "Consommation discrétionnaire",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 3800,
+        "precedent": 3750,
+        "ouverture": 3750,
+        "variationJour": 1.33,
+        "volume": 559,
+        "valeur": 2077160,
+        "variationAnnuelle": -1.94,
+        "dividende": 183.92,
+        "dateDividende": "2026-10-23",
+        "rendement": 4.84,
+        "per": 16.44
+      },
+      {
+        "symbole": "UNXC",
+        "nom": "UNIWAX CI",
+        "compartiment": "Principal",
+        "secteur": "Consommation discrétionnaire",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 1845,
+        "precedent": 1850,
+        "ouverture": 1805,
+        "variationJour": -0.27,
+        "volume": 839,
+        "valeur": 1546680,
+        "variationAnnuelle": 31.79,
+        "dividende": 60.75,
+        "dateDividende": "2022-07-29",
+        "rendement": 3.29,
+        "per": null
+      },
+      {
+        "symbole": "SHEC",
+        "nom": "VIVO ENERGY CI",
+        "compartiment": "Principal",
+        "secteur": "Énergie",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 2000,
+        "precedent": 1940,
+        "ouverture": 1950,
+        "variationJour": 3.09,
+        "volume": 1381,
+        "valeur": 2725640,
+        "variationAnnuelle": 38.41,
+        "dividende": 85.07,
+        "dateDividende": "2026-09-25",
+        "rendement": 4.25,
+        "per": 20.9
+      },
+      {
+        "symbole": "BBGC",
+        "nom": "BRIDGE BANK GROUP CI",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 8400,
+        "precedent": 8400,
+        "ouverture": 8400,
+        "variationJour": 0,
+        "volume": 3755,
+        "valeur": 31516760,
+        "variationAnnuelle": null,
+        "dividende": null,
+        "dateDividende": null,
+        "rendement": null,
+        "per": null
+      },
+      {
+        "symbole": "BICB",
+        "nom": "BIIC BN",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Bénin",
+        "suspendu": false,
+        "cours": 7700,
+        "precedent": 7600,
+        "ouverture": 7750,
+        "variationJour": 1.32,
+        "volume": 776,
+        "valeur": 5935535,
+        "variationAnnuelle": 54.77,
+        "dividende": 254.6,
+        "dateDividende": "2026-07-31",
+        "rendement": 3.31,
+        "per": 12.27
+      },
+      {
+        "symbole": "BICC",
+        "nom": "BICI CI",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 30895,
+        "precedent": 29800,
+        "ouverture": 30900,
+        "variationJour": 3.67,
+        "volume": 42,
+        "valeur": 1293785,
+        "variationAnnuelle": 58.88,
+        "dividende": 1157.2,
+        "dateDividende": "2026-07-06",
+        "rendement": 3.75,
+        "per": 14.1
+      },
+      {
+        "symbole": "BOAB",
+        "nom": "BANK OF AFRICA BN",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Bénin",
+        "suspendu": false,
+        "cours": 8500,
+        "precedent": 8500,
+        "ouverture": 8700,
+        "variationJour": 0,
+        "volume": 1182,
+        "valeur": 10088900,
+        "variationAnnuelle": 45.3,
+        "dividende": 585,
+        "dateDividende": "2026-05-26",
+        "rendement": 6.88,
+        "per": 17.15
+      },
+      {
+        "symbole": "BOABF",
+        "nom": "BANK OF AFRICA BF",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Burkina Faso",
+        "suspendu": false,
+        "cours": 7800,
+        "precedent": 7500,
+        "ouverture": 7695,
+        "variationJour": 4,
+        "volume": 1235,
+        "valeur": 9609280,
+        "variationAnnuelle": 108,
+        "dividende": 397,
+        "dateDividende": "2026-04-23",
+        "rendement": 5.09,
+        "per": 17.83
+      },
+      {
+        "symbole": "BOAC",
+        "nom": "BANK OF AFRICA CI",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 11660,
+        "precedent": 11395,
+        "ouverture": 11595,
+        "variationJour": 2.33,
+        "volume": 1279,
+        "valeur": 14869370,
+        "variationAnnuelle": 62.4,
+        "dividende": 597.53,
+        "dateDividende": "2026-05-06",
+        "rendement": 5.12,
+        "per": 13.12
+      },
+      {
+        "symbole": "BOAM",
+        "nom": "BANK OF AFRICA ML",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Mali",
+        "suspendu": false,
+        "cours": 5540,
+        "precedent": 5600,
+        "ouverture": 5600,
+        "variationJour": -1.07,
+        "volume": 2377,
+        "valeur": 13237360,
+        "variationAnnuelle": 38.5,
+        "dividende": 305.04,
+        "dateDividende": "2026-06-03",
+        "rendement": 5.51,
+        "per": 13.72
+      },
+      {
+        "symbole": "BOAN",
+        "nom": "BANK OF AFRICA NG",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Niger",
+        "suspendu": false,
+        "cours": 4400,
+        "precedent": 4400,
+        "ouverture": 4400,
+        "variationJour": 0,
+        "volume": 410,
+        "valeur": 1792150,
+        "variationAnnuelle": 68.58,
+        "dividende": 209.25,
+        "dateDividende": "2025-06-03",
+        "rendement": 4.76,
+        "per": 223.62
+      },
+      {
+        "symbole": "BOAS",
+        "nom": "BANK OF AFRICA SENEGAL",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Sénégal",
+        "suspendu": false,
+        "cours": 7900,
+        "precedent": 7990,
+        "ouverture": 7935,
+        "variationJour": -1.13,
+        "volume": 2370,
+        "valeur": 18598610,
+        "variationAnnuelle": 50.76,
+        "dividende": 450,
+        "dateDividende": "2026-06-01",
+        "rendement": 5.7,
+        "per": 12.98
+      },
+      {
+        "symbole": "CBIBF",
+        "nom": "CORIS BANK INTERNATIONAL",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Burkina Faso",
+        "suspendu": false,
+        "cours": 29905,
+        "precedent": 29900,
+        "ouverture": 29900,
+        "variationJour": 0.02,
+        "volume": 341,
+        "valeur": 10358315,
+        "variationAnnuelle": 177.41,
+        "dividende": 900,
+        "dateDividende": "2026-06-19",
+        "rendement": 3.01,
+        "per": 14.61
+      },
+      {
+        "symbole": "ETIT",
+        "nom": "ECOBANK TRANS. INCORP. TG",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Togo",
+        "suspendu": false,
+        "cours": 50,
+        "precedent": 50,
+        "ouverture": 50,
+        "variationJour": 0,
+        "volume": 1362251,
+        "valeur": 67485111,
+        "variationAnnuelle": 117.39,
+        "dividende": 0.92,
+        "dateDividende": "2026-06-30",
+        "rendement": 1.84,
+        "per": 2.62
+      },
+      {
+        "symbole": "NSBC",
+        "nom": "NSIA BANQUE COTE D'IVOIRE",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 16525,
+        "precedent": 16495,
+        "ouverture": 16500,
+        "variationJour": 0.18,
+        "volume": 1831,
+        "valeur": 30226435,
+        "variationAnnuelle": 44.39,
+        "dividende": 675.98,
+        "dateDividende": "2026-08-04",
+        "rendement": 4.09,
+        "per": 10.04
+      },
+      {
+        "symbole": "ORGT",
+        "nom": "ORAGROUP TOGO",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Togo",
+        "suspendu": false,
+        "cours": 2480,
+        "precedent": 2450,
+        "ouverture": 2400,
+        "variationJour": 1.22,
+        "volume": 203,
+        "valeur": 501840,
+        "variationAnnuelle": 3.33,
+        "dividende": 59.52,
+        "dateDividende": "2020-07-17",
+        "rendement": 2.4,
+        "per": 7.95
+      },
+      {
+        "symbole": "SAFC",
+        "nom": "SAFCA CI",
+        "compartiment": "Principal",
+        "secteur": "Services financiers",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 3550,
+        "precedent": 3545,
+        "ouverture": 3540,
+        "variationJour": 0.14,
+        "volume": 1179,
+        "valeur": 4028510,
+        "variationAnnuelle": 7.41,
+        "dividende": 23.04,
+        "dateDividende": "2011-07-29",
+        "rendement": null,
+        "per": 60.11
+      },
+      {
+        "symbole": "CABC",
+        "nom": "SICABLE CI",
+        "compartiment": "Principal",
+        "secteur": "Industriels",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 2520,
+        "precedent": 2685,
+        "ouverture": 2685,
+        "variationJour": -6.15,
+        "volume": 1152,
+        "valeur": 2945540,
+        "variationAnnuelle": 6.78,
+        "dividende": 152.02,
+        "dateDividende": "2026-06-01",
+        "rendement": 6.03,
+        "per": 10.36
+      },
+      {
+        "symbole": "FTSC",
+        "nom": "FILTISAC CI",
+        "compartiment": "Principal",
+        "secteur": "Industriels",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 1430,
+        "precedent": 1435,
+        "ouverture": 1430,
+        "variationJour": -0.35,
+        "volume": 1445,
+        "valeur": 2066905,
+        "variationAnnuelle": -35.59,
+        "dividende": 1726.56,
+        "dateDividende": "2025-09-30",
+        "rendement": 120.74,
+        "per": 43.28
+      },
+      {
+        "symbole": "SDSC",
+        "nom": "AFRICA GLOBAL LOGISTICS CI",
+        "compartiment": "Principal",
+        "secteur": "Industriels",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 2450,
+        "precedent": 2410,
+        "ouverture": 2405,
+        "variationJour": 1.66,
+        "volume": 7546,
+        "valeur": 18380840,
+        "variationAnnuelle": 61.72,
+        "dividende": 92,
+        "dateDividende": "2026-10-27",
+        "rendement": 3.76,
+        "per": 169.9
+      },
+      {
+        "symbole": "SEMC",
+        "nom": "SONOCO METAL PACKAGING SIEM S.",
+        "compartiment": "Principal",
+        "secteur": "Industriels",
+        "pays": "Côte d'Ivoire",
+        "suspendu": true,
+        "cours": 1495,
+        "precedent": 1495,
+        "ouverture": null,
+        "variationJour": 0,
+        "volume": 0,
+        "valeur": 0,
+        "variationAnnuelle": 113.57,
+        "dividende": 14,
+        "dateDividende": "2021-12-28",
+        "rendement": 0.94,
+        "per": 37.21
+      },
+      {
+        "symbole": "SIVC",
+        "nom": "ERIUM CI (Ex AIR LIQUIDE CI)",
+        "compartiment": "Principal",
+        "secteur": "Industriels",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 1490,
+        "precedent": 1390,
+        "ouverture": 1390,
+        "variationJour": 7.19,
+        "volume": 1751,
+        "valeur": 2534790,
+        "variationAnnuelle": -5.7,
+        "dividende": 63,
+        "dateDividende": "2017-09-29",
+        "rendement": null,
+        "per": 72.58
+      },
+      {
+        "symbole": "STAC",
+        "nom": "SETAO CI",
+        "compartiment": "Principal",
+        "secteur": "Industriels",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 2200,
+        "precedent": 2300,
+        "ouverture": 2165,
+        "variationJour": -4.35,
+        "volume": 244,
+        "valeur": 535070,
+        "variationAnnuelle": 66.04,
+        "dividende": 66.15,
+        "dateDividende": "2022-07-18",
+        "rendement": 3.01,
+        "per": null
+      },
+      {
+        "symbole": "CIEC",
+        "nom": "CIE CI",
+        "compartiment": "Principal",
+        "secteur": "Services publics",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 4650,
+        "precedent": 4560,
+        "ouverture": 4700,
+        "variationJour": 1.97,
+        "volume": 6260,
+        "valeur": 29266790,
+        "variationAnnuelle": 97.03,
+        "dividende": 205.92,
+        "dateDividende": "2026-07-28",
+        "rendement": 4.43,
+        "per": 19.84
+      },
+      {
+        "symbole": "SDCC",
+        "nom": "SODE CI",
+        "compartiment": "Principal",
+        "secteur": "Services publics",
+        "pays": "Côte d'Ivoire",
+        "suspendu": false,
+        "cours": 10450,
+        "precedent": 10550,
+        "ouverture": 10450,
+        "variationJour": -0.95,
+        "volume": 1320,
+        "valeur": 13791870,
+        "variationAnnuelle": 80.17,
+        "dividende": 462,
+        "dateDividende": "2026-09-16",
+        "rendement": 4.42,
+        "per": 15.99
+      }
+    ]
   },
   "historique": [
+    {
+      "date": "2025-01-03",
+      "composite": 275.91,
+      "brvm30": 138.57,
+      "prestige": 114.3,
+      "principal": 138.36
+    },
+    {
+      "date": "2025-01-06",
+      "composite": 275.83,
+      "brvm30": 138.54,
+      "prestige": 114.05,
+      "principal": 138.87
+    },
+    {
+      "date": "2025-01-07",
+      "composite": 274.38,
+      "brvm30": 137.87,
+      "prestige": 113.24,
+      "principal": 136.33
+    },
+    {
+      "date": "2025-01-08",
+      "composite": 273.13,
+      "brvm30": 137.19,
+      "prestige": 113,
+      "principal": 137.37
+    },
+    {
+      "date": "2025-01-09",
+      "composite": 272.24,
+      "brvm30": 136.73,
+      "prestige": 111.63,
+      "principal": 136.49
+    },
+    {
+      "date": "2025-01-10",
+      "composite": 271.77,
+      "brvm30": 136.47,
+      "prestige": 112.48,
+      "principal": 137
+    },
+    {
+      "date": "2025-01-13",
+      "composite": 274.1,
+      "brvm30": 137.8,
+      "prestige": 112.86,
+      "principal": 136.28
+    },
+    {
+      "date": "2025-01-14",
+      "composite": 270.66,
+      "brvm30": 135.99,
+      "prestige": 112.05,
+      "principal": 135.33
+    },
+    {
+      "date": "2025-01-15",
+      "composite": 270.09,
+      "brvm30": 135.8,
+      "prestige": 111.76,
+      "principal": 134.59
+    },
+    {
+      "date": "2025-01-16",
+      "composite": 270.93,
+      "brvm30": 136.23,
+      "prestige": 112.48,
+      "principal": 134.28
+    },
+    {
+      "date": "2025-01-17",
+      "composite": 273.52,
+      "brvm30": 137.59,
+      "prestige": 113.56,
+      "principal": 134.03
+    },
+    {
+      "date": "2025-01-20",
+      "composite": 272.53,
+      "brvm30": 137.06,
+      "prestige": 113.04,
+      "principal": 134.69
+    },
+    {
+      "date": "2025-01-21",
+      "composite": 272.09,
+      "brvm30": 136.88,
+      "prestige": 112.51,
+      "principal": 134.65
+    },
+    {
+      "date": "2025-01-22",
+      "composite": 272.18,
+      "brvm30": 136.96,
+      "prestige": 113.1,
+      "principal": 133.71
+    },
+    {
+      "date": "2025-01-23",
+      "composite": 273.5,
+      "brvm30": 137.62,
+      "prestige": 113.42,
+      "principal": 133.96
+    },
+    {
+      "date": "2025-01-24",
+      "composite": 274.07,
+      "brvm30": 137.88,
+      "prestige": 113.7,
+      "principal": 133.94
+    },
+    {
+      "date": "2025-01-27",
+      "composite": 276.31,
+      "brvm30": 139.06,
+      "prestige": 114.79,
+      "principal": 134.52
+    },
+    {
+      "date": "2025-01-28",
+      "composite": 278.16,
+      "brvm30": 140.08,
+      "prestige": 114.84,
+      "principal": 135.84
+    },
+    {
+      "date": "2025-01-29",
+      "composite": 278.65,
+      "brvm30": 140.42,
+      "prestige": 115.2,
+      "principal": 136.18
+    },
+    {
+      "date": "2025-01-30",
+      "composite": 275.71,
+      "brvm30": 138.88,
+      "prestige": 114.58,
+      "principal": 134.34
+    },
+    {
+      "date": "2025-01-31",
+      "composite": 277.9,
+      "brvm30": 139.98,
+      "prestige": 116,
+      "principal": 135.5
+    },
+    {
+      "date": "2025-02-03",
+      "composite": 277.24,
+      "brvm30": 139.61,
+      "prestige": 115.46,
+      "principal": 135.53
+    },
+    {
+      "date": "2025-02-04",
+      "composite": 279.71,
+      "brvm30": 140.92,
+      "prestige": 117.02,
+      "principal": 136.61
+    },
+    {
+      "date": "2025-02-05",
+      "composite": 280.07,
+      "brvm30": 141.09,
+      "prestige": 117.19,
+      "principal": 136.97
+    },
+    {
+      "date": "2025-02-06",
+      "composite": 282.03,
+      "brvm30": 142.14,
+      "prestige": 118.52,
+      "principal": 136.97
+    },
+    {
+      "date": "2025-02-07",
+      "composite": 283.07,
+      "brvm30": 142.61,
+      "prestige": 119.62,
+      "principal": 137.74
+    },
+    {
+      "date": "2025-02-10",
+      "composite": 281.33,
+      "brvm30": 141.65,
+      "prestige": 118.66,
+      "principal": 138.22
+    },
+    {
+      "date": "2025-02-11",
+      "composite": 280.81,
+      "brvm30": 141.42,
+      "prestige": 118.57,
+      "principal": 136.71
+    },
+    {
+      "date": "2025-02-12",
+      "composite": 283.36,
+      "brvm30": 142.75,
+      "prestige": 119.1,
+      "principal": 138.99
+    },
+    {
+      "date": "2025-02-13",
+      "composite": 282.65,
+      "brvm30": 142.4,
+      "prestige": 118.07,
+      "principal": 138.91
+    },
+    {
+      "date": "2025-02-14",
+      "composite": 283.99,
+      "brvm30": 143.01,
+      "prestige": 120.13,
+      "principal": 138.77
+    },
+    {
+      "date": "2025-02-17",
+      "composite": 284.72,
+      "brvm30": 143.39,
+      "prestige": 120.86,
+      "principal": 140.78
+    },
+    {
+      "date": "2025-02-18",
+      "composite": 285.93,
+      "brvm30": 144.04,
+      "prestige": 121.94,
+      "principal": 141.29
+    },
+    {
+      "date": "2025-02-19",
+      "composite": 287.74,
+      "brvm30": 145.02,
+      "prestige": 123.01,
+      "principal": 141.45
+    },
+    {
+      "date": "2025-02-20",
+      "composite": 291.22,
+      "brvm30": 146.84,
+      "prestige": 124.12,
+      "principal": 142.37
+    },
+    {
+      "date": "2025-02-21",
+      "composite": 293.78,
+      "brvm30": 148.15,
+      "prestige": 124.6,
+      "principal": 144.26
+    },
+    {
+      "date": "2025-02-24",
+      "composite": 292.77,
+      "brvm30": 147.61,
+      "prestige": 123.66,
+      "principal": 145.51
+    },
+    {
+      "date": "2025-02-25",
+      "composite": 289.61,
+      "brvm30": 145.92,
+      "prestige": 122.56,
+      "principal": 145.2
+    },
+    {
+      "date": "2025-02-26",
+      "composite": 290.47,
+      "brvm30": 146.41,
+      "prestige": 123.61,
+      "principal": 144.52
+    },
+    {
+      "date": "2025-02-27",
+      "composite": 291.12,
+      "brvm30": 146.67,
+      "prestige": 123.9,
+      "principal": 145.17
+    },
+    {
+      "date": "2025-02-28",
+      "composite": 292.49,
+      "brvm30": 147.33,
+      "prestige": 124.29,
+      "principal": 146.48
+    },
+    {
+      "date": "2025-03-03",
+      "composite": 292.75,
+      "brvm30": 147.46,
+      "prestige": 124.77,
+      "principal": 146.69
+    },
+    {
+      "date": "2025-03-04",
+      "composite": 290.27,
+      "brvm30": 146.13,
+      "prestige": 123.43,
+      "principal": 147.34
+    },
+    {
+      "date": "2025-03-05",
+      "composite": 291.59,
+      "brvm30": 146.8,
+      "prestige": 123.75,
+      "principal": 149.46
+    },
+    {
+      "date": "2025-03-06",
+      "composite": 292.64,
+      "brvm30": 147.34,
+      "prestige": 123.5,
+      "principal": 151.36
+    },
+    {
+      "date": "2025-03-07",
+      "composite": 293.14,
+      "brvm30": 147.63,
+      "prestige": 123.89,
+      "principal": 151.68
+    },
+    {
+      "date": "2025-03-10",
+      "composite": 292.47,
+      "brvm30": 147.24,
+      "prestige": 123.38,
+      "principal": 153.63
+    },
+    {
+      "date": "2025-03-11",
+      "composite": 291.85,
+      "brvm30": 146.88,
+      "prestige": 122.79,
+      "principal": 154.06
+    },
+    {
+      "date": "2025-03-12",
+      "composite": 291.84,
+      "brvm30": 146.87,
+      "prestige": 122.79,
+      "principal": 154.66
+    },
+    {
+      "date": "2025-03-13",
+      "composite": 290.91,
+      "brvm30": 146.29,
+      "prestige": 123.23,
+      "principal": 154.07
+    },
+    {
+      "date": "2025-03-14",
+      "composite": 291.92,
+      "brvm30": 146.9,
+      "prestige": 123.14,
+      "principal": 155.74
+    },
+    {
+      "date": "2025-03-17",
+      "composite": 292.08,
+      "brvm30": 146.93,
+      "prestige": 123.45,
+      "principal": 155.34
+    },
+    {
+      "date": "2025-03-18",
+      "composite": 291.98,
+      "brvm30": 146.9,
+      "prestige": 123.1,
+      "principal": 156.99
+    },
+    {
+      "date": "2025-03-19",
+      "composite": 288.93,
+      "brvm30": 145.31,
+      "prestige": 123.39,
+      "principal": 156.45
+    },
+    {
+      "date": "2025-03-20",
+      "composite": 284.93,
+      "brvm30": 143.23,
+      "prestige": 120.84,
+      "principal": 157.27
+    },
+    {
+      "date": "2025-03-24",
+      "composite": 284.48,
+      "brvm30": 142.95,
+      "prestige": 121.47,
+      "principal": 158.51
+    },
+    {
+      "date": "2025-03-25",
+      "composite": 283.97,
+      "brvm30": 142.8,
+      "prestige": 120.92,
+      "principal": 158.32
+    },
+    {
+      "date": "2025-03-26",
+      "composite": 285.43,
+      "brvm30": 143.58,
+      "prestige": 121.24,
+      "principal": 158.02
+    },
+    {
+      "date": "2025-03-28",
+      "composite": 287.43,
+      "brvm30": 144.53,
+      "prestige": 121.88,
+      "principal": 158.18
+    },
+    {
+      "date": "2025-04-01",
+      "composite": 288.02,
+      "brvm30": 144.88,
+      "prestige": 122.36,
+      "principal": 156.08
+    },
+    {
+      "date": "2025-04-02",
+      "composite": 287.93,
+      "brvm30": 145.04,
+      "prestige": 121.9,
+      "principal": 156.64
+    },
+    {
+      "date": "2025-04-03",
+      "composite": 287.75,
+      "brvm30": 144.91,
+      "prestige": 121.93,
+      "principal": 156.46
+    },
+    {
+      "date": "2025-04-04",
+      "composite": 288.73,
+      "brvm30": 145.47,
+      "prestige": 121.76,
+      "principal": 156.38
+    },
+    {
+      "date": "2025-04-07",
+      "composite": 287.94,
+      "brvm30": 145,
+      "prestige": 121.16,
+      "principal": 156.49
+    },
+    {
+      "date": "2025-04-08",
+      "composite": 287.76,
+      "brvm30": 144.81,
+      "prestige": 121.3,
+      "principal": 156.52
+    },
+    {
+      "date": "2025-04-09",
+      "composite": 284.89,
+      "brvm30": 143.21,
+      "prestige": 120.47,
+      "principal": 155.46
+    },
+    {
+      "date": "2025-04-10",
+      "composite": 289.19,
+      "brvm30": 145.53,
+      "prestige": 122.18,
+      "principal": 156.99
+    },
+    {
+      "date": "2025-04-11",
+      "composite": 290.79,
+      "brvm30": 146.7,
+      "prestige": 123.48,
+      "principal": 155.71
+    },
+    {
+      "date": "2025-04-14",
+      "composite": 287.19,
+      "brvm30": 144.66,
+      "prestige": 122.03,
+      "principal": 157.18
+    },
+    {
+      "date": "2025-04-15",
+      "composite": 286.59,
+      "brvm30": 144.44,
+      "prestige": 121.8,
+      "principal": 157.18
+    },
+    {
+      "date": "2025-04-16",
+      "composite": 285.81,
+      "brvm30": 143.98,
+      "prestige": 121.75,
+      "principal": 156.18
+    },
+    {
+      "date": "2025-04-17",
+      "composite": 288.57,
+      "brvm30": 145.26,
+      "prestige": 122.42,
+      "principal": 157.32
+    },
+    {
+      "date": "2025-04-18",
+      "composite": 281.52,
+      "brvm30": 141.29,
+      "prestige": 119.52,
+      "principal": 156.9
+    },
+    {
+      "date": "2025-04-22",
+      "composite": 285.94,
+      "brvm30": 143.74,
+      "prestige": 121.33,
+      "principal": 157.65
+    },
+    {
+      "date": "2025-04-23",
+      "composite": 285.6,
+      "brvm30": 143.46,
+      "prestige": 121.13,
+      "principal": 157.47
+    },
+    {
+      "date": "2025-04-24",
+      "composite": 287.88,
+      "brvm30": 144.53,
+      "prestige": 121.66,
+      "principal": 159.01
+    },
+    {
+      "date": "2025-04-25",
+      "composite": 287.27,
+      "brvm30": 144.31,
+      "prestige": 121.33,
+      "principal": 159.03
+    },
+    {
+      "date": "2025-04-28",
+      "composite": 285.87,
+      "brvm30": 143.17,
+      "prestige": 120.67,
+      "principal": 158.85
+    },
+    {
+      "date": "2025-04-29",
+      "composite": 287.71,
+      "brvm30": 144.3,
+      "prestige": 121.86,
+      "principal": 157.86
+    },
+    {
+      "date": "2025-04-30",
+      "composite": 287.07,
+      "brvm30": 144.09,
+      "prestige": 121.24,
+      "principal": 157.3
+    },
+    {
+      "date": "2025-05-02",
+      "composite": 289.52,
+      "brvm30": 145.31,
+      "prestige": 121.69,
+      "principal": 157.75
+    },
+    {
+      "date": "2025-05-05",
+      "composite": 287.75,
+      "brvm30": 144.54,
+      "prestige": 120.89,
+      "principal": 156.16
+    },
+    {
+      "date": "2025-05-06",
+      "composite": 290.62,
+      "brvm30": 146.21,
+      "prestige": 121.6,
+      "principal": 157.18
+    },
+    {
+      "date": "2025-05-07",
+      "composite": 291.26,
+      "brvm30": 146.29,
+      "prestige": 121.27,
+      "principal": 158.23
+    },
+    {
+      "date": "2025-05-08",
+      "composite": 292.54,
+      "brvm30": 147.02,
+      "prestige": 120.63,
+      "principal": 159.53
+    },
+    {
+      "date": "2025-05-09",
+      "composite": 295.02,
+      "brvm30": 148.13,
+      "prestige": 121.41,
+      "principal": 161.15
+    },
+    {
+      "date": "2025-05-13",
+      "composite": 296.46,
+      "brvm30": 149.07,
+      "prestige": 121.75,
+      "principal": 162.62
+    },
+    {
+      "date": "2025-05-14",
+      "composite": 298.17,
+      "brvm30": 150.29,
+      "prestige": 123.37,
+      "principal": 163.23
+    },
+    {
+      "date": "2025-05-15",
+      "composite": 300.38,
+      "brvm30": 151.22,
+      "prestige": 124.52,
+      "principal": 165.24
+    },
+    {
+      "date": "2025-05-16",
+      "composite": 301.29,
+      "brvm30": 151.8,
+      "prestige": 124.38,
+      "principal": 167.16
+    },
+    {
+      "date": "2025-05-19",
+      "composite": 302.01,
+      "brvm30": 152.11,
+      "prestige": 124.72,
+      "principal": 167.85
+    },
+    {
+      "date": "2025-05-20",
+      "composite": 303.39,
+      "brvm30": 152.63,
+      "prestige": 126.03,
+      "principal": 169.16
+    },
+    {
+      "date": "2025-05-21",
+      "composite": 303.31,
+      "brvm30": 152.15,
+      "prestige": 126.19,
+      "principal": 168.44
+    },
+    {
+      "date": "2025-05-22",
+      "composite": 302.57,
+      "brvm30": 151.51,
+      "prestige": 125.62,
+      "principal": 170.41
+    },
+    {
+      "date": "2025-05-23",
+      "composite": 303.25,
+      "brvm30": 151.81,
+      "prestige": 126.18,
+      "principal": 170.94
+    },
+    {
+      "date": "2025-05-26",
+      "composite": 301.74,
+      "brvm30": 151.41,
+      "prestige": 126.83,
+      "principal": 169.24
+    },
+    {
+      "date": "2025-05-27",
+      "composite": 303.83,
+      "brvm30": 152.33,
+      "prestige": 125.71,
+      "principal": 172.75
+    },
+    {
+      "date": "2025-05-28",
+      "composite": 302.76,
+      "brvm30": 151.61,
+      "prestige": 125.14,
+      "principal": 171.94
+    },
+    {
+      "date": "2025-05-30",
+      "composite": 303.03,
+      "brvm30": 151.75,
+      "prestige": 124.82,
+      "principal": 172.41
+    },
+    {
+      "date": "2025-06-02",
+      "composite": 302.8,
+      "brvm30": 151.87,
+      "prestige": 124.61,
+      "principal": 172.31
+    },
+    {
+      "date": "2025-06-03",
+      "composite": 301.49,
+      "brvm30": 151.13,
+      "prestige": 123.64,
+      "principal": 171.47
+    },
+    {
+      "date": "2025-06-04",
+      "composite": 302.17,
+      "brvm30": 151.28,
+      "prestige": 123.79,
+      "principal": 173.26
+    },
+    {
+      "date": "2025-06-05",
+      "composite": 302.06,
+      "brvm30": 151.37,
+      "prestige": 124.37,
+      "principal": 172.5
+    },
+    {
+      "date": "2025-06-10",
+      "composite": 304.34,
+      "brvm30": 152.2,
+      "prestige": 124.55,
+      "principal": 174.78
+    },
+    {
+      "date": "2025-06-11",
+      "composite": 305.61,
+      "brvm30": 153.02,
+      "prestige": 126.88,
+      "principal": 174.14
+    },
+    {
+      "date": "2025-06-12",
+      "composite": 306.87,
+      "brvm30": 153.54,
+      "prestige": 127.52,
+      "principal": 174.57
+    },
+    {
+      "date": "2025-06-13",
+      "composite": 306.17,
+      "brvm30": 153.28,
+      "prestige": 127.59,
+      "principal": 175.11
+    },
+    {
+      "date": "2025-06-16",
+      "composite": 306.33,
+      "brvm30": 153.01,
+      "prestige": 127.62,
+      "principal": 175.74
+    },
+    {
+      "date": "2025-06-17",
+      "composite": 308.1,
+      "brvm30": 154.16,
+      "prestige": 128.32,
+      "principal": 175.76
+    },
+    {
+      "date": "2025-06-18",
+      "composite": 309.09,
+      "brvm30": 154.44,
+      "prestige": 129.02,
+      "principal": 177.05
+    },
+    {
+      "date": "2025-06-19",
+      "composite": 310.94,
+      "brvm30": 155.21,
+      "prestige": 129.6,
+      "principal": 178.82
+    },
+    {
+      "date": "2025-06-20",
+      "composite": 313.02,
+      "brvm30": 156.33,
+      "prestige": 130.89,
+      "principal": 179.13
+    },
+    {
+      "date": "2025-06-23",
+      "composite": 312.41,
+      "brvm30": 156.12,
+      "prestige": 131.31,
+      "principal": 179.02
+    },
+    {
+      "date": "2025-06-24",
+      "composite": 311.92,
+      "brvm30": 155.87,
+      "prestige": 131.54,
+      "principal": 178.09
+    },
+    {
+      "date": "2025-06-25",
+      "composite": 309.98,
+      "brvm30": 154.78,
+      "prestige": 131.11,
+      "principal": 177.83
+    },
+    {
+      "date": "2025-06-26",
+      "composite": 312.12,
+      "brvm30": 156.09,
+      "prestige": 131.96,
+      "principal": 176.98
+    },
+    {
+      "date": "2025-06-27",
+      "composite": 309.32,
+      "brvm30": 154.34,
+      "prestige": 131.19,
+      "principal": 176.76
+    },
+    {
+      "date": "2025-06-30",
+      "composite": 312.04,
+      "brvm30": 155.83,
+      "prestige": 132.51,
+      "principal": 177.01
+    },
+    {
+      "date": "2025-07-01",
+      "composite": 308.45,
+      "brvm30": 153.99,
+      "prestige": 131.55,
+      "principal": 175.95
+    },
+    {
+      "date": "2025-07-02",
+      "composite": 306.15,
+      "brvm30": 152.41,
+      "prestige": 130.48,
+      "principal": 176.22
+    },
+    {
+      "date": "2025-07-03",
+      "composite": 308.28,
+      "brvm30": 153.68,
+      "prestige": 131.31,
+      "principal": 175.95
+    },
+    {
+      "date": "2025-07-04",
+      "composite": 309.88,
+      "brvm30": 154.05,
+      "prestige": 132.12,
+      "principal": 177.85
+    },
+    {
+      "date": "2025-07-07",
+      "composite": 308.33,
+      "brvm30": 153.34,
+      "prestige": 131.49,
+      "principal": 177.16
+    },
+    {
+      "date": "2025-07-08",
+      "composite": 304.48,
+      "brvm30": 151.6,
+      "prestige": 128.77,
+      "principal": 175.6
+    },
+    {
+      "date": "2025-07-09",
+      "composite": 303.95,
+      "brvm30": 151.4,
+      "prestige": 129.37,
+      "principal": 174.45
+    },
+    {
+      "date": "2025-07-10",
+      "composite": 305.39,
+      "brvm30": 152.23,
+      "prestige": 130.63,
+      "principal": 174.55
+    },
+    {
+      "date": "2025-07-11",
+      "composite": 305.93,
+      "brvm30": 152.11,
+      "prestige": 130.36,
+      "principal": 176.59
+    },
+    {
+      "date": "2025-07-14",
+      "composite": 305.07,
+      "brvm30": 151.12,
+      "prestige": 129.74,
+      "principal": 177.52
+    },
+    {
+      "date": "2025-07-15",
+      "composite": 306.52,
+      "brvm30": 152.08,
+      "prestige": 130.42,
+      "principal": 176.48
+    },
+    {
+      "date": "2025-07-16",
+      "composite": 310.25,
+      "brvm30": 153.83,
+      "prestige": 131.51,
+      "principal": 177.8
+    },
+    {
+      "date": "2025-07-18",
+      "composite": 306.95,
+      "brvm30": 151.77,
+      "prestige": 129.18,
+      "principal": 177.9
+    },
+    {
+      "date": "2025-07-21",
+      "composite": 307.44,
+      "brvm30": 151.74,
+      "prestige": 129.09,
+      "principal": 180.16
+    },
+    {
+      "date": "2025-07-22",
+      "composite": 309.16,
+      "brvm30": 152.53,
+      "prestige": 130.29,
+      "principal": 180.37
+    },
+    {
+      "date": "2025-07-23",
+      "composite": 309.23,
+      "brvm30": 152.11,
+      "prestige": 129.75,
+      "principal": 182.34
+    },
+    {
+      "date": "2025-07-24",
+      "composite": 310.1,
+      "brvm30": 151.95,
+      "prestige": 130.07,
+      "principal": 183.74
+    },
+    {
+      "date": "2025-07-25",
+      "composite": 311.4,
+      "brvm30": 152.79,
+      "prestige": 130.97,
+      "principal": 183.03
+    },
+    {
+      "date": "2025-07-28",
+      "composite": 309.73,
+      "brvm30": 151.37,
+      "prestige": 130.05,
+      "principal": 183.87
+    },
+    {
+      "date": "2025-07-29",
+      "composite": 310.78,
+      "brvm30": 151.44,
+      "prestige": 129.94,
+      "principal": 185
+    },
+    {
+      "date": "2025-07-30",
+      "composite": 311.27,
+      "brvm30": 151.16,
+      "prestige": 129.66,
+      "principal": 186.56
+    },
+    {
+      "date": "2025-07-31",
+      "composite": 310.89,
+      "brvm30": 150.82,
+      "prestige": 128.86,
+      "principal": 187.08
+    },
+    {
+      "date": "2025-08-01",
+      "composite": 313.1,
+      "brvm30": 151.49,
+      "prestige": 129.27,
+      "principal": 189.01
+    },
+    {
+      "date": "2025-08-04",
+      "composite": 311.29,
+      "brvm30": 150.65,
+      "prestige": 128.2,
+      "principal": 187.73
+    },
+    {
+      "date": "2025-08-05",
+      "composite": 310.86,
+      "brvm30": 150.48,
+      "prestige": 129,
+      "principal": 187.43
+    },
+    {
+      "date": "2025-08-06",
+      "composite": 311.95,
+      "brvm30": 150.98,
+      "prestige": 128.94,
+      "principal": 188.77
+    },
+    {
+      "date": "2025-08-08",
+      "composite": 311.72,
+      "brvm30": 150.76,
+      "prestige": 127.91,
+      "principal": 189.11
+    },
+    {
+      "date": "2025-08-11",
+      "composite": 311.77,
+      "brvm30": 150.94,
+      "prestige": 128.77,
+      "principal": 188.31
+    },
+    {
+      "date": "2025-08-12",
+      "composite": 312.4,
+      "brvm30": 151.38,
+      "prestige": 129.02,
+      "principal": 188.97
+    },
+    {
+      "date": "2025-08-13",
+      "composite": 313.34,
+      "brvm30": 151.83,
+      "prestige": 128.82,
+      "principal": 190.5
+    },
+    {
+      "date": "2025-08-14",
+      "composite": 314.77,
+      "brvm30": 152.69,
+      "prestige": 129.75,
+      "principal": 189.81
+    },
+    {
+      "date": "2025-08-18",
+      "composite": 315.82,
+      "brvm30": 153.37,
+      "prestige": 130.83,
+      "principal": 190.36
+    },
+    {
+      "date": "2025-08-19",
+      "composite": 317.72,
+      "brvm30": 154.15,
+      "prestige": 131.38,
+      "principal": 191.99
+    },
+    {
+      "date": "2025-08-20",
+      "composite": 317.3,
+      "brvm30": 154.05,
+      "prestige": 131.71,
+      "principal": 192.12
+    },
+    {
+      "date": "2025-08-21",
+      "composite": 318.59,
+      "brvm30": 154.8,
+      "prestige": 132.08,
+      "principal": 192.24
+    },
+    {
+      "date": "2025-08-22",
+      "composite": 319.04,
+      "brvm30": 154.8,
+      "prestige": 132.12,
+      "principal": 193.09
+    },
+    {
+      "date": "2025-08-25",
+      "composite": 317.51,
+      "brvm30": 154.01,
+      "prestige": 131.24,
+      "principal": 192.4
+    },
+    {
+      "date": "2025-08-26",
+      "composite": 320.91,
+      "brvm30": 156.01,
+      "prestige": 132.7,
+      "principal": 193.48
+    },
+    {
+      "date": "2025-08-27",
+      "composite": 318.59,
+      "brvm30": 154.68,
+      "prestige": 131.86,
+      "principal": null
+    },
+    {
+      "date": "2025-08-28",
+      "composite": 318.99,
+      "brvm30": 154.88,
+      "prestige": 132,
+      "principal": 191.9
+    },
+    {
+      "date": "2025-08-29",
+      "composite": 320.53,
+      "brvm30": 155.56,
+      "prestige": 132.87,
+      "principal": 192.79
+    },
+    {
+      "date": "2025-09-01",
+      "composite": 319.47,
+      "brvm30": 155.22,
+      "prestige": 133.29,
+      "principal": 191.35
+    },
+    {
+      "date": "2025-09-02",
+      "composite": 319.27,
+      "brvm30": 155.44,
+      "prestige": 132.79,
+      "principal": 191.6
+    },
+    {
+      "date": "2025-09-03",
+      "composite": 320.19,
+      "brvm30": 155.89,
+      "prestige": 133.43,
+      "principal": 191.84
+    },
+    {
+      "date": "2025-09-05",
+      "composite": 320.85,
+      "brvm30": 156.5,
+      "prestige": 134.13,
+      "principal": 192.25
+    },
+    {
+      "date": "2025-09-08",
+      "composite": 320.63,
+      "brvm30": 156.78,
+      "prestige": 133.72,
+      "principal": 192.37
+    },
+    {
+      "date": "2025-09-09",
+      "composite": 320.42,
+      "brvm30": 157.24,
+      "prestige": 134.19,
+      "principal": 191.8
+    },
+    {
+      "date": "2025-09-10",
+      "composite": 320.8,
+      "brvm30": 157.68,
+      "prestige": 134.12,
+      "principal": 193.07
+    },
+    {
+      "date": "2025-09-11",
+      "composite": 321.29,
+      "brvm30": 158.16,
+      "prestige": 134.88,
+      "principal": 192.95
+    },
+    {
+      "date": "2025-09-12",
+      "composite": 321.68,
+      "brvm30": 158.71,
+      "prestige": 135.45,
+      "principal": 191.81
+    },
+    {
+      "date": "2025-09-15",
+      "composite": 322.09,
+      "brvm30": 159.27,
+      "prestige": 135.81,
+      "principal": 192.29
+    },
+    {
+      "date": "2025-09-16",
+      "composite": 322.01,
+      "brvm30": 159.64,
+      "prestige": 136.25,
+      "principal": 190.98
+    },
+    {
+      "date": "2025-09-17",
+      "composite": 322.42,
+      "brvm30": 160.04,
+      "prestige": 135.64,
+      "principal": 192.24
+    },
+    {
+      "date": "2025-09-18",
+      "composite": 323.76,
+      "brvm30": 161.31,
+      "prestige": 136.89,
+      "principal": 191.44
+    },
+    {
+      "date": "2025-09-19",
+      "composite": 324.59,
+      "brvm30": 161.71,
+      "prestige": 137.5,
+      "principal": 192.05
+    },
+    {
+      "date": "2025-09-22",
+      "composite": 323.11,
+      "brvm30": 160.65,
+      "prestige": 136.52,
+      "principal": 192.26
+    },
+    {
+      "date": "2025-09-23",
+      "composite": 323.35,
+      "brvm30": 160.4,
+      "prestige": 136.63,
+      "principal": 192.4
+    },
+    {
+      "date": "2025-09-24",
+      "composite": 324.07,
+      "brvm30": 160.67,
+      "prestige": 137.06,
+      "principal": 192.48
+    },
+    {
+      "date": "2025-09-25",
+      "composite": 325.18,
+      "brvm30": 161.05,
+      "prestige": 137.16,
+      "principal": 194.01
+    },
+    {
+      "date": "2025-09-26",
+      "composite": 324.71,
+      "brvm30": 160.64,
+      "prestige": 137.03,
+      "principal": null
+    },
+    {
+      "date": "2025-09-29",
+      "composite": 323.48,
+      "brvm30": 160.17,
+      "prestige": 136.19,
+      "principal": 193.58
+    },
+    {
+      "date": "2025-09-30",
+      "composite": 323.77,
+      "brvm30": 160.28,
+      "prestige": 136.55,
+      "principal": 193.4
+    },
+    {
+      "date": "2025-10-01",
+      "composite": 325.21,
+      "brvm30": 161.13,
+      "prestige": 137.27,
+      "principal": 193.83
+    },
+    {
+      "date": "2025-10-02",
+      "composite": 326.14,
+      "brvm30": 161.79,
+      "prestige": 137.37,
+      "principal": 194.56
+    },
+    {
+      "date": "2025-10-03",
+      "composite": 325.14,
+      "brvm30": 160.97,
+      "prestige": 136.73,
+      "principal": 195.92
+    },
+    {
+      "date": "2025-10-06",
+      "composite": 329.65,
+      "brvm30": 163.4,
+      "prestige": 136.79,
+      "principal": 199.2
+    },
+    {
+      "date": "2025-10-07",
+      "composite": 328.98,
+      "brvm30": 162.93,
+      "prestige": 137.58,
+      "principal": 198.63
+    },
+    {
+      "date": "2025-10-08",
+      "composite": 331.11,
+      "brvm30": 163.94,
+      "prestige": 139.04,
+      "principal": 199.89
+    },
+    {
+      "date": "2025-10-09",
+      "composite": 332.53,
+      "brvm30": 164.57,
+      "prestige": 138.95,
+      "principal": 202.35
+    },
+    {
+      "date": "2025-10-10",
+      "composite": 332.61,
+      "brvm30": 164.4,
+      "prestige": 139.56,
+      "principal": 202.46
+    },
+    {
+      "date": "2025-10-13",
+      "composite": 333.57,
+      "brvm30": 165.19,
+      "prestige": 139.97,
+      "principal": 203.75
+    },
+    {
+      "date": "2025-10-14",
+      "composite": 332.88,
+      "brvm30": 164.75,
+      "prestige": 138.63,
+      "principal": 205.03
+    },
+    {
+      "date": "2025-10-15",
+      "composite": 337.55,
+      "brvm30": 167.02,
+      "prestige": 142,
+      "principal": 205.92
+    },
+    {
+      "date": "2025-10-16",
+      "composite": 332.92,
+      "brvm30": 164.31,
+      "prestige": 139.37,
+      "principal": 203.77
+    },
+    {
+      "date": "2025-10-17",
+      "composite": 333.28,
+      "brvm30": 164.43,
+      "prestige": 139.34,
+      "principal": 204.33
+    },
+    {
+      "date": "2025-10-20",
+      "composite": 337.02,
+      "brvm30": 166.62,
+      "prestige": 140.92,
+      "principal": 204.98
+    },
+    {
+      "date": "2025-10-21",
+      "composite": 336.18,
+      "brvm30": 166.49,
+      "prestige": 140.62,
+      "principal": 204.3
+    },
+    {
+      "date": "2025-10-22",
+      "composite": 338.43,
+      "brvm30": 167.64,
+      "prestige": 141.47,
+      "principal": 205.64
+    },
+    {
+      "date": "2025-10-23",
+      "composite": 337.38,
+      "brvm30": 166.98,
+      "prestige": 141.16,
+      "principal": 205.89
+    },
+    {
+      "date": "2025-10-24",
+      "composite": 339.36,
+      "brvm30": 168.06,
+      "prestige": 141.58,
+      "principal": 207.16
+    },
+    {
+      "date": "2025-10-27",
+      "composite": 341.58,
+      "brvm30": 169.11,
+      "prestige": 143.63,
+      "principal": 208.77
+    },
+    {
+      "date": "2025-10-28",
+      "composite": 340.93,
+      "brvm30": 168.42,
+      "prestige": 143.04,
+      "principal": 209.74
+    },
+    {
+      "date": "2025-10-30",
+      "composite": 344.36,
+      "brvm30": 169.16,
+      "prestige": 144.81,
+      "principal": 213.74
+    },
+    {
+      "date": "2025-10-31",
+      "composite": 342.65,
+      "brvm30": 167.79,
+      "prestige": 143.66,
+      "principal": 212.79
+    },
+    {
+      "date": "2025-11-03",
+      "composite": 339.12,
+      "brvm30": 165.86,
+      "prestige": 141.58,
+      "principal": 210.2
+    },
+    {
+      "date": "2025-11-04",
+      "composite": 337.2,
+      "brvm30": 164.78,
+      "prestige": 140.27,
+      "principal": 208.81
+    },
+    {
+      "date": "2025-11-05",
+      "composite": 334.57,
+      "brvm30": 163.3,
+      "prestige": 139.5,
+      "principal": 206.91
+    },
+    {
+      "date": "2025-11-06",
+      "composite": 337.34,
+      "brvm30": 164.71,
+      "prestige": 140.71,
+      "principal": 207.96
+    },
+    {
+      "date": "2025-11-07",
+      "composite": 336.5,
+      "brvm30": 164.07,
+      "prestige": 140.21,
+      "principal": 209.18
+    },
+    {
+      "date": "2025-11-10",
+      "composite": 335.94,
+      "brvm30": 163.57,
+      "prestige": 140.3,
+      "principal": 208.32
+    },
+    {
+      "date": "2025-11-11",
+      "composite": 337.64,
+      "brvm30": 164.29,
+      "prestige": 140.62,
+      "principal": 209.59
+    },
+    {
+      "date": "2025-11-12",
+      "composite": 337.37,
+      "brvm30": 163.85,
+      "prestige": 140.04,
+      "principal": 210.45
+    },
+    {
+      "date": "2025-11-13",
+      "composite": 337.94,
+      "brvm30": 163.86,
+      "prestige": 140.53,
+      "principal": 210.41
+    },
+    {
+      "date": "2025-11-14",
+      "composite": 336.98,
+      "brvm30": 162.91,
+      "prestige": 140.43,
+      "principal": 210.41
+    },
+    {
+      "date": "2025-11-17",
+      "composite": 340.44,
+      "brvm30": 164.6,
+      "prestige": 142.87,
+      "principal": 212.2
+    },
+    {
+      "date": "2025-11-18",
+      "composite": 340.16,
+      "brvm30": 163.63,
+      "prestige": 142.12,
+      "principal": 213.98
+    },
+    {
+      "date": "2025-11-19",
+      "composite": 343.9,
+      "brvm30": 164.39,
+      "prestige": 141.82,
+      "principal": 218.48
+    },
+    {
+      "date": "2025-11-20",
+      "composite": 344.42,
+      "brvm30": 165.02,
+      "prestige": 141.69,
+      "principal": 218.22
+    },
+    {
+      "date": "2025-11-21",
+      "composite": 344.28,
+      "brvm30": 165.06,
+      "prestige": 140.64,
+      "principal": 218.98
+    },
+    {
+      "date": "2025-11-24",
+      "composite": 343.66,
+      "brvm30": 164.09,
+      "prestige": 141.07,
+      "principal": 219.41
+    },
+    {
+      "date": "2025-11-25",
+      "composite": 345.01,
+      "brvm30": 164.82,
+      "prestige": 141.23,
+      "principal": 220.09
+    },
+    {
+      "date": "2025-11-26",
+      "composite": 347.78,
+      "brvm30": 166.26,
+      "prestige": 141.39,
+      "principal": 220.7
+    },
+    {
+      "date": "2025-11-27",
+      "composite": 347.22,
+      "brvm30": 166.08,
+      "prestige": 141.15,
+      "principal": 220.98
+    },
+    {
+      "date": "2025-11-28",
+      "composite": 345.91,
+      "brvm30": 165.55,
+      "prestige": 141.01,
+      "principal": 221.08
+    },
+    {
+      "date": "2025-12-01",
+      "composite": 354.14,
+      "brvm30": 169.89,
+      "prestige": 146.35,
+      "principal": 221.95
+    },
+    {
+      "date": "2025-12-02",
+      "composite": 350.33,
+      "brvm30": 167.78,
+      "prestige": 143.74,
+      "principal": 222.15
+    },
+    {
+      "date": "2025-12-03",
+      "composite": 352.42,
+      "brvm30": 169.03,
+      "prestige": 146,
+      "principal": 222.08
+    },
+    {
+      "date": "2025-12-04",
+      "composite": 353.29,
+      "brvm30": 169.56,
+      "prestige": 147.55,
+      "principal": 222.22
+    },
+    {
+      "date": "2025-12-05",
+      "composite": 352.87,
+      "brvm30": 169.18,
+      "prestige": 146.56,
+      "principal": 222.38
+    },
+    {
+      "date": "2025-12-08",
+      "composite": 352.77,
+      "brvm30": 169.17,
+      "prestige": 146.76,
+      "principal": 222.42
+    },
+    {
+      "date": "2025-12-09",
+      "composite": 350.57,
+      "brvm30": 167.96,
+      "prestige": 145.29,
+      "principal": null
+    },
+    {
+      "date": "2025-12-10",
+      "composite": 349.31,
+      "brvm30": 167.3,
+      "prestige": 144.61,
+      "principal": 219.44
+    },
+    {
+      "date": "2025-12-11",
+      "composite": 347.37,
+      "brvm30": 166.63,
+      "prestige": 144.15,
+      "principal": 219.35
+    },
+    {
+      "date": "2025-12-12",
+      "composite": 347.81,
+      "brvm30": 166.65,
+      "prestige": 143.3,
+      "principal": 219.74
+    },
+    {
+      "date": "2025-12-15",
+      "composite": 347.14,
+      "brvm30": 166.17,
+      "prestige": 143,
+      "principal": 220.21
+    },
+    {
+      "date": "2025-12-16",
+      "composite": 345.97,
+      "brvm30": 165.52,
+      "prestige": 142.03,
+      "principal": 220.55
+    },
+    {
+      "date": "2025-12-17",
+      "composite": 346.23,
+      "brvm30": 165.64,
+      "prestige": 142.04,
+      "principal": 220.47
+    },
+    {
+      "date": "2025-12-18",
+      "composite": 342.66,
+      "brvm30": 163.84,
+      "prestige": 140.51,
+      "principal": 220.02
+    },
+    {
+      "date": "2025-12-19",
+      "composite": 343.83,
+      "brvm30": 164.88,
+      "prestige": 141.59,
+      "principal": 219.45
+    },
+    {
+      "date": "2025-12-22",
+      "composite": 340.78,
+      "brvm30": 163.64,
+      "prestige": 139.72,
+      "principal": 216.83
+    },
+    {
+      "date": "2025-12-23",
+      "composite": 339.58,
+      "brvm30": 162.89,
+      "prestige": 139.52,
+      "principal": 215.71
+    },
+    {
+      "date": "2025-12-24",
+      "composite": 339.75,
+      "brvm30": 163.24,
+      "prestige": 139.83,
+      "principal": 215.48
+    },
+    {
+      "date": "2025-12-26",
+      "composite": 340.86,
+      "brvm30": 163.33,
+      "prestige": 140.98,
+      "principal": 216.3
+    },
+    {
+      "date": "2025-12-29",
+      "composite": 340.51,
+      "brvm30": 163.26,
+      "prestige": 140.77,
+      "principal": 216.38
+    },
+    {
+      "date": "2025-12-30",
+      "composite": 339.96,
+      "brvm30": 163.03,
+      "prestige": 142.16,
+      "principal": 215.96
+    },
     {
       "date": "2025-12-31",
       "composite": 345.75,
       "brvm30": 166.24,
-      "prestige": 144.25
+      "prestige": 144.25,
+      "principal": 217.65
+    },
+    {
+      "date": "2026-01-02",
+      "composite": 344.48,
+      "brvm30": 165.32,
+      "prestige": 143.48,
+      "principal": 217.75
+    },
+    {
+      "date": "2026-01-05",
+      "composite": 339.85,
+      "brvm30": 162.86,
+      "prestige": 141.41,
+      "principal": 216.13
+    },
+    {
+      "date": "2026-01-06",
+      "composite": 342.14,
+      "brvm30": 164.1,
+      "prestige": 143.16,
+      "principal": 215.23
+    },
+    {
+      "date": "2026-01-07",
+      "composite": 343.73,
+      "brvm30": 164.7,
+      "prestige": 143.73,
+      "principal": 216.89
+    },
+    {
+      "date": "2026-01-08",
+      "composite": 343.62,
+      "brvm30": 164.58,
+      "prestige": 142.44,
+      "principal": 219.12
+    },
+    {
+      "date": "2026-01-09",
+      "composite": 341.95,
+      "brvm30": 163.94,
+      "prestige": 142.04,
+      "principal": 216.97
+    },
+    {
+      "date": "2026-01-12",
+      "composite": 344.48,
+      "brvm30": 165.04,
+      "prestige": 143.03,
+      "principal": 219.84
+    },
+    {
+      "date": "2026-01-13",
+      "composite": 346.06,
+      "brvm30": 165.38,
+      "prestige": 142.94,
+      "principal": 222.71
+    },
+    {
+      "date": "2026-01-14",
+      "composite": 346.13,
+      "brvm30": 165.22,
+      "prestige": 143.06,
+      "principal": 222.17
+    },
+    {
+      "date": "2026-01-15",
+      "composite": 348.65,
+      "brvm30": 166.36,
+      "prestige": 143.35,
+      "principal": 224.74
+    },
+    {
+      "date": "2026-01-16",
+      "composite": 350.94,
+      "brvm30": 167.13,
+      "prestige": 144.05,
+      "principal": 227.3
+    },
+    {
+      "date": "2026-01-19",
+      "composite": 353.18,
+      "brvm30": 167.68,
+      "prestige": 145.37,
+      "principal": 228.7
+    },
+    {
+      "date": "2026-01-20",
+      "composite": 351.47,
+      "brvm30": 167.22,
+      "prestige": 144.83,
+      "principal": 227.6
+    },
+    {
+      "date": "2026-01-21",
+      "composite": 353.99,
+      "brvm30": 168.09,
+      "prestige": 145.81,
+      "principal": 229.2
+    },
+    {
+      "date": "2026-01-22",
+      "composite": 354.56,
+      "brvm30": 168.46,
+      "prestige": 145.52,
+      "principal": 230.92
+    },
+    {
+      "date": "2026-01-23",
+      "composite": 356.33,
+      "brvm30": 169.33,
+      "prestige": 145.79,
+      "principal": 233.34
+    },
+    {
+      "date": "2026-01-26",
+      "composite": 355.01,
+      "brvm30": 169.11,
+      "prestige": 145.21,
+      "principal": 232.31
+    },
+    {
+      "date": "2026-01-27",
+      "composite": 356.47,
+      "brvm30": 169.89,
+      "prestige": 146.08,
+      "principal": 233.09
+    },
+    {
+      "date": "2026-01-28",
+      "composite": 359.14,
+      "brvm30": 170.81,
+      "prestige": 146.93,
+      "principal": 236.02
+    },
+    {
+      "date": "2026-01-29",
+      "composite": 362.09,
+      "brvm30": 172.32,
+      "prestige": 148.98,
+      "principal": 236.03
+    },
+    {
+      "date": "2026-01-30",
+      "composite": 364.92,
+      "brvm30": 173.85,
+      "prestige": 150.13,
+      "principal": 236.35
+    },
+    {
+      "date": "2026-02-02",
+      "composite": 365.18,
+      "brvm30": 173.46,
+      "prestige": 150.34,
+      "principal": 236.54
+    },
+    {
+      "date": "2026-02-03",
+      "composite": 364.69,
+      "brvm30": 172.71,
+      "prestige": 150.22,
+      "principal": 235.48
+    },
+    {
+      "date": "2026-02-04",
+      "composite": 367.79,
+      "brvm30": 173.88,
+      "prestige": 150.98,
+      "principal": 238.83
+    },
+    {
+      "date": "2026-02-05",
+      "composite": 369.63,
+      "brvm30": 174.66,
+      "prestige": 152.04,
+      "principal": 239.91
+    },
+    {
+      "date": "2026-02-06",
+      "composite": 372.49,
+      "brvm30": 175.68,
+      "prestige": 152.42,
+      "principal": 243.23
+    },
+    {
+      "date": "2026-02-10",
+      "composite": 379.07,
+      "brvm30": 177.77,
+      "prestige": 154.02,
+      "principal": 250.62
+    },
+    {
+      "date": "2026-02-11",
+      "composite": 381.87,
+      "brvm30": 178.28,
+      "prestige": 153.94,
+      "principal": 254.67
+    },
+    {
+      "date": "2026-02-12",
+      "composite": 383.3,
+      "brvm30": 178.48,
+      "prestige": 153.91,
+      "principal": 257.36
+    },
+    {
+      "date": "2026-02-13",
+      "composite": 387.73,
+      "brvm30": 180.41,
+      "prestige": 155.31,
+      "principal": 260.59
+    },
+    {
+      "date": "2026-02-16",
+      "composite": 390.83,
+      "brvm30": 181.07,
+      "prestige": 154.66,
+      "principal": 266.83
+    },
+    {
+      "date": "2026-02-17",
+      "composite": 393.27,
+      "brvm30": 182.5,
+      "prestige": 154.99,
+      "principal": 269.95
+    },
+    {
+      "date": "2026-02-18",
+      "composite": 392.19,
+      "brvm30": 182,
+      "prestige": 154.17,
+      "principal": 272.45
+    },
+    {
+      "date": "2026-02-19",
+      "composite": 394.28,
+      "brvm30": 182.83,
+      "prestige": 155.42,
+      "principal": 272.05
+    },
+    {
+      "date": "2026-02-20",
+      "composite": 402.38,
+      "brvm30": 187.34,
+      "prestige": 159.42,
+      "principal": 275.44
+    },
+    {
+      "date": "2026-02-23",
+      "composite": 404.84,
+      "brvm30": 188.22,
+      "prestige": 160.32,
+      "principal": 276.89
+    },
+    {
+      "date": "2026-02-24",
+      "composite": 405.72,
+      "brvm30": 188.89,
+      "prestige": 160.76,
+      "principal": 277.65
+    },
+    {
+      "date": "2026-02-25",
+      "composite": 409.51,
+      "brvm30": 191.02,
+      "prestige": 162.17,
+      "principal": 280.07
+    },
+    {
+      "date": "2026-02-26",
+      "composite": 416.33,
+      "brvm30": 194,
+      "prestige": 164.72,
+      "principal": 286.81
+    },
+    {
+      "date": "2026-02-27",
+      "composite": 417.71,
+      "brvm30": 194.81,
+      "prestige": 164.82,
+      "principal": 289.03
+    },
+    {
+      "date": "2026-03-02",
+      "composite": 416.85,
+      "brvm30": 194.96,
+      "prestige": 164.25,
+      "principal": 289.15
+    },
+    {
+      "date": "2026-03-03",
+      "composite": 418.63,
+      "brvm30": 196.25,
+      "prestige": 164.77,
+      "principal": 289.72
+    },
+    {
+      "date": "2026-03-04",
+      "composite": 413.56,
+      "brvm30": 192.89,
+      "prestige": 163.23,
+      "principal": 286.52
+    },
+    {
+      "date": "2026-03-05",
+      "composite": 411.08,
+      "brvm30": 192.29,
+      "prestige": 162.11,
+      "principal": 284.07
+    },
+    {
+      "date": "2026-03-06",
+      "composite": 411.44,
+      "brvm30": 192.2,
+      "prestige": 162.8,
+      "principal": 282.76
+    },
+    {
+      "date": "2026-03-09",
+      "composite": 413.71,
+      "brvm30": 193.39,
+      "prestige": 162.69,
+      "principal": 286.8
+    },
+    {
+      "date": "2026-03-10",
+      "composite": 416.46,
+      "brvm30": 194.12,
+      "prestige": 162.75,
+      "principal": 291.96
+    },
+    {
+      "date": "2026-03-11",
+      "composite": 414.49,
+      "brvm30": 193.18,
+      "prestige": 161.73,
+      "principal": 290.91
+    },
+    {
+      "date": "2026-03-12",
+      "composite": 416.63,
+      "brvm30": 194.6,
+      "prestige": 163.2,
+      "principal": 291.75
+    },
+    {
+      "date": "2026-03-13",
+      "composite": 413.71,
+      "brvm30": 193.05,
+      "prestige": 161.56,
+      "principal": 290.37
+    },
+    {
+      "date": "2026-03-17",
+      "composite": 412.02,
+      "brvm30": 192.93,
+      "prestige": 161.7,
+      "principal": 287.22
+    },
+    {
+      "date": "2026-03-18",
+      "composite": 411.59,
+      "brvm30": 193.42,
+      "prestige": 163.01,
+      "principal": 284.34
+    },
+    {
+      "date": "2026-03-23",
+      "composite": 402.99,
+      "brvm30": 189.53,
+      "prestige": 158.84,
+      "principal": 281.71
+    },
+    {
+      "date": "2026-03-24",
+      "composite": 403.58,
+      "brvm30": 189.49,
+      "prestige": 158.7,
+      "principal": 281.71
+    },
+    {
+      "date": "2026-03-25",
+      "composite": 399.96,
+      "brvm30": 187.92,
+      "prestige": 157.64,
+      "principal": 278.34
+    },
+    {
+      "date": "2026-03-26",
+      "composite": 401.87,
+      "brvm30": 189.18,
+      "prestige": 158.75,
+      "principal": 278.16
+    },
+    {
+      "date": "2026-03-27",
+      "composite": 406.18,
+      "brvm30": 191.21,
+      "prestige": 160.8,
+      "principal": 279.87
+    },
+    {
+      "date": "2026-03-30",
+      "composite": 403.36,
+      "brvm30": 189,
+      "prestige": 159.02,
+      "principal": 280.15
+    },
+    {
+      "date": "2026-03-31",
+      "composite": 408.25,
+      "brvm30": 191.47,
+      "prestige": 160.15,
+      "principal": 283.22
+    },
+    {
+      "date": "2026-04-01",
+      "composite": 408.69,
+      "brvm30": 191.49,
+      "prestige": 159.61,
+      "principal": 284.82
+    },
+    {
+      "date": "2026-04-02",
+      "composite": 409.62,
+      "brvm30": 191.9,
+      "prestige": 159.56,
+      "principal": 286.65
+    },
+    {
+      "date": "2026-04-03",
+      "composite": 410.43,
+      "brvm30": 192.04,
+      "prestige": 158.94,
+      "principal": 289.37
+    },
+    {
+      "date": "2026-04-07",
+      "composite": 409.33,
+      "brvm30": 192.21,
+      "prestige": 158.95,
+      "principal": 286.97
+    },
+    {
+      "date": "2026-04-08",
+      "composite": 406.43,
+      "brvm30": 191.33,
+      "prestige": 157.71,
+      "principal": 285.38
+    },
+    {
+      "date": "2026-04-09",
+      "composite": 406.95,
+      "brvm30": 191.95,
+      "prestige": 158.77,
+      "principal": 284.18
+    },
+    {
+      "date": "2026-04-10",
+      "composite": 406.38,
+      "brvm30": 191.68,
+      "prestige": 158.7,
+      "principal": 283.64
+    },
+    {
+      "date": "2026-04-13",
+      "composite": 404.04,
+      "brvm30": 190.27,
+      "prestige": 156.87,
+      "principal": 283.53
+    },
+    {
+      "date": "2026-04-14",
+      "composite": 402.18,
+      "brvm30": 188.93,
+      "prestige": 156.56,
+      "principal": 281.78
+    },
+    {
+      "date": "2026-04-15",
+      "composite": 401.71,
+      "brvm30": 188.45,
+      "prestige": 156.41,
+      "principal": 280.09
+    },
+    {
+      "date": "2026-04-16",
+      "composite": 397.33,
+      "brvm30": 186.29,
+      "prestige": 154.72,
+      "principal": 278.64
+    },
+    {
+      "date": "2026-04-17",
+      "composite": 399.03,
+      "brvm30": 187.37,
+      "prestige": 156.34,
+      "principal": 277.24
+    },
+    {
+      "date": "2026-04-20",
+      "composite": 399.84,
+      "brvm30": 187.52,
+      "prestige": 156.07,
+      "principal": 278.64
+    },
+    {
+      "date": "2026-04-21",
+      "composite": 402.52,
+      "brvm30": 189.44,
+      "prestige": 157.52,
+      "principal": 280.34
+    },
+    {
+      "date": "2026-04-22",
+      "composite": 400.91,
+      "brvm30": 189.28,
+      "prestige": 157.66,
+      "principal": 277.19
+    },
+    {
+      "date": "2026-04-23",
+      "composite": 402,
+      "brvm30": 189.49,
+      "prestige": 157.43,
+      "principal": 279.66
+    },
+    {
+      "date": "2026-04-24",
+      "composite": 402.59,
+      "brvm30": 189.81,
+      "prestige": 158.22,
+      "principal": 279.29
+    },
+    {
+      "date": "2026-04-27",
+      "composite": 402.38,
+      "brvm30": 188.77,
+      "prestige": 156.73,
+      "principal": 282.2
+    },
+    {
+      "date": "2026-04-28",
+      "composite": 403.36,
+      "brvm30": 190.3,
+      "prestige": 157.95,
+      "principal": 280.18
+    },
+    {
+      "date": "2026-04-29",
+      "composite": 403.38,
+      "brvm30": 189.49,
+      "prestige": 156.56,
+      "principal": 283.6
+    },
+    {
+      "date": "2026-04-30",
+      "composite": 403.93,
+      "brvm30": 190.82,
+      "prestige": 158.27,
+      "principal": 280.02
+    },
+    {
+      "date": "2026-05-04",
+      "composite": 405.6,
+      "brvm30": 191.18,
+      "prestige": 157.09,
+      "principal": 284.59
+    },
+    {
+      "date": "2026-05-05",
+      "composite": 401.6,
+      "brvm30": 189.4,
+      "prestige": 156.3,
+      "principal": 279.63
+    },
+    {
+      "date": "2026-05-06",
+      "composite": 403.33,
+      "brvm30": 190.35,
+      "prestige": 157.39,
+      "principal": 280.04
+    },
+    {
+      "date": "2026-05-07",
+      "composite": 403.46,
+      "brvm30": 190.43,
+      "prestige": 157.66,
+      "principal": 280.69
+    },
+    {
+      "date": "2026-05-08",
+      "composite": 404.59,
+      "brvm30": 191.36,
+      "prestige": 158.71,
+      "principal": 280.72
+    },
+    {
+      "date": "2026-05-11",
+      "composite": 405.75,
+      "brvm30": 191.57,
+      "prestige": 158.42,
+      "principal": 282.31
+    },
+    {
+      "date": "2026-05-12",
+      "composite": 406.25,
+      "brvm30": 192.16,
+      "prestige": 159.46,
+      "principal": 281.76
+    },
+    {
+      "date": "2026-05-13",
+      "composite": 409.59,
+      "brvm30": 193.2,
+      "prestige": 159.57,
+      "principal": 287.08
+    },
+    {
+      "date": "2026-05-15",
+      "composite": 412.64,
+      "brvm30": 194.55,
+      "prestige": 161.19,
+      "principal": 289.02
+    },
+    {
+      "date": "2026-05-18",
+      "composite": 414.4,
+      "brvm30": 195.78,
+      "prestige": 162.02,
+      "principal": 289.39
+    },
+    {
+      "date": "2026-05-19",
+      "composite": 416.07,
+      "brvm30": 196.4,
+      "prestige": 162.14,
+      "principal": 291.63
+    },
+    {
+      "date": "2026-05-20",
+      "composite": 418.16,
+      "brvm30": 196.75,
+      "prestige": 162.78,
+      "principal": 294.42
+    },
+    {
+      "date": "2026-05-21",
+      "composite": 421.55,
+      "brvm30": 197.55,
+      "prestige": 163.85,
+      "principal": 297.6
+    },
+    {
+      "date": "2026-05-22",
+      "composite": 421.02,
+      "brvm30": 197.61,
+      "prestige": 164.1,
+      "principal": 297.56
+    },
+    {
+      "date": "2026-05-26",
+      "composite": 420.33,
+      "brvm30": 197.33,
+      "prestige": 163.73,
+      "principal": 296.73
+    },
+    {
+      "date": "2026-05-28",
+      "composite": 422.81,
+      "brvm30": 198.37,
+      "prestige": 164.8,
+      "principal": 298.68
+    },
+    {
+      "date": "2026-05-29",
+      "composite": 425.54,
+      "brvm30": 199.55,
+      "prestige": 166.09,
+      "principal": 300.39
+    },
+    {
+      "date": "2026-06-01",
+      "composite": 426,
+      "brvm30": 200.18,
+      "prestige": 166.95,
+      "principal": 299.81
+    },
+    {
+      "date": "2026-06-02",
+      "composite": 428.01,
+      "brvm30": 200.91,
+      "prestige": 167.47,
+      "principal": 303.36
+    },
+    {
+      "date": "2026-06-03",
+      "composite": 435.38,
+      "brvm30": 204.87,
+      "prestige": 170.54,
+      "principal": 304.68
+    },
+    {
+      "date": "2026-06-04",
+      "composite": 440.13,
+      "brvm30": 207.09,
+      "prestige": 172.35,
+      "principal": 308.31
+    },
+    {
+      "date": "2026-06-05",
+      "composite": 437.24,
+      "brvm30": 205.37,
+      "prestige": 170.97,
+      "principal": 309.37
+    },
+    {
+      "date": "2026-06-08",
+      "composite": 436.68,
+      "brvm30": 204.78,
+      "prestige": 170.97,
+      "principal": 310.27
+    },
+    {
+      "date": "2026-06-09",
+      "composite": 436.06,
+      "brvm30": 204.01,
+      "prestige": 171.06,
+      "principal": 309.45
+    },
+    {
+      "date": "2026-06-12",
+      "composite": 436.6,
+      "brvm30": 203.69,
+      "prestige": 171.72,
+      "principal": 310.17
+    },
+    {
+      "date": "2026-06-15",
+      "composite": 436.58,
+      "brvm30": 204.07,
+      "prestige": 171.89,
+      "principal": 309.4
+    },
+    {
+      "date": "2026-06-16",
+      "composite": 435.52,
+      "brvm30": 203.64,
+      "prestige": 170.56,
+      "principal": 310.22
+    },
+    {
+      "date": "2026-06-17",
+      "composite": 436.51,
+      "brvm30": 204.23,
+      "prestige": 170.41,
+      "principal": 312.22
+    },
+    {
+      "date": "2026-06-18",
+      "composite": 438.68,
+      "brvm30": 204.94,
+      "prestige": 170.7,
+      "principal": 315.46
+    },
+    {
+      "date": "2026-06-19",
+      "composite": 442.87,
+      "brvm30": 207.59,
+      "prestige": 173.41,
+      "principal": 315.03
+    },
+    {
+      "date": "2026-06-22",
+      "composite": 445.31,
+      "brvm30": 208.56,
+      "prestige": 174.41,
+      "principal": 316.61
+    },
+    {
+      "date": "2026-06-23",
+      "composite": 443.85,
+      "brvm30": 207.82,
+      "prestige": 173.64,
+      "principal": 315.4
+    },
+    {
+      "date": "2026-06-24",
+      "composite": 442.11,
+      "brvm30": 207.05,
+      "prestige": 172.38,
+      "principal": 316.29
+    },
+    {
+      "date": "2026-06-25",
+      "composite": 446.57,
+      "brvm30": 209.29,
+      "prestige": 174.08,
+      "principal": 318.89
+    },
+    {
+      "date": "2026-06-26",
+      "composite": 449.82,
+      "brvm30": 211.17,
+      "prestige": 175.14,
+      "principal": 321.43
+    },
+    {
+      "date": "2026-06-29",
+      "composite": 450.04,
+      "brvm30": 211.11,
+      "prestige": 174.48,
+      "principal": 324.56
+    },
+    {
+      "date": "2026-06-30",
+      "composite": 453.21,
+      "brvm30": 212.45,
+      "prestige": 174.83,
+      "principal": 328.52
+    },
+    {
+      "date": "2026-07-01",
+      "composite": 457.48,
+      "brvm30": 214.62,
+      "prestige": 176.14,
+      "principal": 331.53
+    },
+    {
+      "date": "2026-07-02",
+      "composite": 460.55,
+      "brvm30": 216.15,
+      "prestige": 177.07,
+      "principal": 334.37
+    },
+    {
+      "date": "2026-07-03",
+      "composite": 459.7,
+      "brvm30": 216.15,
+      "prestige": 176.37,
+      "principal": 333.69
+    },
+    {
+      "date": "2026-07-06",
+      "composite": 460.21,
+      "brvm30": 216.67,
+      "prestige": 175.74,
+      "principal": 337.38
+    },
+    {
+      "date": "2026-07-07",
+      "composite": 463.89,
+      "brvm30": 217.73,
+      "prestige": 176.56,
+      "principal": 341.94
+    },
+    {
+      "date": "2026-07-08",
+      "composite": 470.48,
+      "brvm30": 222.2,
+      "prestige": 178.23,
+      "principal": 346.08
+    },
+    {
+      "date": "2026-07-09",
+      "composite": 470.47,
+      "brvm30": 222.15,
+      "prestige": 177.45,
+      "principal": 348.56
+    },
+    {
+      "date": "2026-07-10",
+      "composite": 474.92,
+      "brvm30": 225,
+      "prestige": 177.91,
+      "principal": 353.81
+    },
+    {
+      "date": "2026-07-13",
+      "composite": 475.78,
+      "brvm30": 225.66,
+      "prestige": 176.67,
+      "principal": 358.77
+    },
+    {
+      "date": "2026-07-14",
+      "composite": 479.46,
+      "brvm30": 227.74,
+      "prestige": 176.4,
+      "principal": 363.29
+    },
+    {
+      "date": "2026-07-15",
+      "composite": 481.23,
+      "brvm30": 228.95,
+      "prestige": 174.87,
+      "principal": 367.43
+    },
+    {
+      "date": "2026-07-16",
+      "composite": 479.92,
+      "brvm30": 228.34,
+      "prestige": 175.23,
+      "principal": 364.82
+    },
+    {
+      "date": "2026-07-17",
+      "composite": 478.53,
+      "brvm30": 227.7,
+      "prestige": 175.04,
+      "principal": 362.87
+    },
+    {
+      "date": "2026-07-20",
+      "composite": 473.48,
+      "brvm30": 225.24,
+      "prestige": 174.61,
+      "principal": 355.38
+    },
+    {
+      "date": "2026-07-21",
+      "composite": 471.83,
+      "brvm30": 224.24,
+      "prestige": 174.15,
+      "principal": 355.11
+    },
+    {
+      "date": "2026-07-22",
+      "composite": 475.57,
+      "brvm30": 226.01,
+      "prestige": 174.24,
+      "principal": 361.03
+    },
+    {
+      "date": "2026-07-23",
+      "composite": 481.64,
+      "brvm30": 229.2,
+      "prestige": 175.45,
+      "principal": 367.31
+    },
+    {
+      "date": "2026-07-24",
+      "composite": 484.32,
+      "brvm30": 230.73,
+      "prestige": 177.1,
+      "principal": 368.38
+    },
+    {
+      "date": "2026-07-27",
+      "composite": 483.82,
+      "brvm30": 230.65,
+      "prestige": 176.93,
+      "principal": 369
+    },
+    {
+      "date": "2026-07-28",
+      "composite": 482.71,
+      "brvm30": 229.74,
+      "prestige": 176.95,
+      "principal": 367.17
+    },
+    {
+      "date": "2026-07-29",
+      "composite": 482.21,
+      "brvm30": 229.27,
+      "prestige": 177.51,
+      "principal": 365.36
+    },
+    {
+      "date": "2026-07-30",
+      "composite": 481.48,
+      "brvm30": 228.81,
+      "prestige": 175.5,
+      "principal": 367.5
+    },
+    {
+      "date": "2026-07-31",
+      "composite": 482.65,
+      "brvm30": 230.08,
+      "prestige": 177.56,
+      "principal": 365.27
+    },
+    {
+      "date": "2026-08-03",
+      "composite": 485.43,
+      "brvm30": 231.45,
+      "prestige": 176.88,
+      "principal": 370.92
+    },
+    {
+      "date": "2026-08-04",
+      "composite": 485.89,
+      "brvm30": 231.33,
+      "prestige": 178.52,
+      "principal": 367.98
+    },
+    {
+      "date": "2026-08-05",
+      "composite": 482.28,
+      "brvm30": 229.4,
+      "prestige": 177.6,
+      "principal": 365.96
+    },
+    {
+      "date": "2026-08-06",
+      "composite": 485.48,
+      "brvm30": 231.22,
+      "prestige": 178.43,
+      "principal": 367.89
+    },
+    {
+      "date": "2026-08-10",
+      "composite": 490.51,
+      "brvm30": 233.99,
+      "prestige": 180.6,
+      "principal": 370.6
+    },
+    {
+      "date": "2026-08-11",
+      "composite": 493.9,
+      "brvm30": 235.53,
+      "prestige": 180.92,
+      "principal": 375.43
+    },
+    {
+      "date": "2026-08-12",
+      "composite": 492.16,
+      "brvm30": 234.24,
+      "prestige": 180.35,
+      "principal": 372.93
+    },
+    {
+      "date": "2026-08-13",
+      "composite": 496.22,
+      "brvm30": 236.58,
+      "prestige": 182.23,
+      "principal": 374.2
+    },
+    {
+      "date": "2026-08-14",
+      "composite": 497.65,
+      "brvm30": 237.61,
+      "prestige": 182.42,
+      "principal": 376.45
+    },
+    {
+      "date": "2026-08-17",
+      "composite": 501.3,
+      "brvm30": 239.06,
+      "prestige": 184.77,
+      "principal": 376.83
+    },
+    {
+      "date": "2026-08-18",
+      "composite": 507.13,
+      "brvm30": 242.89,
+      "prestige": 188.07,
+      "principal": 378.03
+    },
+    {
+      "date": "2026-08-19",
+      "composite": 515.72,
+      "brvm30": 247.63,
+      "prestige": 190.74,
+      "principal": 381.53
+    },
+    {
+      "date": "2026-08-20",
+      "composite": 519.59,
+      "brvm30": 249.97,
+      "prestige": 192.83,
+      "principal": 382.28
+    },
+    {
+      "date": "2026-08-21",
+      "composite": 529.15,
+      "brvm30": 255.75,
+      "prestige": 196.68,
+      "principal": 382.84
+    },
+    {
+      "date": "2026-08-24",
+      "composite": 530.07,
+      "brvm30": 256.23,
+      "prestige": 196.44,
+      "principal": 385.35
+    },
+    {
+      "date": "2026-08-26",
+      "composite": 523.91,
+      "brvm30": 251.98,
+      "prestige": 193.22,
+      "principal": 386.42
+    },
+    {
+      "date": "2026-08-27",
+      "composite": 529.94,
+      "brvm30": 255.87,
+      "prestige": 195.77,
+      "principal": 387.45
+    },
+    {
+      "date": "2026-08-28",
+      "composite": 530.06,
+      "brvm30": 256.35,
+      "prestige": 196.18,
+      "principal": 384.7
+    },
+    {
+      "date": "2026-08-31",
+      "composite": 530.92,
+      "brvm30": 255.88,
+      "prestige": 194.71,
+      "principal": 389.96
+    },
+    {
+      "date": "2026-09-01",
+      "composite": 537.25,
+      "brvm30": 259.68,
+      "prestige": 197.28,
+      "principal": 393.55
+    },
+    {
+      "date": "2026-09-02",
+      "composite": 537.67,
+      "brvm30": 259.91,
+      "prestige": 197.39,
+      "principal": 395.15
+    },
+    {
+      "date": "2026-09-03",
+      "composite": 546.13,
+      "brvm30": 263.8,
+      "prestige": 199.63,
+      "principal": 402.74
+    },
+    {
+      "date": "2026-09-04",
+      "composite": 548.6,
+      "brvm30": 265.3,
+      "prestige": 199.81,
+      "principal": 405.7
+    },
+    {
+      "date": "2026-09-07",
+      "composite": 553.02,
+      "brvm30": 267.78,
+      "prestige": 200.97,
+      "principal": 408.14
+    },
+    {
+      "date": "2026-09-08",
+      "composite": 550.08,
+      "brvm30": 266.32,
+      "prestige": 199.58,
+      "principal": 406.09
+    },
+    {
+      "date": "2026-09-09",
+      "composite": 551.76,
+      "brvm30": 266.89,
+      "prestige": 200.59,
+      "principal": 406.19
+    },
+    {
+      "date": "2026-09-10",
+      "composite": 552.75,
+      "brvm30": 267.73,
+      "prestige": 200.86,
+      "principal": 405.21
+    },
+    {
+      "date": "2026-09-11",
+      "composite": 555.48,
+      "brvm30": 269.06,
+      "prestige": 201.81,
+      "principal": 407.43
+    },
+    {
+      "date": "2026-09-14",
+      "composite": 555.9,
+      "brvm30": 268.98,
+      "prestige": 202.03,
+      "principal": 407.68
+    },
+    {
+      "date": "2026-09-15",
+      "composite": 552.96,
+      "brvm30": 267.83,
+      "prestige": 200.55,
+      "principal": 405.35
+    },
+    {
+      "date": "2026-09-16",
+      "composite": 549.56,
+      "brvm30": 266.39,
+      "prestige": 200.56,
+      "principal": 401.17
+    },
+    {
+      "date": "2026-09-17",
+      "composite": 548.07,
+      "brvm30": 265.31,
+      "prestige": 199.42,
+      "principal": 400.15
+    },
+    {
+      "date": "2026-09-18",
+      "composite": 553.71,
+      "brvm30": 268.91,
+      "prestige": 203.01,
+      "principal": 396.35
+    },
+    {
+      "date": "2026-09-21",
+      "composite": 544.68,
+      "brvm30": 263.82,
+      "prestige": 199.5,
+      "principal": 391.55
+    },
+    {
+      "date": "2026-09-22",
+      "composite": 535.9,
+      "brvm30": 259.68,
+      "prestige": 198.54,
+      "principal": 379.76
+    },
+    {
+      "date": "2026-09-23",
+      "composite": 516.29,
+      "brvm30": 250.21,
+      "prestige": 193.18,
+      "principal": 360.02
+    },
+    {
+      "date": "2026-09-24",
+      "composite": 531.63,
+      "brvm30": 258.18,
+      "prestige": 197.74,
+      "principal": 372.08
+    },
+    {
+      "date": "2026-09-25",
+      "composite": 540.78,
+      "brvm30": 262.04,
+      "prestige": 199.91,
+      "principal": 382.22
+    },
+    {
+      "date": "2026-09-28",
+      "composite": 545.41,
+      "brvm30": 264.21,
+      "prestige": 200.78,
+      "principal": 386.48
+    },
+    {
+      "date": "2026-09-29",
+      "composite": 548.04,
+      "brvm30": 265.14,
+      "prestige": 202.14,
+      "principal": 387.61
+    },
+    {
+      "date": "2026-09-30",
+      "composite": 548.38,
+      "brvm30": 266.08,
+      "prestige": 203.79,
+      "principal": 381.8
+    },
+    {
+      "date": "2026-10-01",
+      "composite": 549.02,
+      "brvm30": 265.98,
+      "prestige": 203.94,
+      "principal": 381.72
+    },
+    {
+      "date": "2026-10-05",
+      "composite": 539.17,
+      "brvm30": 261.11,
+      "prestige": 200.3,
+      "principal": 377.36
+    },
+    {
+      "date": "2026-10-06",
+      "composite": 544.87,
+      "brvm30": 263.93,
+      "prestige": 202.93,
+      "principal": 377.92
+    },
+    {
+      "date": "2026-10-07",
+      "composite": 547.91,
+      "brvm30": 265.31,
+      "prestige": 203.22,
+      "principal": 380.56
+    },
+    {
+      "date": "2026-10-08",
+      "composite": 548.41,
+      "brvm30": 265.6,
+      "prestige": 203.61,
+      "principal": 380.78
+    },
+    {
+      "date": "2026-10-09",
+      "composite": 546.86,
+      "brvm30": 264.57,
+      "prestige": 203.08,
+      "principal": 379.13
+    },
+    {
+      "date": "2026-10-12",
+      "composite": 545.46,
+      "brvm30": 264.15,
+      "prestige": 202.56,
+      "principal": 377.96
+    },
+    {
+      "date": "2026-10-13",
+      "composite": 543.91,
+      "brvm30": 263.2,
+      "prestige": 202.34,
+      "principal": 376.08
+    },
+    {
+      "date": "2026-10-14",
+      "composite": 536.65,
+      "brvm30": 259.75,
+      "prestige": 198.79,
+      "principal": 374.67
+    },
+    {
+      "date": "2026-10-15",
+      "composite": 537.67,
+      "brvm30": 260.32,
+      "prestige": 200.13,
+      "principal": 373.12
+    },
+    {
+      "date": "2026-10-16",
+      "composite": 532.61,
+      "brvm30": 257.54,
+      "prestige": 196.95,
+      "principal": 373.67
+    },
+    {
+      "date": "2026-10-19",
+      "composite": 529.51,
+      "brvm30": 256.17,
+      "prestige": 196.22,
+      "principal": 371.06
+    },
+    {
+      "date": "2026-10-20",
+      "composite": 524.52,
+      "brvm30": 254.01,
+      "prestige": 194.26,
+      "principal": 370.16
+    },
+    {
+      "date": "2026-10-21",
+      "composite": 520.27,
+      "brvm30": 252.04,
+      "prestige": 192.83,
+      "principal": 366.64
+    },
+    {
+      "date": "2026-10-22",
+      "composite": 521.99,
+      "brvm30": 252.87,
+      "prestige": 193.5,
+      "principal": 367.18
+    },
+    {
+      "date": "2026-10-23",
+      "composite": 529.14,
+      "brvm30": 256.35,
+      "prestige": 196.59,
+      "principal": 369.06
+    },
+    {
+      "date": "2026-10-26",
+      "composite": 534.74,
+      "brvm30": 259.82,
+      "prestige": 199.94,
+      "principal": 365.2
+    },
+    {
+      "date": "2026-10-27",
+      "composite": 532.09,
+      "brvm30": 258.19,
+      "prestige": 198.86,
+      "principal": 366.92
+    },
+    {
+      "date": "2026-10-28",
+      "composite": 528.34,
+      "brvm30": 256.25,
+      "prestige": 196.62,
+      "principal": 368.26
+    },
+    {
+      "date": "2026-10-29",
+      "composite": 528.25,
+      "brvm30": 256.07,
+      "prestige": 195.93,
+      "principal": 371.79
+    },
+    {
+      "date": "2026-10-30",
+      "composite": 534.71,
+      "brvm30": 259.18,
+      "prestige": 198.32,
+      "principal": 372.81
+    },
+    {
+      "date": "2026-11-02",
+      "composite": 525.3,
+      "brvm30": 254.21,
+      "prestige": 195.63,
+      "principal": 366.29
+    },
+    {
+      "date": "2026-11-03",
+      "composite": 529.41,
+      "brvm30": 256.5,
+      "prestige": 198.02,
+      "principal": 365.44
+    },
+    {
+      "date": "2026-11-04",
+      "composite": 528.49,
+      "brvm30": 256.04,
+      "prestige": 198.02,
+      "principal": 365.22
+    },
+    {
+      "date": "2026-11-05",
+      "composite": 520.2,
+      "brvm30": 251.61,
+      "prestige": 193.88,
+      "principal": 364.26
+    },
+    {
+      "date": "2026-11-06",
+      "composite": 520.74,
+      "brvm30": 251.79,
+      "prestige": 194.71,
+      "principal": 365.22
+    },
+    {
+      "date": "2026-11-09",
+      "composite": 521.88,
+      "brvm30": 252.36,
+      "prestige": 194.97,
+      "principal": 363.2
+    },
+    {
+      "date": "2026-11-10",
+      "composite": 512.81,
+      "brvm30": 247.47,
+      "prestige": 191.6,
+      "principal": 360.46
+    },
+    {
+      "date": "2026-11-11",
+      "composite": 517.17,
+      "brvm30": 250.13,
+      "prestige": 192.47,
+      "principal": 361.64
+    },
+    {
+      "date": "2026-11-12",
+      "composite": 518.96,
+      "brvm30": 251.33,
+      "prestige": 193.5,
+      "principal": 362.74
+    },
+    {
+      "date": "2026-11-13",
+      "composite": 515.94,
+      "brvm30": 249.28,
+      "prestige": 191.6,
+      "principal": 364.34
+    },
+    {
+      "date": "2026-11-16",
+      "composite": 512.85,
+      "brvm30": 247.92,
+      "prestige": 190.89,
+      "principal": 359.75
+    },
+    {
+      "date": "2026-11-17",
+      "composite": 502.68,
+      "brvm30": 243.13,
+      "prestige": 188.19,
+      "principal": 350.14
+    },
+    {
+      "date": "2026-11-18",
+      "composite": 500.95,
+      "brvm30": 243.09,
+      "prestige": 187.78,
+      "principal": 348.27
+    },
+    {
+      "date": "2026-11-19",
+      "composite": 493.95,
+      "brvm30": 239.43,
+      "prestige": 186.66,
+      "principal": 339.15
+    },
+    {
+      "date": "2026-11-20",
+      "composite": 492.89,
+      "brvm30": 238.73,
+      "prestige": 186.61,
+      "principal": 337.96
     },
     {
       "date": "2026-11-23",
       "composite": 476.54,
       "brvm30": 230.86,
-      "prestige": 182.29
+      "prestige": 182.29,
+      "principal": 322.75
     },
     {
       "date": "2026-11-24",
       "composite": 472.04,
       "brvm30": 228.62,
-      "prestige": 180.92
+      "prestige": 180.92,
+      "principal": 318.89
     },
     {
       "date": "2026-11-25",
       "composite": 464.78,
       "brvm30": 224.99,
-      "prestige": 178.37
+      "prestige": 178.37,
+      "principal": 315.2
     },
     {
       "date": "2026-11-26",
       "composite": 453.57,
       "brvm30": 219.33,
-      "prestige": 173.43
+      "prestige": 173.43,
+      "principal": 310.38
     },
     {
       "date": "2026-11-27",
       "composite": 453.34,
       "brvm30": 219.46,
-      "prestige": 172.02
+      "prestige": 172.02,
+      "principal": 312.64
     },
     {
       "date": "2026-11-30",
       "composite": 456.03,
       "brvm30": 220.84,
-      "prestige": 172.45
+      "prestige": 172.45,
+      "principal": 314.76
     },
     {
       "date": "2026-12-01",
       "composite": 468.75,
       "brvm30": 227.07,
-      "prestige": 176.48
+      "prestige": 176.48,
+      "principal": 324.99
     },
     {
       "date": "2026-12-02",
       "composite": 480.43,
       "brvm30": 232.79,
-      "prestige": 179.63
+      "prestige": 179.63,
+      "principal": 332.25
     },
     {
       "date": "2026-12-03",
       "composite": 485.62,
       "brvm30": 235.92,
-      "prestige": 181.67
+      "prestige": 181.67,
+      "principal": 333.11
     },
     {
       "date": "2026-12-04",
       "composite": 488.53,
       "brvm30": 237.07,
-      "prestige": 182.95
+      "prestige": 182.95,
+      "principal": 335.23
     }
   ]
 }

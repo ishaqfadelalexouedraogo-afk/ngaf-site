@@ -93,4 +93,18 @@ const guides = defineCollection({
   }),
 });
 
-export const collections = { poles, formations, evenements, faq, glossaire, services, guides };
+// Analyses économiques et financières : un article par fichier Markdown.
+// Chaque chiffre cité doit venir d'une source publique indiquée dans « sources ».
+const analyses = defineCollection({
+  loader: glob({ pattern: "*.md", base: "src/content/analyses" }),
+  schema: z.object({
+    titre: texte,
+    date: z.coerce.date(),
+    theme: z.enum(["Marchés", "Économie", "Entreprises"]),
+    resume: texte,
+    auteur: texte.default("Pôle Analyse financière"),
+    sources: z.array(z.object({ libelle: texte, url: z.url() })).default([]),
+  }),
+});
+
+export const collections = { poles, formations, evenements, faq, glossaire, services, guides, analyses };

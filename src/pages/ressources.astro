@@ -57,8 +57,9 @@ const glossaire = (await getCollection("glossaire")).sort(parOrdre);
           <p class="guide-kicker">Lexique</p>
           <h2 id="lexique-titre">Les mots de la bourse</h2>
           <dl class="glossary">
-            {glossaire.map(({ data }) => <div><dt>{data.terme}</dt><dd>{data.definition}</dd></div>)}
+            {glossaire.slice(0, 6).map(({ data }) => <div><dt>{data.terme}</dt><dd>{data.definition}</dd></div>)}
           </dl>
+          <p class="guide-suite"><a class="btn btn-outline" href="glossaire.html">Les {glossaire.length} termes du glossaire</a></p>
         </section>
         <p class="notice">Ces guides sont fournis à titre pédagogique. Ils ne constituent ni un conseil en investissement, ni une recommandation d'achat ou de vente.</p>
       </div>

@@ -1,0 +1,65 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { dateAnalyse, parDate, tempsLecture } from "../lib/analyses";
+
+const analyses = (await getCollection("analyses")).sort(parDate);
+const [une, ...autres] = analyses;
+const themes = [...new Set(analyses.map((a) => a.data.theme))];
+---
+<BaseLayout titre="Analyses économiques et financières" description="Les analyses de NextGen Africa Finance : marchés de la BRVM, économie de l'UEMOA et finance des entreprises, expliqués simplement et sourcés." actif="analyses.html">
+  <PageHero fil="Analyses" titre="Analyses économiques et financières" intro="Marchés, économie de l'UEMOA, finance des entreprises&nbsp;: nos analyses expliquent l'actualité sans jargon. Chaque chiffre cité renvoie à sa source." />
+
+  <section class="section">
+    <div class="container">
+      <nav class="analyses-filtres" aria-label="Filtrer par thème" data-filtres>
+        <button type="button" aria-pressed="true" data-theme="">Tout</button>
+        {themes.map((t) => <button type="button" aria-pressed="false" data-theme={t}>{t}</button>)}
+      </nav>
+
+      {une && (
+        <a class="analyse-une" href={`analyse-${une.id}.html`} data-theme={une.data.theme}>
+          <span class="analyse-meta"><span class="analyse-theme">{une.data.theme}</span> · {dateAnalyse(une.data.date)} · {tempsLecture(une)} min de lecture</span>
+          <span class="analyse-une-titre">{une.data.titre}</span>
+          <span class="analyse-resume">{une.data.resume}</span>
+          <span class="text-link">Lire l'analyse</span>
+        </a>
+      )}
+
+      <div class="analyses-grille">
+        {autres.map((a) => (
+          <a class="analyse-carte" href={`analyse-${a.id}.html`} data-theme={a.data.theme}>
+            <span class="analyse-meta"><span class="analyse-theme">{a.data.theme}</span> · {dateAnalyse(a.data.date)}</span>
+            <span class="analyse-titre">{a.data.titre}</span>
+            <span class="analyse-resume">{a.data.resume}</span>
+            <span class="analyse-meta">{tempsLecture(a)} min de lecture</span>
+          </a>
+        ))}
+      </div>
+      <p class="notice">Nos analyses sont pédagogiques. Elles ne constituent ni un conseil en investissement, ni une recommandation d'achat ou de vente de titres.</p>
+    </div>
+  </section>
+
+  <CtaBand
+    titre="Suivre les marchés au quotidien"
+    texte="Les indices de la BRVM, mis à jour à partir des bulletins officiels de la cote."
+    principal={{ href: "marches.html", libelle: "Ouvrir le tableau de bord" }}
+    secondaire={{ href: "glossaire.html", libelle: "Consulter le glossaire" }}
+  />
+</BaseLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const filtres = document.querySelector<HTMLElement>("[data-filtres]");
+    if (!filtres) return;
+    filtres.addEventListener("click", (e) => {
+      const bouton = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-theme]");
+      if (!bouton) return;
+      const theme = bouton.dataset.theme;
+      filtres.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === bouton)));
+      document.querySelectorAll<HTMLElement>(".analyse-une, .analyse-carte").forEach((c) => (c.hidden = !!theme && c.dataset.theme !== theme));
+    });
+  });
+</script>

@@ -19,7 +19,9 @@ Les contenus sont dans `src/content/`. On peut les modifier directement sur GitH
 | `formations.json` | Les formations : public, objectifs, programme |
 | `evenements.json` | L'agenda. `"date": "2027-02-01"` ; `"datePrecise": false` si seul le mois est connu. |
 | `faq.json` | Les questions fréquentes (les réponses peuvent contenir des liens) |
-| `glossaire.json` | Le lexique de la page Ressources |
+| `glossaire.json` | Le glossaire (page `glossaire.html`, classé de A à Z automatiquement) |
+| `analyses/*.md` | Les analyses économiques et financières. Un nouveau fichier crée un nouvel article (`analyse-<nom-du-fichier>.html`). En-tête : `titre`, `date`, `theme` (Marchés, Économie ou Entreprises), `resume`, et `sources` (libellé + adresse) : **chaque chiffre cité doit venir d'une source publique indiquée**. |
+| `marches.json` | Les indices de la BRVM. **Ne pas modifier à la main** : il est rempli par `npm run maj-marches` (voir plus bas). |
 | `services.json` | Les 6 services de la page d'accueil |
 | `guides/*.md` | Les guides de la page Ressources, en Markdown. Un nouveau fichier crée un nouveau guide. |
 | Photo d'un guide | Déposer la photo dans `src/assets/guides/` puis ajouter dans l'en-tête du guide : `photo:` avec `fichier`, `alt` (description) et `credit` (auteur). Elle remplace alors l'illustration. **Uniquement une photo dont vous avez les droits** : la vôtre, ou une photo avec autorisation écrite de son auteur. |
@@ -27,6 +29,16 @@ Les contenus sont dans `src/content/`. On peut les modifier directement sur GitH
 Chaque fichier est vérifié avant publication (`src/content.config.ts`). En cas d'oubli d'un champ obligatoire, la publication s'arrête et GitHub indique le fichier et le champ en cause : le site en ligne n'est jamais cassé.
 
 Les textes des autres pages sont dans `src/pages/*.astro`.
+
+## Tableau de bord des marchés (marches.html)
+
+Les chiffres viennent uniquement des **Bulletins officiels de la cote** publiés par la BRVM (brvm.org), jamais d'une autre source ni d'une saisie manuelle. La commande `npm run maj-marches` télécharge les derniers bulletins, en extrait les indices, la capitalisation et les indices sectoriels, et met à jour `src/content/marches.json` (il faut l'outil `pdftotext`, paquet `poppler-utils`).
+
+Chaque soir de séance, GitHub relance cette mise à jour puis republie le site. Le fichier mis à jour n'est pas réenregistré dans le dépôt : l'historique du graphique reste celui de la dernière version enregistrée, complété par les bulletins disponibles en ligne. Pour conserver un historique long, lancer `npm run maj-marches` de temps en temps et enregistrer le fichier.
+
+## Simulateur d'épargne (simulateur.html)
+
+Calcul mensuel avec intérêts composés, versements en début de mois et frais annuels déduits (`src/lib/simulation.ts`, testé par `tests/simulation.test.ts`). Le rendement est une hypothèse choisie par le visiteur : la page le rappelle, avec les risques de perte.
 
 ## Réglages : coordonnées et base de données
 

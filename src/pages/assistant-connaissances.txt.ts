@@ -5,6 +5,8 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { SITE } from "../config";
 import { parOrdre } from "../lib/format";
+import { parDate } from "../lib/analyses";
+import { MARCHES, dateLongue, points, pourcent } from "../lib/marches";
 
 const sansHtml = (s: string) => s.replace(/<a [^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/g, "$2 ($1)").replace(/<[^>]+>/g, "").replace(/ /g, " ");
 
@@ -23,7 +25,7 @@ export const GET: APIRoute = async () => {
   t.push(`Ce que fait ${SITE.nom} : éducation financière (formations à la bourse régionale BRVM, formation IA et finance), conseil en gestion financière aux PME, ateliers en entreprise, panels et conférences.`);
   t.push(`Ce que ${SITE.nom} ne fait pas : recommander un titre à acheter ou à vendre ; gérer l'argent de quelqu'un ou recevoir des fonds ; transmettre des ordres de bourse ; promettre un rendement ; mettre en relation investisseurs et projets avant l'obtention des agréments de l'AMF-UMOA.`);
 
-  t.push("\n## Pages du site", "index.html (accueil), a-propos.html, formations.html, entreprises.html, ressources.html (guides et lexique), agenda.html, faq.html, contact.html (formulaire ; contact.html?objet=formation pour être prévenu d'une formation, ?objet=entreprise, ?objet=atelier, ?objet=partenariat), mentions-legales.html, confidentialite.html.");
+  t.push("\n## Pages du site", "index.html (accueil), a-propos.html, formations.html, entreprises.html, ressources.html (guides), marches.html (tableau de bord des indices de la BRVM), simulateur.html (simulateur pédagogique d'épargne), analyses.html (analyses économiques et financières), glossaire.html (glossaire), agenda.html, faq.html, contact.html (formulaire ; contact.html?objet=formation pour être prévenu d'une formation, ?objet=entreprise, ?objet=atelier, ?objet=partenariat), mentions-legales.html, confidentialite.html.");
   t.push(`Coordonnées publiées : ${[SITE.contact.email && `e-mail ${SITE.contact.email}`, SITE.contact.whatsapp && `WhatsApp +${SITE.contact.whatsapp}`].filter(Boolean).join(", ") || "aucun e-mail ni téléphone publié pour l'instant ; passer par le formulaire de contact.html"}.`);
 
   t.push("\n## Services");
@@ -47,7 +49,15 @@ export const GET: APIRoute = async () => {
   t.push("\n## Guides (ressources.html)");
   for (const g of guides) t.push(`### ${g.data.titre}`, (g.body ?? "").replace(/ /g, " ").trim());
 
-  t.push("\n## Lexique");
+  const m = MARCHES.derniereSeance;
+  t.push(`\n## Marchés (marches.html) – séance du ${dateLongue(m.date)}, source : Bulletin officiel de la cote n° ${m.numero} de la BRVM`);
+  for (const i of [...m.indices, ...m.sectoriels]) t.push(`- ${i.nom} : ${points(i.valeur)} points, ${pourcent(i.variationJour)} sur la séance, ${pourcent(i.variationAnnuelle)} depuis le 31 décembre précédent`);
+  t.push("Ces chiffres sont passés : ne jamais en déduire une prévision ni un conseil d'achat.");
+
+  t.push("\n## Analyses (analyses.html)");
+  for (const a of (await getCollection("analyses")).sort(parDate)) t.push(`### ${a.data.titre} (analyse-${a.id}.html, ${a.data.date.toISOString().slice(0, 10)})`, (a.body ?? "").replace(/ /g, " ").trim());
+
+  t.push("\n## Lexique (glossaire.html)");
   for (const { data: m } of glossaire) t.push(`- ${m.terme} : ${m.definition.replace(/ /g, " ")}`);
 
   return new Response(t.join("\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });

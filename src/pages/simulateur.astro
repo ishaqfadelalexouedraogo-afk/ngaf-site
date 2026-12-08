@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+const SCENARIOS = [
+  { taux: 3, nom: "Prudent", aide: "proche d'une épargne peu risquée" },
+  { taux: 6, nom: "Équilibré", aide: "mélange d'obligations et d'actions" },
+  { taux: 9, nom: "Dynamique", aide: "surtout des actions, plus de risque" },
+];
+---
+<BaseLayout titre="Simulateur d'épargne" description="Simulateur pédagogique : voyez comment une épargne régulière et les intérêts composés font grandir un capital, selon la durée, le rendement supposé et les frais." actif="simulateur.html">
+  <PageHero fil="Simulateur" titre="Simulateur d'épargne et d'investissement" intro="Voyez comment une épargne régulière et le temps font grandir un capital. Un outil pédagogique, pas une promesse de rendement." />
+
+  <section class="section">
+    <div class="container simulateur" id="simulateur">
+      <form class="simu-reglages" aria-labelledby="simu-titre-reglages" novalidate>
+        <h2 id="simu-titre-reglages">Vos hypothèses</h2>
+        <label><span>Capital de départ <span class="simu-unite">(FCFA)</span></span>
+          <input name="capital" type="number" inputmode="numeric" min="0" step="10000" value="100000" />
+        </label>
+        <label><span>Versement chaque mois <span class="simu-unite">(FCFA)</span></span>
+          <input name="mensuel" type="number" inputmode="numeric" min="0" step="5000" value="25000" />
+        </label>
+        <label><span>Durée : <output name="duree-affichee">10 ans</output></span>
+          <input name="duree" type="range" min="1" max="30" step="1" value="10" />
+        </label>
+        <fieldset class="simu-scenarios">
+          <legend>Rendement annuel supposé</legend>
+          {SCENARIOS.map((s, i) => (
+            <label class="simu-scenario">
+              <input type="radio" name="scenario" value={s.taux} checked={i === 1} />
+              <span><strong>{s.nom} · {s.taux}&nbsp;%</strong><small>{s.aide}</small></span>
+            </label>
+          ))}
+          <label class="simu-libre">Autre taux&nbsp;: <input name="taux" type="number" inputmode="decimal" min="-20" max="20" step="0.5" value="6" /> %</label>
+        </fieldset>
+        <label><span>Frais annuels : <output name="frais-affiches">1 %</output></span>
+          <input name="frais" type="range" min="0" max="3" step="0.25" value="1" />
+        </label>
+      </form>
+
+      <div class="simu-resultats" aria-live="polite">
+        <p class="simu-intro">Au bout de <strong data-r="duree">10 ans</strong>, avec ces hypothèses&nbsp;:</p>
+        <dl class="simu-chiffres">
+          <div class="simu-principal"><dt>Capital estimé</dt><dd data-r="capital">–</dd></div>
+          <div><dt><i class="cle cle-verse" aria-hidden="true"></i>Total versé</dt><dd data-r="verse">–</dd></div>
+          <div><dt><i class="cle cle-gains" aria-hidden="true"></i>Gains supposés</dt><dd data-r="gains">–</dd></div>
+        </dl>
+        <figure class="simu-graphique">
+          <figcaption class="sr-only">Capital chaque année : part versée et gains supposés</figcaption>
+          <div class="simu-legende" aria-hidden="true"><span><i class="cle cle-verse"></i>Versements</span><span><i class="cle cle-gains"></i>Gains supposés</span></div>
+          <div class="simu-zone">
+            <svg viewBox="0 0 640 260" role="img" aria-label="Graphique du capital année par année"></svg>
+            <div class="graphique-bulle" hidden><strong></strong><span></span></div>
+          </div>
+        </figure>
+        <p class="simu-repere" data-r="doublement"></p>
+        <details class="simu-tableau">
+          <summary>Voir le détail année par année</summary>
+          <table><thead><tr><th scope="col">Année</th><th scope="col">Total versé</th><th scope="col">Capital estimé</th></tr></thead><tbody></tbody></table>
+        </details>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="notice"><strong>Simulation pédagogique.</strong> Le rendement est supposé constant chaque année, ce qui n'arrive jamais en réalité&nbsp;: un placement en bourse peut baisser, parfois fortement, et vous pouvez perdre une partie du capital. Impôts et inflation ne sont pas pris en compte. Ce résultat n'est ni une promesse, ni un conseil en investissement.</p>
+      <div class="simu-lecons">
+        <div><h3>Le temps travaille pour vous</h3><p>Les gains produisent à leur tour des gains&nbsp;: ce sont les intérêts composés. Allongez la durée pour voir leur effet grandir.</p></div>
+        <div><h3>Les frais comptent</h3><p>Passez les frais de 0 à 2&nbsp;%&nbsp;: sur une longue durée, l'écart devient important. Comparez toujours les frais avant de choisir.</p></div>
+        <div><h3>Plus de rendement, plus de risque</h3><p>Un rendement supposé plus élevé va de pair avec des variations plus fortes. Il n'existe pas de placement à la fois très rentable et sans risque.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    titre="Apprendre à construire son plan d'épargne"
+    texte="Nos formations vous apprennent à fixer vos objectifs, comparer les placements et comprendre les risques."
+    principal={{ href: "formations.html", libelle: "Voir les formations" }}
+    secondaire={{ href: "marches.html", libelle: "Suivre les marchés" }}
+  />
+</BaseLayout>
+
+<script>
+  import "../scripts/simulateur";
+</script>

@@ -3,6 +3,8 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { parOrdre } from "../lib/format";
+import { parDate } from "../lib/analyses";
+import { MARCHES, dateLongue, points, pourcent } from "../lib/marches";
 
 const brut = (s: string) => s.replace(/<a [^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/g, "[$2]($1)").replace(/<[^>]+>/g, "").replace(/ /g, " ").trim();
 const resumeMarkdown = (md: string) => md.replace(/^#+ .*$/gm, "").replace(/^>\s?/gm, "").replace(/ /g, " ").trim().split(/\n\s*\n/).slice(0, 2).join("\n\n");
@@ -19,7 +21,20 @@ export const GET: APIRoute = async () => {
     fiches.push({ titre: `Formation ${f.titre}`, texte: `Pour qui : ${f.public}\n${f.objectifs.map((o) => `- ${o}`).join("\n")}`, lien: `formations.html#${id}`, libelle: "le programme", mots: `formation ${f.niveau ?? ""} ${f.programme.join(" ")}` });
   for (const { data: s } of (await getCollection("services")).sort(parOrdre))
     fiches.push({ titre: s.titre, texte: s.description, lien: s.lien, libelle: "en savoir plus", mots: "service" });
-  for (const { data: m } of (await getCollection("glossaire")).sort(parOrdre))
-    fiches.push({ titre: `${m.terme}`, texte: `**${m.terme}** : ${m.definition.replace(/ /g, " ")}`, lien: "ressources.html#lexique", libelle: "le lexique", mots: `définition ${m.terme} c'est quoi` });
+  for (const { id, data: m } of (await getCollection("glossaire")).sort(parOrdre))
+    fiches.push({ titre: `${m.terme}`, texte: `**${m.terme}** : ${m.definition.replace(/\u00a0/g, " ")}`, lien: `glossaire.html#${id}`, libelle: "le glossaire", mots: `définition ${m.terme} c'est quoi` });
+  for (const a of (await getCollection("analyses")).sort(parDate))
+    fiches.push({ titre: a.data.titre, texte: a.data.resume, lien: `analyse-${a.id}.html`, libelle: "l'analyse complète", mots: `analyse ${a.data.theme}` });
+  const composite = MARCHES.derniereSeance.indices[0]!;
+  fiches.push({
+    titre: "Indices de la BRVM",
+    texte: `Lors de la séance du ${dateLongue(MARCHES.derniereSeance.date)}, le BRVM Composite était à ${points(composite.valeur)} points (${pourcent(composite.variationJour)} sur la séance, ${pourcent(composite.variationAnnuelle)} depuis le début de l'année). Source : Bulletin officiel de la cote de la BRVM.`,
+    lien: "marches.html", libelle: "le tableau de bord des marchés", mots: "indice composite brvm 30 prestige cours marché bourse aujourd'hui",
+  });
+  fiches.push({
+    titre: "Simulateur d'épargne",
+    texte: "Le simulateur montre comment une épargne régulière grandit selon la durée, un rendement supposé et les frais. C'est un outil pédagogique : il ne promet aucun rendement.",
+    lien: "simulateur.html", libelle: "le simulateur", mots: "simuler épargne combien intérêts composés calcul placement",
+  });
   return new Response(JSON.stringify(fiches), { headers: { "Content-Type": "application/json; charset=utf-8" } });
 };

@@ -64,5 +64,149 @@
     "terme": "Capitalisation boursière",
     "definition": "La valeur totale d'une société cotée : le cours de l'action multiplié par le nombre d'actions.",
     "ordre": 11
+  },
+  {
+    "id": "indice-boursier",
+    "terme": "Indice boursier",
+    "definition": "Un nombre qui résume l'évolution d'un ensemble d'actions. Le BRVM Composite suit toutes les actions cotées à la BRVM ; le BRVM 30, les trente plus échangées.",
+    "ordre": 12
+  },
+  {
+    "id": "cours",
+    "terme": "Cours",
+    "definition": "Le prix auquel une action ou une obligation s'échange en bourse à un moment donné. Il résulte de la rencontre entre acheteurs et vendeurs.",
+    "ordre": 13
+  },
+  {
+    "id": "seance",
+    "terme": "Séance de bourse",
+    "definition": "La période pendant laquelle les ordres sont exécutés. La BRVM publie chaque jour de séance un Bulletin officiel de la cote.",
+    "ordre": 14
+  },
+  {
+    "id": "boc",
+    "terme": "Bulletin officiel de la cote",
+    "definition": "Le document publié par la BRVM après chaque séance : cours de clôture, volumes échangés, indices et capitalisation du marché.",
+    "ordre": 15
+  },
+  {
+    "id": "ordre",
+    "terme": "Ordre de bourse",
+    "definition": "L'instruction donnée à sa SGI d'acheter ou de vendre un titre, avec une quantité et, souvent, un prix limite.",
+    "ordre": 16
+  },
+  {
+    "id": "liquidite",
+    "terme": "Liquidité",
+    "definition": "La facilité avec laquelle un titre peut être acheté ou vendu sans faire bouger fortement son prix. Un titre peu échangé est dit peu liquide.",
+    "ordre": 17
+  },
+  {
+    "id": "volatilite",
+    "terme": "Volatilité",
+    "definition": "L'ampleur des variations du prix d'un placement. Plus elle est forte, plus la valeur peut monter ou baisser rapidement.",
+    "ordre": 18
+  },
+  {
+    "id": "rendement",
+    "terme": "Rendement",
+    "definition": "Ce que rapporte un placement sur une période, exprimé en pourcentage du montant investi : dividendes ou intérêts, plus ou moins la variation de prix.",
+    "ordre": 19
+  },
+  {
+    "id": "rendement-dividende",
+    "terme": "Rendement du dividende",
+    "definition": "Le dividende annuel divisé par le cours de l'action. Il indique ce que rapporte l'action en revenus, sans tenir compte de la variation de son prix.",
+    "ordre": 20
+  },
+  {
+    "id": "per",
+    "terme": "PER (Price Earning Ratio)",
+    "definition": "Le cours d'une action divisé par le bénéfice par action. Il indique combien d'années de bénéfices le marché paie ; il se compare entre sociétés d'un même secteur.",
+    "ordre": 21
+  },
+  {
+    "id": "interets-composes",
+    "terme": "Intérêts composés",
+    "definition": "Le mécanisme par lequel les gains d'une année produisent à leur tour des gains les années suivantes. Leur effet grandit avec le temps.",
+    "ordre": 22
+  },
+  {
+    "id": "inflation",
+    "terme": "Inflation",
+    "definition": "La hausse générale des prix. Elle réduit le pouvoir d'achat de l'argent qui n'est pas placé. La BCEAO a pour mission de la contenir dans l'UEMOA.",
+    "ordre": 23
+  },
+  {
+    "id": "taux-directeur",
+    "terme": "Taux directeur",
+    "definition": "Le taux auquel la banque centrale (la BCEAO pour l'UEMOA) prête aux banques. Il influence les taux des crédits et de l'épargne.",
+    "ordre": 24
+  },
+  {
+    "id": "bceao",
+    "terme": "BCEAO",
+    "definition": "Banque centrale des États de l'Afrique de l'Ouest : elle émet le franc CFA et conduit la politique monétaire des huit pays de l'UEMOA.",
+    "ordre": 25
+  },
+  {
+    "id": "uemoa",
+    "terme": "UEMOA",
+    "definition": "Union économique et monétaire ouest-africaine : Bénin, Burkina Faso, Côte d'Ivoire, Guinée-Bissau, Mali, Niger, Sénégal et Togo.",
+    "ordre": 26
+  },
+  {
+    "id": "emprunt-obligataire",
+    "terme": "Emprunt obligataire",
+    "definition": "Une levée de fonds par laquelle un État ou une entreprise emprunte auprès du public en émettant des obligations.",
+    "ordre": 27
+  },
+  {
+    "id": "introduction-bourse",
+    "terme": "Introduction en bourse",
+    "definition": "La première mise en vente des actions d'une société sur le marché, qui permet ensuite à chacun de les acheter et de les vendre.",
+    "ordre": 28
+  },
+  {
+    "id": "portefeuille",
+    "terme": "Portefeuille",
+    "definition": "L'ensemble des placements détenus par un investisseur : actions, obligations, fonds, liquidités.",
+    "ordre": 29
+  },
+  {
+    "id": "horizon",
+    "terme": "Horizon de placement",
+    "definition": "La durée pendant laquelle on prévoit de garder son argent placé. Plus elle est longue, plus on peut supporter des variations temporaires.",
+    "ordre": 30
+  },
+  {
+    "id": "frais-courtage",
+    "terme": "Frais de courtage",
+    "definition": "La commission prélevée par la SGI sur chaque ordre exécuté. S'y ajoutent souvent des frais de tenue de compte.",
+    "ordre": 31
+  },
+  {
+    "id": "actif-passif",
+    "terme": "Actif et passif",
+    "definition": "L'actif regroupe ce que possède une entreprise ; le passif, la façon dont c'est financé : capitaux propres et dettes.",
+    "ordre": 32
+  },
+  {
+    "id": "tresorerie",
+    "terme": "Trésorerie",
+    "definition": "L'argent dont une entreprise dispose immédiatement. Une entreprise rentable peut manquer de trésorerie si ses clients paient tard.",
+    "ordre": 33
+  },
+  {
+    "id": "bfr",
+    "terme": "Besoin en fonds de roulement (BFR)",
+    "definition": "L'argent immobilisé par le cycle d'exploitation : stocks et créances clients, moins les dettes fournisseurs.",
+    "ordre": 34
+  },
+  {
+    "id": "syscohada",
+    "terme": "SYSCOHADA",
+    "definition": "Le système comptable commun aux pays de l'OHADA, dont ceux de l'UEMOA. Il fixe la présentation des comptes des entreprises.",
+    "ordre": 35
   }
 ]

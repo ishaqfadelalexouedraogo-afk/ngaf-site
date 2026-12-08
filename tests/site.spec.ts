@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 const PAGES = [
   "index.html", "a-propos.html", "formations.html", "entreprises.html", "ressources.html",
   "agenda.html", "faq.html", "contact.html", "mentions-legales.html", "confidentialite.html",
+  "marches.html", "simulateur.html", "analyses.html", "analyse-brvm-2026-indices.html", "glossaire.html",
 ];
 
 /** Relève les erreurs JavaScript et les fichiers introuvables pendant la visite. */
@@ -243,7 +244,7 @@ test.describe("Navigation sans rechargement", () => {
     expect(await page.evaluate(() => (window as unknown as { marqueur?: number }).marqueur)).toBe(marqueur);
     // retour à l'accueil : l'animation redémarre une seule fois, sans reste de la visite précédente
     await page.locator("a.brand").click();
-    await expect(page.locator("h1")).toContainText("Comprendre la bourse");
+    await expect(page.locator("h1")).toContainText("Investir, ça s'apprend");
     await expect(page.locator(".hero-particles")).toHaveCount(1);
     await ouvrirMenu();
     await page.locator('#menu a[href="contact.html"]').click();
@@ -252,7 +253,7 @@ test.describe("Navigation sans rechargement", () => {
     await page.getByRole("button", { name: "Envoyer le message" }).click();
     await expect(page.locator("#form-error")).toContainText("nom");
     await page.goBack();
-    await expect(page.locator("h1")).toContainText("Comprendre la bourse");
+    await expect(page.locator("h1")).toContainText("Investir, ça s'apprend");
     expect(problemes).toEqual([]);
   });
 });
@@ -387,5 +388,46 @@ test.describe("Version anglaise", () => {
     expect(url.searchParams.get("_x_tr_sl")).toBe("fr");
     expect(url.searchParams.get("_x_tr_tl")).toBe("en");
     await expect(page.locator(".brand")).toHaveAttribute("translate", "no");
+  });
+});
+
+test.describe("Outils pédagogiques", () => {
+  test("le tableau de bord affiche les indices et cite le bulletin officiel", async ({ page }) => {
+    await page.goto("marches.html");
+    await expect(page.locator(".indice")).toHaveCount(4);
+    await expect(page.locator(".indice").first()).toContainText("BRVM Composite");
+    await expect(page.locator("a[href*='brvm.org']").first()).toBeVisible();
+  });
+
+  test("le simulateur recalcule à chaque réglage", async ({ page }) => {
+    await page.goto("simulateur.html");
+    const capital = page.locator('[data-r="capital"]');
+    await page.locator('input[name="frais"]').fill("0");
+    await page.locator('input[name="capital"]').fill("0");
+    await page.locator('input[name="mensuel"]').fill("10000");
+    await page.locator('input[name="duree"]').fill("1");
+    await page.locator('input[name="scenario"][value="3"]').check();
+    await page.locator('input[name="taux"]').fill("0");
+    await page.locator('input[name="taux"]').dispatchEvent("change");
+    await expect(capital).toHaveText(/^120\s000\sFCFA$/);
+    await expect(page.locator(".simu-graphique svg rect.simu-barre-verse")).toHaveCount(1);
+    await expect(page.locator(".simu-tableau tbody tr")).toHaveCount(1);
+  });
+
+  test("le glossaire se filtre en tapant un mot", async ({ page }) => {
+    await page.goto("glossaire.html");
+    await page.locator("[data-recherche]").fill("dividende");
+    await expect(page.locator("#dividende")).toBeVisible();
+    await expect(page.locator("#obligation")).toBeHidden();
+    await page.locator("[data-recherche]").fill("zzzz");
+    await expect(page.locator("[data-vide]")).toBeVisible();
+  });
+
+  test("les analyses se filtrent par thème et citent leurs sources", async ({ page }) => {
+    await page.goto("analyses.html");
+    await page.getByRole("button", { name: "Entreprises" }).click();
+    await expect(page.locator(".analyse-une:visible, .analyse-carte:visible")).toHaveCount(1);
+    await page.goto("analyse-brvm-2026-indices.html");
+    await expect(page.locator(".analyse-sources a").first()).toHaveAttribute("href", /brvm\.org/);
   });
 });

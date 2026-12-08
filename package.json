@@ -14,7 +14,9 @@
     "preview": "astro preview",
     "test": "playwright test",
     "test:db": "bash supabase/tests/run.sh",
-    "test:assistant": "node --experimental-strip-types --no-warnings --test tests/assistant.test.ts"
+    "test:assistant": "node --experimental-strip-types --no-warnings --test tests/assistant.test.ts",
+    "test:unitaires": "node --experimental-strip-types --no-warnings --test tests/assistant.test.ts tests/simulation.test.ts tests/marches.test.ts",
+    "maj-marches": "node scripts/maj-marches.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",

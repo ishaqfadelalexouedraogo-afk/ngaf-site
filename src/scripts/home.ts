@@ -33,7 +33,7 @@ function demarrer(): void {
   const mobile = window.matchMedia("(max-width: 720px)").matches;
   const modeste = mobile || (navigator.hardwareConcurrency ?? 8) <= 4;
   const STEP = mobile ? 7.5 : modeste ? 6 : 5;          // écart entre particules : moins de particules sur petit appareil
-  const IMAGE_MS = modeste ? 1000 / 30 : 0;               // 30 images par seconde suffisent sur petit appareil
+  const IMAGE_MS = mobile ? 1000 / 30 : 0;                // 30 images par seconde sur téléphone, 60 ailleurs
 
   hero.classList.add("has-particles");
 
@@ -196,7 +196,7 @@ function demarrer(): void {
 
     // Vagues : le continent est découpé en fines bandes verticales, chacune décalée selon deux ondes
     // qui se superposent. Toutes les couches (contours, particules, halos, repères) suivent la même onde.
-    const BANDE = modeste ? 6 : 3;                       // largeur d'une bande, en pixels écran
+    const BANDE = mobile ? 5 : modeste ? 4 : 3;          // largeur d'une bande, en pixels écran
     let decalages = new Float32Array(0);                 // décalage vertical de chaque bande pour l'image en cours
     const vagueEn = (x: number): number => {
       const i = Math.floor((x - mx) / BANDE);
@@ -205,10 +205,10 @@ function demarrer(): void {
     const calculerVagues = (t: number): void => {
       const n = Math.ceil((VB.w * scale) / BANDE) + 1;
       if (decalages.length !== n) decalages = new Float32Array(n);
-      const a1 = 9 * Math.max(scale, 0.55), a2 = 3.4 * Math.max(scale, 0.55);
+      const a1 = 7 * Math.max(scale, 0.55), a2 = 2.6 * Math.max(scale, 0.55);   // houle douce
       for (let i = 0; i < n; i++) {
         const x = i * BANDE;
-        decalages[i] = a1 * Math.sin(x * 0.026 - t * 0.0017) + a2 * Math.sin(x * 0.071 + t * 0.0023 + 1.3);
+        decalages[i] = a1 * Math.sin(x * 0.022 - t * 0.0011) + a2 * Math.sin(x * 0.061 + t * 0.0015 + 1.3);
       }
     };
     // recopie une couche précalculée en la faisant onduler, bande par bande (toile en pixels réels)

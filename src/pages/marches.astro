@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import GraphiqueLigne from "../components/GraphiqueLigne.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { MARCHES, dateCourte, dateLongue, milliards, points, pourcent, seancesRecentes } from "../lib/marches";
+
+const seance = MARCHES.derniereSeance;
+const recentes = seancesRecentes(MARCHES);
+const serie = recentes.map((h) => ({ date: h.date, valeur: h.composite, libelle: dateCourte(h.date), valeurTexte: `${points(h.composite)} points` }));
+const sens = (v: number) => (v > 0 ? "hausse" : v < 0 ? "baisse" : "stable");
+const fleche = (v: number) => (v > 0 ? "▲" : v < 0 ? "▼" : "■");
+const sectoriels = [...seance.sectoriels].sort((a, b) => b.variationAnnuelle - a.variationAnnuelle);
+const amplitude = Math.max(...sectoriels.map((s) => Math.abs(s.variationAnnuelle)), 1);
+const EXPLICATIONS: Record<string, string> = {
+  "BRVM Composite": "Toutes les sociétés cotées",
+  "BRVM 30": "Les 30 sociétés les plus échangées",
+  "BRVM Prestige": "Le compartiment des plus grandes sociétés",
+  "BRVM Principal": "Le compartiment principal",
+};
+---
+<BaseLayout titre="Marchés de la BRVM" description="Tableau de bord des principaux indices de la BRVM : BRVM Composite, BRVM 30, BRVM Prestige, indices sectoriels et capitalisation, d'après le Bulletin officiel de la cote." actif="marches.html">
+  <PageHero fil="Marchés" titre="Les marchés de la BRVM" intro="Les principaux indices de la bourse régionale, mis à jour chaque jour de séance d'après le Bulletin officiel de la cote." />
+
+  <section class="section marches">
+    <div class="container">
+      <p class="marches-seance">
+        <span class="marches-pastille" aria-hidden="true"></span>
+        Séance du <strong>{dateLongue(seance.date)}</strong> · Bulletin officiel de la cote n°&nbsp;{seance.numero} ·
+        <a href={seance.url} rel="noopener" target="_blank">Consulter le bulletin (PDF, BRVM)</a>
+      </p>
+
+      <div class="indices">
+        {seance.indices.map((i) => (
+          <article class="indice">
+            <h2>{i.nom}</h2>
+            <p class="indice-aide">{EXPLICATIONS[i.nom]}</p>
+            <p class="indice-valeur">{points(i.valeur)}<span> points</span></p>
+            <dl class="indice-variations">
+              <div class={`variation variation-${sens(i.variationJour)}`}><dt>Jour</dt><dd><span aria-hidden="true">{fleche(i.variationJour)}</span> {pourcent(i.variationJour)}</dd></div>
+              <div class={`variation variation-${sens(i.variationAnnuelle)}`}><dt>Sur l'année</dt><dd><span aria-hidden="true">{fleche(i.variationAnnuelle)}</span> {pourcent(i.variationAnnuelle)}</dd></div>
+            </dl>
+          </article>
+        ))}
+      </div>
+
+      <div class="marches-grille">
+        <section class="marches-bloc" aria-labelledby="titre-courbe">
+          <h2 id="titre-courbe">BRVM Composite, séances récentes</h2>
+          {serie.length >= 2
+            ? <GraphiqueLigne points={serie} titre="Évolution du BRVM Composite sur les séances récentes" />
+            : <p class="marches-note">L'historique s'enrichit à chaque séance.</p>}
+          <p class="marches-note">{serie.length} séances, du {dateCourte(serie[0]!.date)} au {dateCourte(serie.at(-1)!.date)} ; l'historique s'allonge automatiquement à chaque nouvelle séance.</p>
+        </section>
+
+        <section class="marches-bloc" aria-labelledby="titre-cap">
+          <h2 id="titre-cap">Capitalisation</h2>
+          {seance.capitalisation && (
+            <dl class="capitalisation">
+              <div><dt>Marché des actions</dt><dd>{milliards(seance.capitalisation.actions)}</dd></div>
+              <div><dt>Marché des obligations</dt><dd>{milliards(seance.capitalisation.obligations)}</dd></div>
+            </dl>
+          )}
+          <p class="marches-note">La capitalisation est la valeur totale, au cours du jour, des titres cotés.</p>
+        </section>
+      </div>
+
+      <section class="marches-bloc" aria-labelledby="titre-secteurs">
+        <h2 id="titre-secteurs">Indices sectoriels, variation depuis le 1<sup>er</sup> janvier</h2>
+        <table class="secteurs">
+          <thead><tr><th scope="col">Secteur</th><th scope="col">Valeur</th><th scope="col">Jour</th><th scope="col" class="secteurs-barre-titre">Depuis le 1<sup>er</sup> janvier</th></tr></thead>
+          <tbody>
+            {sectoriels.map((s) => (
+              <tr>
+                <th scope="row">{s.nom}</th>
+                <td>{points(s.valeur)}</td>
+                <td class={`variation-${sens(s.variationJour)}`}>{pourcent(s.variationJour)}</td>
+                <td>
+                  <span class="secteurs-barre">
+                    <span class={`secteurs-remplissage secteurs-${sens(s.variationAnnuelle)}`} style={`--part:${(Math.abs(s.variationAnnuelle) / amplitude).toFixed(3)}`}></span>
+                  </span>
+                  <span class={`secteurs-valeur variation-${sens(s.variationAnnuelle)}`}><span aria-hidden="true">{fleche(s.variationAnnuelle)}</span> {pourcent(s.variationAnnuelle)}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <p class="notice">Données publiées par la BRVM dans son Bulletin officiel de la cote, reproduites à titre d'information et de pédagogie. Elles ne constituent ni un conseil en investissement, ni une recommandation d'achat ou de vente. Les performances passées ne préjugent pas des performances futures.</p>
+    </div>
+  </section>
+
+  <CtaBand
+    titre="Comprendre ces chiffres"
+    texte="Indice, capitalisation, variation annuelle&nbsp;: nos formations et notre glossaire expliquent chaque notion, sans jargon."
+    principal={{ href: "formations.html", libelle: "Voir les formations" }}
+    secondaire={{ href: "glossaire.html", libelle: "Ouvrir le glossaire" }}
+  />
+</BaseLayout>

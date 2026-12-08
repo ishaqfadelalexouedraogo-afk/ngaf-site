@@ -24,6 +24,8 @@ export const NAVIGATION = [
   { href: "a-propos.html", label: "À propos" },
   { href: "formations.html", label: "Formations" },
   { href: "entreprises.html", label: "Entreprises" },
+  { href: "marches.html", label: "Marchés" },
+  { href: "analyses.html", label: "Analyses" },
   { href: "ressources.html", label: "Ressources" },
 ] as const;
 

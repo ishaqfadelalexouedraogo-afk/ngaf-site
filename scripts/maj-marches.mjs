@@ -74,14 +74,14 @@ const MOIS_COURTS = ["janv", "févr", "mars", "avr", "mai", "juin", "juil", "ao�
  */
 export function lireCote(texte) {
   const t = texte.replace(/\u00a0|\u202f/g, " ");
-  const debut = t.search(/COMPARTIMENT PRESTIGE/), fin = t.search(/TOTAL - MARCHE DES ACTIONS/);
+  const debut = t.search(/COMPARTIMENT PRESTIGE/i), fin = t.search(/TOTAL - MARCH[EÉ] DES ACTIONS/i);
   if (debut < 0 || fin < 0) throw new Error("cote des actions introuvable");
   const lignes = t.slice(debut, fin).split("\n");
   const societes = [];
   let compartiment = "Prestige";
   for (let i = 0; i < lignes.length; i++) {
     const l = lignes[i];
-    if (/COMPARTIMENT PRINCIPAL/.test(l)) compartiment = "Principal";
+    if (/COMPARTIMENT PRINCIPAL/i.test(l)) compartiment = "Principal";
     const m = l.match(/^\s{4,}([A-Z]{3,6})\s{2,}(.+)$/);
     if (!m || m[1] === "TOTAL") continue;
     // colonnes séparées par au moins deux espaces ; « 704 18-sept.-26 » : dividende et date collés
@@ -165,7 +165,8 @@ async function principalScript() {
   if (depuis) {
     const listees = new Set(aLire.map(([u]) => u.match(/boc_(\d{8})/)[1]));
     for (const jour of joursOuvres(depuis, new Date())) {
-      if (!listees.has(jour.replaceAll("-", "")) && !connues.has(jour)) aLire.push(adressesDuJour(jour));
+      // FORCER=1 relit aussi les séances déjà connues (par exemple après une amélioration de la lecture)
+      if (!listees.has(jour.replaceAll("-", "")) && (process.env.FORCER || !connues.has(jour))) aLire.push(adressesDuJour(jour));
     }
   }
   if (!aLire.length) throw new Error("aucun bulletin trouvé sur la page de la BRVM");
@@ -211,19 +212,24 @@ async function principalScript() {
   const parDate = new Map();
   cours.dates.forEach((d, i) => {
     const ligne = {};
-    for (const [sym, t] of Object.entries(cours.titres)) if (t.c[i] != null) ligne[sym] = [t.c[i], t.v[i]];
+    for (const [sym, t] of Object.entries(cours.titres)) if (t.c[i] != null) ligne[sym] = [t.c[i], t.v[i], t.p?.[i] ?? null];
     parDate.set(d, ligne);
   });
   const noms = Object.fromEntries(Object.entries(cours.titres).map(([s, t]) => [s, t.nom]));
   for (const b of lus) {
     if (!b.cote) continue;
-    parDate.set(b.date, Object.fromEntries(b.cote.map((s) => [s.symbole, [s.cours, s.volume]])));
+    parDate.set(b.date, Object.fromEntries(b.cote.map((s) => [s.symbole, [s.cours, s.volume, s.precedent]])));
     for (const s of b.cote) noms[s.symbole] = s.nom;
   }
   const dates = [...parDate.keys()].sort().slice(-HISTORIQUE_MAX);
   const titres = {};
   for (const sym of Object.keys(noms).sort()) {
-    titres[sym] = { nom: noms[sym], c: dates.map((d) => parDate.get(d)[sym]?.[0] ?? null), v: dates.map((d) => parDate.get(d)[sym]?.[1] ?? null) };
+    titres[sym] = {
+      nom: noms[sym],
+      c: dates.map((d) => parDate.get(d)[sym]?.[0] ?? null),   // cours de clôture
+      v: dates.map((d) => parDate.get(d)[sym]?.[1] ?? null),   // titres échangés
+      p: dates.map((d) => parDate.get(d)[sym]?.[2] ?? null),   // cours précédent publié (sert à repérer les divisions de titres)
+    };
   }
   writeFileSync(COURS, JSON.stringify({ source: sortie.source, dates, titres }) + "\n");
 

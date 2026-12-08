@@ -5,7 +5,7 @@ import CtaBand from "../components/CtaBand.astro";
 import Terminal from "../components/Terminal.astro";
 import ListeActualites from "../components/ListeActualites.astro";
 import { MARCHES, dateLongue, pourcent, type Societe } from "../lib/marches";
-import { serieSociete } from "../lib/cours";
+import { divisions, serieSociete } from "../lib/cours";
 import { articlesSur } from "../lib/actualites";
 
 export function getStaticPaths() {
@@ -23,6 +23,8 @@ const plusHaut = points.length ? points.reduce((a, b) => (b.value > a.value ? b 
 const plusBas = points.length ? points.reduce((a, b) => (b.value < a.value ? b : a)) : null;
 const memeSecteur = seance.cote.filter((x) => x.secteur === s.secteur && x.symbole !== s.symbole).slice(0, 6);
 const actus = articlesSur(s.nom).slice(0, 6);
+const ajustements = divisions(s.symbole);
+const dateFr = (iso: string) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 const titre = `${s.nom} (${s.symbole}) : cours et chiffres clés`;
 ---
 <BaseLayout titre={titre} description={`Cours de ${s.nom} (${s.symbole}) à la BRVM : ${nf0.format(s.cours)} FCFA à la séance du ${dateLongue(seance.date)}, variation, volume, dividende, rendement et PER, d'après le Bulletin officiel de la cote.`} actif="marches.html">
@@ -42,6 +44,9 @@ const titre = `${s.nom} (${s.symbole}) : cours et chiffres clés`;
   <section class="section">
     <div class="container">
       <Terminal series={[serie]} initial={s.symbole} titre={`Graphique du cours de ${s.nom}`} />
+      {ajustements.length > 0 && (
+        <p class="marches-note">Cours passés ajustés {ajustements.map((a, i) => <>{i > 0 && " ; "}{a.rapport >= 1 ? `de la division du titre par ${a.rapport.toLocaleString("fr-FR")}` : `du regroupement de titres`} le {dateFr(a.date)}</>)}, pour que la courbe reste comparable dans le temps.</p>
+      )}
 
       <div class="societe-grille">
         <section class="marches-bloc" aria-labelledby="titre-chiffres">

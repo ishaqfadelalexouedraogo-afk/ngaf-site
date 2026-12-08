@@ -144,13 +144,17 @@ async function monter(): Promise<void> {
     (JSON.parse(racine.querySelector("script[data-series]")!.textContent!) as Serie[]).map((s) => [s.symbole, s]),
   );
   const urlCours = racine.dataset.cours;
-  let tousLesCours: Promise<Record<string, Serie>> | null = null;
+  type Compact = { dates: string[]; titres: Record<string, { nom: string; c: (number | null)[]; v: (number | null)[] }> };
+  let tousLesCours: Promise<Compact> | null = null;
   const chargerSerie = async (sym: string): Promise<Serie | undefined> => {
     if (series.has(sym)) return series.get(sym);
     if (!urlCours) return undefined;
-    tousLesCours ??= fetch(urlCours).then((r) => r.json());
-    const s = (await tousLesCours)[sym];
-    if (s) series.set(sym, s);
+    tousLesCours ??= fetch(urlCours).then((r) => r.json() as Promise<Compact>);
+    const { dates, titres } = await tousLesCours;
+    const t = titres[sym];
+    if (!t) return undefined;
+    const s: Serie = { symbole: sym, nom: t.nom, unite: "FCFA", points: dates.flatMap((d, i) => (t.c[i] == null ? [] : [{ time: d, value: t.c[i]!, volume: t.v[i] ?? 0 }])) };
+    series.set(sym, s);
     return s;
   };
   const t = new Terminal(racine, zone, legende);

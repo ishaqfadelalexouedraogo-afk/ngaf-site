@@ -1033,7 +1033,8 @@ p { margin: 0; }
   .terminal-corps { grid-template-columns: 1fr; }
   .terminal-liste { border-left: 0; border-top: 1px solid var(--t-ligne); }
   .terminal-liste ul { max-height: 300px; }
-  .terminal-legende { right: 14px; }
+  .terminal-legende { position: static; padding: 12px 14px 4px; font-size: 12.5px; text-shadow: none; }
+  .tl-valeur { font-size: 1.2rem; }
   .terminal-choix, .terminal-choix select { width: 100%; max-width: none; }
 }
 
@@ -1050,6 +1051,11 @@ p { margin: 0; }
 .cote-table th[aria-sort="descending"] button::after { content: " ▼"; color: var(--gold); }
 .cote-table .num { text-align: right; }
 .cote-table tbody tr:hover { background: #F7F8FB; }
+@media (max-width: 720px) {
+  .cote-table tbody th, .cote-table thead th:first-child { position: sticky; left: 0; z-index: 2; background: var(--white); box-shadow: 1px 0 0 var(--line); }
+  .cote-table thead th:first-child { background: var(--mist); z-index: 3; }
+  .cote-table .cote-nom { max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+}
 .cote-table tbody th a { display: grid; text-decoration: none; color: inherit; }
 .cote-sym { font-weight: 600; color: var(--royal); }
 .cote-nom { font-size: 13px; color: var(--muted); font-weight: 400; max-width: 26ch; overflow: hidden; text-overflow: ellipsis; }

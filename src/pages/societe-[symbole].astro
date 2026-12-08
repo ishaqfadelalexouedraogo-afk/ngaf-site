@@ -1,0 +1,97 @@
+---
+// Fiche d'une société cotée à la BRVM : cours, graphique, chiffres de la dernière séance et actualité.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Terminal from "../components/Terminal.astro";
+import ListeActualites from "../components/ListeActualites.astro";
+import { MARCHES, dateLongue, pourcent, type Societe } from "../lib/marches";
+import { serieSociete } from "../lib/cours";
+import { articlesSur } from "../lib/actualites";
+
+export function getStaticPaths() {
+  return MARCHES.derniereSeance.cote.map((s) => ({ params: { symbole: s.symbole.toLowerCase() }, props: { societe: s } }));
+}
+interface Props { societe: Societe }
+const { societe: s } = Astro.props;
+const seance = MARCHES.derniereSeance;
+const points = serieSociete(s.symbole);
+const serie = { symbole: s.symbole, nom: s.nom, unite: "FCFA", points: points.length >= 2 ? points : [{ time: seance.date, value: s.cours, volume: s.volume }] };
+const nf0 = new Intl.NumberFormat("fr-FR"), nf2 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const sens = (v: number | null) => (v == null || v === 0 ? "stable" : v > 0 ? "hausse" : "baisse");
+const dateCourteFr = (iso: string) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+const plusHaut = points.length ? points.reduce((a, b) => (b.value > a.value ? b : a)) : null;
+const plusBas = points.length ? points.reduce((a, b) => (b.value < a.value ? b : a)) : null;
+const memeSecteur = seance.cote.filter((x) => x.secteur === s.secteur && x.symbole !== s.symbole).slice(0, 6);
+const actus = articlesSur(s.nom).slice(0, 6);
+const titre = `${s.nom} (${s.symbole}) : cours et chiffres clés`;
+---
+<BaseLayout titre={titre} description={`Cours de ${s.nom} (${s.symbole}) à la BRVM : ${nf0.format(s.cours)} FCFA à la séance du ${dateLongue(seance.date)}, variation, volume, dividende, rendement et PER, d'après le Bulletin officiel de la cote.`} actif="marches.html">
+  <section class="page-hero societe-entete">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><a href="marches.html">Marchés</a><span aria-current="page">{s.symbole}</span></nav>
+      <p class="societe-etiquettes"><span>{s.symbole}</span>{s.pays && <span>{s.pays}</span>}{s.secteur && <span>{s.secteur}</span>}<span>Compartiment {s.compartiment}</span>{s.suspendu && <span class="badge">Cotation suspendue</span>}</p>
+      <h1>{s.nom}</h1>
+      <p class="societe-cours"><strong>{nf0.format(s.cours)}<small> FCFA</small></strong>
+        <span class={`variation-${sens(s.variationJour)}`}>{pourcent(s.variationJour)} sur la séance</span>
+        {s.variationAnnuelle != null && <span class={`variation-${sens(s.variationAnnuelle)}`}>{pourcent(s.variationAnnuelle)} depuis le 1<sup>er</sup> janvier</span>}
+      </p>
+      <p class="societe-seance">Séance du {dateLongue(seance.date)} · <a href={seance.url} rel="noopener" target="_blank">Bulletin officiel de la cote n° {seance.numero}</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Terminal series={[serie]} initial={s.symbole} titre={`Graphique du cours de ${s.nom}`} />
+
+      <div class="societe-grille">
+        <section class="marches-bloc" aria-labelledby="titre-chiffres">
+          <h2 id="titre-chiffres">Chiffres de la séance</h2>
+          <dl class="societe-chiffres">
+            <div><dt>Cours de clôture</dt><dd>{nf0.format(s.cours)} FCFA</dd></div>
+            <div><dt>Cours précédent</dt><dd>{nf0.format(s.precedent)} FCFA</dd></div>
+            <div><dt>Ouverture</dt><dd>{s.ouverture == null ? "–" : `${nf0.format(s.ouverture)} FCFA`}</dd></div>
+            <div><dt>Titres échangés</dt><dd>{nf0.format(s.volume)}</dd></div>
+            <div><dt>Montant échangé</dt><dd>{nf0.format(s.valeur)} FCFA</dd></div>
+            {plusHaut && <div><dt>Plus haut de l'historique affiché</dt><dd>{nf0.format(plusHaut.value)} FCFA <small>({dateCourteFr(plusHaut.time)})</small></dd></div>}
+            {plusBas && <div><dt>Plus bas de l'historique affiché</dt><dd>{nf0.format(plusBas.value)} FCFA <small>({dateCourteFr(plusBas.time)})</small></dd></div>}
+          </dl>
+        </section>
+        <section class="marches-bloc" aria-labelledby="titre-dividende">
+          <h2 id="titre-dividende">Dividende et valorisation</h2>
+          <dl class="societe-chiffres">
+            <div><dt>Dernier dividende net</dt><dd>{s.dividende == null ? "–" : `${nf2.format(s.dividende)} FCFA`}</dd></div>
+            <div><dt>Date de paiement</dt><dd>{s.dateDividende ? dateCourteFr(s.dateDividende) : "–"}</dd></div>
+            <div><dt>Rendement net</dt><dd>{s.rendement == null ? "–" : `${nf2.format(s.rendement)} %`}</dd></div>
+            <div><dt>PER</dt><dd>{s.per == null ? "–" : nf2.format(s.per)}</dd></div>
+          </dl>
+          <p class="marches-note">Le <a href="glossaire.html#rendement-dividende">rendement</a> rapporte le dernier dividende au cours ; le <a href="glossaire.html#per">PER</a> divise le cours par le bénéfice par action. Un dividende passé n'est jamais garanti.</p>
+        </section>
+      </div>
+
+      {actus.length > 0 && (
+        <section class="marches-bloc" aria-labelledby="titre-actus-societe">
+          <h2 id="titre-actus-societe">Dans l'actualité</h2>
+          <ListeActualites articles={actus} compacte />
+        </section>
+      )}
+
+      {memeSecteur.length > 0 && (
+        <section class="marches-bloc" aria-labelledby="titre-secteur">
+          <h2 id="titre-secteur">Autres sociétés du secteur {s.secteur?.toLowerCase()}</h2>
+          <ul class="societe-voisins">
+            {memeSecteur.map((x) => <li><a href={`societe-${x.symbole.toLowerCase()}.html`}><span class="cote-sym">{x.symbole}</span> {x.nom}<span class={`variation-${sens(x.variationJour)}`}>{pourcent(x.variationJour)}</span></a></li>)}
+          </ul>
+        </section>
+      )}
+
+      <p class="notice">Données publiées par la BRVM dans son Bulletin officiel de la cote, reproduites à titre d'information et de pédagogie. Cette fiche n'est ni un conseil en investissement, ni une recommandation d'acheter ou de vendre ce titre. NextGen Africa Finance ne transmet pas d'ordres de bourse&nbsp;: pour investir, adressez-vous à une SGI agréée par l'AMF-UMOA.</p>
+    </div>
+  </section>
+
+  <CtaBand
+    titre="Savoir lire une fiche de société"
+    texte="Cours, dividende, rendement, PER&nbsp;: nos formations apprennent à analyser une société avant d'investir."
+    principal={{ href: "formations.html", libelle: "Voir les formations" }}
+    secondaire={{ href: "marches.html#cote", libelle: "Toute la cote" }}
+  />
+</BaseLayout>

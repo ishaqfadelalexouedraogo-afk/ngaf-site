@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { lireBulletin } from "../scripts/maj-marches.mjs";
+import { lireBulletin, lireCote } from "../scripts/maj-marches.mjs";
 
 const texte = readFileSync(new URL("./fixtures/boc-20261204.txt", import.meta.url), "utf8");
 const b = lireBulletin(texte, "https://www.brvm.org/sites/default/files/boc_20261204_2.pdf");
@@ -27,4 +27,26 @@ test("capitalisation et indices sectoriels", () => {
 
 test("refuse un texte qui n'est pas un bulletin", () => {
   assert.throws(() => lireBulletin("bonjour", "x"));
+});
+
+test("cote complète : les 48 sociétés et leurs chiffres", () => {
+  const cote = lireCote(texte);
+  const titre = (sym: string) => { const t = cote.find((s: { symbole: string }) => s.symbole === sym); assert.ok(t, sym); return t; };
+  assert.equal(cote.length, 48);
+  const snts = titre("SNTS");
+  assert.deepEqual(
+    { nom: snts.nom, pays: snts.pays, secteur: snts.secteur, cours: snts.cours, jour: snts.variationJour, volume: snts.volume, an: snts.variationAnnuelle, div: snts.dividende, date: snts.dateDividende, rdt: snts.rendement, per: snts.per },
+    { nom: "SONATEL SN", pays: "Sénégal", secteur: "Télécommunications", cours: 4100, jour: 0.49, volume: 86244, an: 56.97, div: 174, date: "2026-05-26", rdt: 4.24, per: 9.91 },
+  );
+  // nom sur deux lignes, pays déduit du symbole
+  const sgbc = titre("SGBC");
+  assert.equal(sgbc.nom, "SOCIETE GENERALE COTE D'IVOIRE");
+  assert.equal(sgbc.pays, "Côte d'Ivoire");
+  // dividende écrit « ,92 » et rendement collé au PER
+  assert.equal(titre("ETIT").dividende, 0.92);
+  assert.equal(titre("SDSC").per, 169.9);
+  // cotation suspendue : le cours de référence est repris
+  const sicc = titre("SICC");
+  assert.equal(sicc.suspendu, true);
+  assert.equal(sicc.cours, 8400);
 });

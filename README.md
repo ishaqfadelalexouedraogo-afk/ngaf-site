@@ -30,11 +30,25 @@ Chaque fichier est vérifié avant publication (`src/content.config.ts`). En cas
 
 Les textes des autres pages sont dans `src/pages/*.astro`.
 
-## Tableau de bord des marchés (marches.html)
+## Marchés de la BRVM (marches.html et fiches societe-*.html)
 
-Les chiffres viennent uniquement des **Bulletins officiels de la cote** publiés par la BRVM (brvm.org), jamais d'une autre source ni d'une saisie manuelle. La commande `npm run maj-marches` télécharge les derniers bulletins, en extrait les indices, la capitalisation et les indices sectoriels, et met à jour `src/content/marches.json` (il faut l'outil `pdftotext`, paquet `poppler-utils`).
+Les chiffres viennent uniquement des **Bulletins officiels de la cote** publiés par la BRVM (brvm.org), jamais d'une autre source ni d'une saisie manuelle. La commande `npm run maj-marches` (il faut l'outil `pdftotext`, paquet `poppler-utils`) télécharge les derniers bulletins et en extrait :
 
-Chaque soir de séance (du lundi au vendredi, 21 h 17 UTC), GitHub relance cette mise à jour, vérifie le site, le republie, puis enregistre le fichier `marches.json` dans la branche `main` (message « Marchés : bulletin officiel de la cote du … ») : l'historique du graphique s'allonge ainsi de séance en séance. Cet enregistrement automatique ne touche à aucun autre fichier. Si la branche `main` est protégée, autoriser GitHub Actions à y écrire (Settings → Branches), sinon l'étape « Enregistrer les données des marchés » échouera sans gêner la publication. Pour lancer la mise à jour à la main : onglet Actions → Site → Run workflow.
+- les indices (Composite, BRVM 30, Prestige, Principal), les indices sectoriels et la capitalisation → `src/content/marches.json` ;
+- la **cote complète** : pour chacune des sociétés cotées, cours, variation, volume, dernier dividende, rendement et PER → `marches.json` ;
+- le **cours de clôture et le volume de chaque société, séance par séance** → `src/content/cours.json`.
+
+Pour reconstituer l'historique depuis une date : `DEPUIS=2025-01-01 npm run maj-marches` (les bulletins anciens restent en ligne sur brvm.org ; compter une vingtaine de minutes par année).
+
+Le **terminal de marché** utilise [TradingView Lightweight Charts™](https://www.tradingview.com/lightweight-charts/) (bibliothèque libre, licence Apache 2.0 ; le petit logo TradingView du graphique est l'attribution demandée par sa licence) : choix de l'indice ou de la société, périodes (1 mois à tout l'historique), aire ou ligne, volumes, liste de suivi (indices, plus fortes hausses et baisses, plus gros volumes). Chaque société a sa fiche `societe-<symbole>.html`, créée automatiquement.
+
+Toutes les deux heures, GitHub relance cette mise à jour, vérifie le site, le republie, puis enregistre `marches.json` et `cours.json` dans la branche `main` s'il y a une nouvelle séance (message « Marchés : bulletin officiel de la cote du … ») : l'historique s'allonge ainsi de séance en séance. Cet enregistrement automatique ne touche à aucun autre fichier. Si la branche `main` est protégée, autoriser GitHub Actions à y écrire (Settings → Branches), sinon l'étape « Enregistrer les données des marchés » échouera sans gêner la publication. Pour lancer la mise à jour à la main : onglet Actions → Site → Run workflow.
+
+**Limite à connaître** : la BRVM publie ses chiffres une fois par séance. Le site n'affiche donc pas de cours en continu pendant la séance ; un flux en temps réel nécessiterait un abonnement aux données de la BRVM (licence payante).
+
+## Actualité économique (actualites.html)
+
+`npm run maj-actualites` lit les flux RSS publics de Sika Finance, Financial Afrik, la BCEAO, l'UEMOA, Lefaso.net et Jeune Afrique (pour ces deux derniers, seuls les titres économiques sont gardés), classe chaque titre « UEMOA » ou « Afrique » et repère le pays cité. Seuls le **titre, la date, la source et le lien** sont repris : l'article se lit chez son éditeur (droit d'auteur respecté). La liste des sources est en tête de `scripts/maj-actualites.mjs` ; une source indisponible est simplement ignorée. Sur GitHub, les titres sont rafraîchis toutes les deux heures, à chaque republication.
 
 ## Simulateur d'épargne (simulateur.html)
 

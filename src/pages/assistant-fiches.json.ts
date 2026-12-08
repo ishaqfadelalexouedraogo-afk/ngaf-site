@@ -31,6 +31,17 @@ export const GET: APIRoute = async () => {
     texte: `Lors de la séance du ${dateLongue(MARCHES.derniereSeance.date)}, le BRVM Composite était à ${points(composite.valeur)} points (${pourcent(composite.variationJour)} sur la séance, ${pourcent(composite.variationAnnuelle)} depuis le début de l'année). Source : Bulletin officiel de la cote de la BRVM.`,
     lien: "marches.html", libelle: "le tableau de bord des marchés", mots: "indice composite brvm 30 prestige cours marché bourse aujourd'hui",
   });
+  for (const c of MARCHES.derniereSeance.cote)
+    fiches.push({
+      titre: `${c.nom} (${c.symbole})`,
+      texte: `À la séance du ${dateLongue(MARCHES.derniereSeance.date)}, ${c.nom} cotait ${c.cours.toLocaleString("fr-FR")} FCFA (${pourcent(c.variationJour)} sur la séance${c.variationAnnuelle == null ? "" : `, ${pourcent(c.variationAnnuelle)} depuis le 1er janvier`}). Source : Bulletin officiel de la cote de la BRVM. Ce n'est pas un conseil d'achat.`,
+      lien: `societe-${c.symbole.toLowerCase()}.html`, libelle: "la fiche de la société", mots: `${c.symbole} ${c.nom} ${c.secteur ?? ""} ${c.pays ?? ""} cours action`,
+    });
+  fiches.push({
+    titre: "Actualité économique de l'UEMOA",
+    texte: "Les derniers titres des médias et institutions économiques de la sous-région (BCEAO, Sika Finance, Financial Afrik, Lefaso.net…) sont rassemblés sur la page Actualités.",
+    lien: "actualites.html", libelle: "la page Actualités", mots: "actualité actualités news infos économie uemoa nouvelles",
+  });
   fiches.push({
     titre: "Simulateur d'épargne",
     texte: "Le simulateur montre comment une épargne régulière grandit selon la durée, un rendement supposé et les frais. C'est un outil pédagogique : il ne promet aucun rendement.",

@@ -6,9 +6,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  # chaque soir de séance : relecture des derniers bulletins de la BRVM et republication du site
+  # toutes les deux heures : derniers titres de l'actualité économique et, s'il y en a, nouveaux bulletins de la BRVM
   schedule:
-    - cron: "17 21 * * 1-5"
+    - cron: "17 */2 * * *"
 
 permissions:
   contents: read
@@ -42,12 +42,18 @@ jobs:
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null
           npm run maj-marches
+      - name: Mettre à jour l'actualité économique (flux RSS des médias et institutions de l'UEMOA)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true   # une source indisponible n'empêche pas la publication
+        run: npm run maj-actualites
       - name: Garder les données des marchés pour l'enregistrement
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-artifact@v4
         with:
           name: marches
-          path: src/content/marches.json
+          path: |
+            src/content/marches.json
+            src/content/cours.json
           retention-days: 1
       - name: Vérifier les types et construire
         run: npm run build
@@ -84,11 +90,11 @@ jobs:
           path: src/content
       - name: Enregistrer s'il y a une nouvelle séance
         run: |
-          if git diff --quiet -- src/content/marches.json; then echo "Aucune nouvelle séance."; exit 0; fi
-          if [ -n "$(git status --porcelain -- . ':!src/content/marches.json')" ]; then echo "Fichier inattendu modifié"; exit 1; fi
+          if git diff --quiet -- src/content/marches.json src/content/cours.json; then echo "Aucune nouvelle séance."; exit 0; fi
+          if [ -n "$(git status --porcelain -- . ':!src/content/marches.json' ':!src/content/cours.json')" ]; then echo "Fichier inattendu modifié"; exit 1; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/marches.json
+          git add src/content/marches.json src/content/cours.json
           git commit -m "Marchés : bulletin officiel de la cote du $(jq -r .derniereSeance.date src/content/marches.json)"
           git push
 

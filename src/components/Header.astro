@@ -16,6 +16,7 @@ const anglais = lienTraduction(new URL(fichier === "index.html" ? "" : fichier, 
   <div class="topbar">
     <div class="container topbar-inner">
       <nav aria-label="Liens rapides">
+        <a href="actualites.html" aria-current={courant("actualites.html")}>Actualités</a>
         <a href="agenda.html" aria-current={courant("agenda.html")}>Agenda</a>
         <a href="faq.html" aria-current={courant("faq.html")}>Questions fréquentes</a>
         <span class="langues" translate="no">
@@ -40,6 +41,8 @@ const anglais = lienTraduction(new URL(fichier === "index.html" ? "" : fichier, 
     </button>
     <nav id="menu" class="menu" aria-label="Navigation principale">
       {NAVIGATION.map((l) => <a href={l.href} aria-current={courant(l.href)}>{l.label}</a>)}
+      <a class="menu-mobile" href="actualites.html" aria-current={courant("actualites.html")}>Actualités</a>
+      <a class="menu-mobile" href="simulateur.html" aria-current={courant("simulateur.html")}>Simulateur</a>
       <a class="btn btn-gold" href="contact.html" aria-current={courant("contact.html")}>Nous contacter</a>
     </nav>
   </div>

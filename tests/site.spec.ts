@@ -5,6 +5,7 @@ const PAGES = [
   "index.html", "a-propos.html", "formations.html", "entreprises.html", "ressources.html",
   "agenda.html", "faq.html", "contact.html", "mentions-legales.html", "confidentialite.html",
   "marches.html", "simulateur.html", "analyses.html", "analyse-brvm-2026-indices.html", "glossaire.html",
+  "actualites.html", "societe-snts.html",
 ];
 
 /** Relève les erreurs JavaScript et les fichiers introuvables pendant la visite. */
@@ -397,6 +398,49 @@ test.describe("Outils pédagogiques", () => {
     await expect(page.locator(".indice")).toHaveCount(4);
     await expect(page.locator(".indice").first()).toContainText("BRVM Composite");
     await expect(page.locator("a[href*='brvm.org']").first()).toBeVisible();
+  });
+
+  test("le terminal trace l'indice puis une société choisie dans la cote", async ({ page }) => {
+    await page.goto("marches.html");
+    await expect(page.locator(".terminal-graphique canvas").first()).toBeVisible();
+    await expect(page.locator(".tl-symbole")).toHaveText("BRVMC");
+    await page.locator('[data-periode="1M"]').click();
+    await expect(page.locator('[data-periode="1M"]')).toHaveAttribute("aria-pressed", "true");
+    await page.locator('[data-voir="SNTS"]').click();
+    await expect(page.locator(".tl-symbole")).toHaveText("SNTS");
+    await expect(page.locator(".tl-valeur")).toContainText("FCFA");
+  });
+
+  test("la cote se filtre et se trie", async ({ page }) => {
+    await page.goto("marches.html");
+    const lignes = page.locator(".cote-table tbody tr:visible");
+    expect(await lignes.count()).toBeGreaterThan(40);
+    await page.locator("[data-cote-recherche]").fill("sonatel");
+    await expect(lignes).toHaveCount(1);
+    await page.locator("[data-cote-recherche]").fill("");
+    await page.locator("[data-cote-pays]").selectOption("Burkina Faso");
+    await expect(lignes.first()).toContainText("BF");
+    await page.locator('[data-tri="cours"]').click();
+    await expect(page.locator('th[aria-sort="descending"]')).toHaveCount(1);
+  });
+
+  test("la fiche d'une société donne ses chiffres et sa source", async ({ page }) => {
+    await page.goto("societe-snts.html");
+    await expect(page.locator("h1")).toHaveText("SONATEL SN");
+    await expect(page.locator(".societe-chiffres").first()).toContainText("FCFA");
+    await expect(page.locator(".terminal-graphique canvas").first()).toBeVisible();
+    await expect(page.locator("a[href*='brvm.org']").first()).toBeVisible();
+  });
+
+  test("l'actualité se filtre par zone et renvoie vers les éditeurs", async ({ page }) => {
+    await page.goto("actualites.html");
+    const visibles = page.locator(".actu:visible");
+    const uemoa = await visibles.count();
+    expect(uemoa).toBeGreaterThan(0);
+    await expect(page.locator('.actu:visible[data-region="Afrique"]')).toHaveCount(0);
+    await page.getByRole("button", { name: "Toute l'Afrique" }).click();
+    expect(await visibles.count()).toBeGreaterThanOrEqual(uemoa);
+    await expect(page.locator(".actu a").first()).toHaveAttribute("target", "_blank");
   });
 
   test("le simulateur accepte les montants tapés librement et montre l'objectif", async ({ page }) => {

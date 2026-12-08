@@ -1,0 +1,73 @@
+---
+// Terminal de marché : graphique interactif + liste de suivi (voir src/scripts/terminal.ts).
+import type { Societe } from "../lib/marches";
+type Serie = { symbole: string; nom: string; unite: string; points: { time: string; value: number; volume?: number }[] };
+interface Props {
+  series: Serie[];              // séries incluses dans la page (indices, ou la société de la page)
+  initial: string;
+  cote?: Societe[];             // pour la liste de suivi et le choix d'une société
+  coursUrl?: string;            // fichier des cours de toutes les sociétés, chargé à la demande
+  titre?: string;
+}
+const { series, initial, cote = [], coursUrl, titre = "Graphique des cours" } = Astro.props;
+const nf2 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const nf0 = new Intl.NumberFormat("fr-FR");
+const pct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${nf2.format(Math.abs(v))} %`;
+const sens = (v: number) => (v > 0 ? "hausse" : v < 0 ? "baisse" : "stable");
+const actives = cote.filter((s) => !s.suspendu);
+const listes = cote.length ? [
+  { id: "indices", nom: "Indices", lignes: series.map((s) => { const a = s.points.at(-1)!, b = s.points.at(-2); return { symbole: s.symbole, nom: s.nom, valeur: nf2.format(a.value), variation: b ? ((a.value - b.value) / b.value) * 100 : 0 }; }) },
+  { id: "hausses", nom: "Hausses", lignes: [...actives].sort((a, b) => b.variationJour - a.variationJour).slice(0, 8).map((s) => ({ symbole: s.symbole, nom: s.nom, valeur: nf0.format(s.cours), variation: s.variationJour })) },
+  { id: "baisses", nom: "Baisses", lignes: [...actives].sort((a, b) => a.variationJour - b.variationJour).slice(0, 8).map((s) => ({ symbole: s.symbole, nom: s.nom, valeur: nf0.format(s.cours), variation: s.variationJour })) },
+  { id: "volumes", nom: "Volumes", lignes: [...actives].sort((a, b) => b.valeur - a.valeur).slice(0, 8).map((s) => ({ symbole: s.symbole, nom: s.nom, valeur: nf0.format(s.cours), variation: s.variationJour })) },
+] : [];
+---
+<section class:list={["terminal", { "terminal-seul": !listes.length }]} data-terminal data-initial={initial} data-cours={coursUrl} aria-label={titre}>
+  <script type="application/json" data-series set:html={JSON.stringify(series).replace(/</g, "\\u003c")} />
+  <div class="terminal-motif" aria-hidden="true"></div>
+  <div class="terminal-barre">
+    {(series.length > 1 || cote.length > 0) && (
+      <label class="terminal-choix">
+        <span class="sr-only">Choisir un indice ou une société</span>
+        <select data-choix>
+          <optgroup label="Indices">{series.map((s) => <option value={s.symbole}>{s.nom}</option>)}</optgroup>
+          {cote.length > 0 && <optgroup label="Sociétés cotées">{[...cote].sort((a, b) => a.nom.localeCompare(b.nom, "fr")).map((s) => <option value={s.symbole}>{s.nom} ({s.symbole})</option>)}</optgroup>}
+        </select>
+      </label>
+    )}
+    <div class="terminal-boutons" role="group" aria-label="Période">
+      {["1M", "3M", "6M", "YTD", "1A", "Tout"].map((p) => <button type="button" data-periode={p} aria-pressed={p === "Tout" ? "true" : "false"}>{p === "YTD" ? "Depuis janv." : p}</button>)}
+    </div>
+    <div class="terminal-boutons" role="group" aria-label="Type de tracé">
+      <button type="button" data-type="aire" aria-pressed="true" title="Aire"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 7 9l4 3 7-8v13H2Z" fill="currentColor" opacity=".35"/><path d="M2 15 7 9l4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only">Aire</span></button>
+      <button type="button" data-type="ligne" aria-pressed="false" title="Ligne"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 7 9l4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only">Ligne</span></button>
+    </div>
+  </div>
+  <div class="terminal-corps">
+    <div class="terminal-zone">
+      <div class="terminal-legende" aria-live="polite"></div>
+      <div class="terminal-graphique" role="img" aria-label={`${titre} : survolez ou touchez le graphique pour lire chaque séance`}></div>
+    </div>
+    {listes.length > 0 && (
+      <aside class="terminal-liste" aria-label="Liste de suivi">
+        <div class="terminal-onglets" role="tablist">
+          {listes.map((l, i) => <button type="button" role="tab" data-onglet={l.id} aria-selected={i === 0 ? "true" : "false"}>{l.nom}</button>)}
+        </div>
+        {listes.map((l, i) => (
+          <ul data-liste={l.id} hidden={i !== 0}>
+            {l.lignes.map((x) => (
+              <li><button type="button" data-symbole={x.symbole} aria-pressed="false">
+                <span class="tl-l-sym">{x.symbole}</span><span class="tl-l-nom">{x.nom}</span>
+                <span class="tl-l-val">{x.valeur}</span><span class={`tl-l-var tl-${sens(x.variation)}`}>{pct(x.variation)}</span>
+              </button></li>
+            ))}
+          </ul>
+        ))}
+      </aside>
+    )}
+  </div>
+</section>
+
+<script>
+  import "../scripts/terminal";
+</script>

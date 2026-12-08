@@ -11,6 +11,8 @@ import { SITE } from "../config";
 import { enLettres, majuscule, parOrdre } from "../lib/format";
 import { MARCHES as marches, dateCourte, points, pourcent, seancesRecentes } from "../lib/marches";
 import { parDate } from "../lib/analyses";
+import ListeActualites from "../components/ListeActualites.astro";
+import { ACTUALITES } from "../lib/actualites";
 
 const services = (await getCollection("services")).sort(parOrdre);
 const poles = (await getCollection("poles")).sort(parOrdre);
@@ -19,6 +21,7 @@ const evenements = (await getCollection("evenements")).sort((a, b) => a.data.dat
 const premier = evenements[0];
 const composite = marches.derniereSeance.indices[0]!;
 const derniere = (await getCollection("analyses")).sort(parDate)[0];
+const actus = ACTUALITES.articles.filter((a) => a.region === "UEMOA").slice(0, 4);
 const nbTermes = (await getCollection("glossaire")).length;
 // petite courbe du Composite sur les dernières séances
 const serie = seancesRecentes(marches).map((s) => s.composite);
@@ -100,7 +103,7 @@ const donnees = {
       <header class="section-head section-head-row">
         <div>
           <h2 id="outils-titre">Nos outils, en libre accès</h2>
-          <p>Suivre le marché, simuler une épargne, comprendre l'actualité.</p>
+          <p>Suivre la BRVM et ses 48 sociétés cotées, simuler une épargne, comprendre l'actualité.</p>
         </div>
       </header>
       <div class="outils-grille">
@@ -124,6 +127,13 @@ const donnees = {
           <span class="outil-texte">Marchés, économie de l'UEMOA, finance des PME&nbsp;: des analyses sourcées et un glossaire de {nbTermes} termes.</span>
           <span class="text-link">Lire nos analyses</span>
         </a>
+      </div>
+      <div class="accueil-actus">
+        <div class="accueil-actus-tete">
+          <h3>À la une de l'UEMOA</h3>
+          <a class="text-link" href="actualites.html">Toute l'actualité</a>
+        </div>
+        <ListeActualites articles={actus} />
       </div>
     </div>
   </section>

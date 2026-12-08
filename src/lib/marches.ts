@@ -3,6 +3,13 @@ import { z } from "astro/zod";
 import brut from "../content/marches.json";
 
 const indice = z.object({ nom: z.string(), valeur: z.number(), variationJour: z.number(), variationAnnuelle: z.number() });
+const societe = z.object({
+  symbole: z.string(), nom: z.string(), compartiment: z.enum(["Prestige", "Principal"]), secteur: z.string().nullable(), pays: z.string().nullable(),
+  suspendu: z.boolean(), cours: z.number(), precedent: z.number(), ouverture: z.number().nullable(), variationJour: z.number(),
+  volume: z.number(), valeur: z.number(), variationAnnuelle: z.number().nullable(), dividende: z.number().nullable(),
+  dateDividende: z.string().nullable(), rendement: z.number().nullable(), per: z.number().nullable(),
+});
+export type Societe = z.infer<typeof societe>;
 const schema = z.object({
   source: z.string(),
   sourceUrl: z.url(),
@@ -13,8 +20,9 @@ const schema = z.object({
     indices: z.array(indice).min(3),
     sectoriels: z.array(indice),
     capitalisation: z.object({ actions: z.number(), obligations: z.number() }).nullable(),
+    cote: z.array(societe).default([]),
   }),
-  historique: z.array(z.object({ date: z.string(), composite: z.number(), brvm30: z.number(), prestige: z.number() })),
+  historique: z.array(z.object({ date: z.string(), composite: z.number(), brvm30: z.number(), prestige: z.number(), principal: z.number().nullable().optional() })),
 });
 
 export const MARCHES = schema.parse(brut);

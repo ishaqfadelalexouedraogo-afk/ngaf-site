@@ -25,6 +25,13 @@ const memeSecteur = seance.cote.filter((x) => x.secteur === s.secteur && x.symbo
 const actus = articlesSur(s.nom).slice(0, 6);
 const ajustements = divisions(s.symbole);
 const dateFr = (iso: string) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+// rapport proche d'un entier : division du titre ; sinon détachement exceptionnel ou autre opération sur titres
+const libelle = (r: number) => {
+  const n = Math.round(r);
+  if (n >= 2 && Math.abs(r / n - 1) < 0.06) return `de la division du titre par ${n}`;
+  if (r < 1) return "d'un regroupement de titres";
+  return `d'une opération sur titres (rapport ${r.toLocaleString("fr-FR")})`;
+};
 const titre = `${s.nom} (${s.symbole}) : cours et chiffres clés`;
 ---
 <BaseLayout titre={titre} description={`Cours de ${s.nom} (${s.symbole}) à la BRVM : ${nf0.format(s.cours)} FCFA à la séance du ${dateLongue(seance.date)}, variation, volume, dividende, rendement et PER, d'après le Bulletin officiel de la cote.`} actif="marches.html">
@@ -45,7 +52,7 @@ const titre = `${s.nom} (${s.symbole}) : cours et chiffres clés`;
     <div class="container">
       <Terminal series={[serie]} initial={s.symbole} titre={`Graphique du cours de ${s.nom}`} />
       {ajustements.length > 0 && (
-        <p class="marches-note">Cours passés ajustés {ajustements.map((a, i) => <>{i > 0 && " ; "}{a.rapport >= 1 ? `de la division du titre par ${a.rapport.toLocaleString("fr-FR")}` : `du regroupement de titres`} le {dateFr(a.date)}</>)}, pour que la courbe reste comparable dans le temps.</p>
+        <p class="marches-note">Cours passés ajustés {ajustements.map((a, i) => <>{i > 0 && " ; "}{libelle(a.rapport)} le {dateFr(a.date)}</>)}, pour que la courbe reste comparable dans le temps.</p>
       )}
 
       <div class="societe-grille">

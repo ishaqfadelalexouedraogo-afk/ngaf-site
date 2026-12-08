@@ -46,7 +46,7 @@ const listes = cote.length ? [
   <div class="terminal-corps">
     <div class="terminal-zone">
       <div class="terminal-legende" aria-live="polite"></div>
-      <div class="terminal-graphique" role="img" aria-label={`${titre} : survolez ou touchez le graphique pour lire chaque séance`}></div>
+      <div class="terminal-graphique" role="group" aria-label={`${titre} : survolez ou touchez le graphique pour lire chaque séance`}></div>
     </div>
     {listes.length > 0 && (
       <aside class="terminal-liste" aria-label="Liste de suivi">

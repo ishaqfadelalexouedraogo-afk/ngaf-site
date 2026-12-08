@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+
+interface Props { pole: CollectionEntry<"poles"> }
+const { pole } = Astro.props;
+const { nom, initiales, mission, responsable, photo } = pole.data;
+// Les photos se rangent dans src/assets/equipe/ ; le champ « photo » donne le nom du fichier
+const photos = import.meta.glob<{ default: ImageMetadata }>("../assets/equipe/*.{jpg,jpeg,png,webp}", { eager: true });
+const image = photo ? photos[`../assets/equipe/${photo}`]?.default : undefined;
+---
+<article class="member">
+  {image
+    ? <Image class="avatar" src={image} alt={responsable ?? nom} width={168} height={168} densities={[1, 2]} format="webp" />
+    : <span class="avatar" aria-hidden="true">{initiales}</span>}
+  <h3>{nom}</h3>
+  {responsable && <p class="member-role">{responsable}</p>}
+  <p class="member-bio">{mission}</p>
+</article>

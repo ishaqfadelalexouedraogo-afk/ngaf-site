@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props { evenement: CollectionEntry<"evenements"> }
+const { titre, description, date, datePrecise, lien, libelleLien } = Astro.props.evenement.data;
+const mois = new Intl.DateTimeFormat("fr-FR", { month: "long", timeZone: "UTC" }).format(date);
+const jour = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" }).format(date);
+const etiquette = datePrecise ? jour : mois.charAt(0).toUpperCase() + mois.slice(1);
+---
+<article class="event">
+  <p class="event-date"><time datetime={date.toISOString().slice(0, datePrecise ? 10 : 7)}><span>{etiquette}</span>{date.getUTCFullYear()}</time></p>
+  <div>
+    <h3>{titre}</h3>
+    <p>{description}</p>
+    {lien && <a class="text-link" href={lien}>{libelleLien}</a>}
+  </div>
+</article>

@@ -1,0 +1,115 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+const SCENARIOS = [
+  { taux: 3, nom: "Prudent", aide: "proche d'une épargne peu risquée" },
+  { taux: 6, nom: "Équilibré", aide: "mélange d'obligations et d'actions" },
+  { taux: 9, nom: "Dynamique", aide: "surtout des actions, plus de risque" },
+];
+---
+<BaseLayout titre="Simulateur d'épargne" description="Simulateur pédagogique : voyez comment une épargne régulière et les intérêts composés font grandir un capital, selon la durée, le rendement supposé et les frais." actif="simulateur.html">
+  <PageHero fil="Simulateur" titre="Simulateur d'épargne et d'investissement" intro="Voyez comment une épargne régulière et le temps font grandir un capital. Un outil pédagogique, pas une promesse de rendement." />
+
+  <section class="section">
+    <div class="container simulateur" id="simulateur">
+      <form class="simu-form" aria-labelledby="simu-titre-reglages" novalidate>
+       <div class="simu-reglages simu-bloc-montants">
+        <h2 id="simu-titre-reglages">Votre projet</h2>
+        <label><span>Votre objectif <span class="simu-unite">(FCFA, facultatif)</span></span>
+          <input name="objectif" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex. 5 000 000" data-montant />
+          <small class="simu-aide">La somme que vous souhaitez réunir&nbsp;: un terrain, des études, un projet…</small>
+        </label>
+        <label><span>Capital de départ <span class="simu-unite">(FCFA)</span></span>
+          <input name="capital" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex. 100 000" data-montant />
+        </label>
+        <div class="simu-champ">
+          <label for="simu-mensuel"><span>Versement chaque mois <span class="simu-unite">(FCFA)</span></span></label>
+          <input id="simu-mensuel" name="mensuel" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex. 25 000" data-montant />
+          <div class="simu-puces" role="group" aria-label="Montants mensuels rapides">
+            {[10000, 25000, 50000, 100000].map((v) => <button type="button" data-mensuel={v}>{v.toLocaleString("fr-FR")}</button>)}
+          </div>
+        </div>
+       </div>
+       <div class="simu-reglages simu-bloc-hypotheses">
+        <h2>Vos hypothèses</h2>
+        <div class="simu-champ">
+          <label for="simu-duree"><span>Durée</span></label>
+          <div class="simu-duree">
+            <input name="duree-curseur" type="range" min="1" max="40" step="1" value="10" aria-label="Durée en années (curseur)" />
+            <span class="simu-duree-saisie"><input id="simu-duree" name="duree" type="text" inputmode="numeric" value="10" maxlength="2" /> ans</span>
+          </div>
+        </div>
+        <fieldset class="simu-scenarios">
+          <legend>Rendement annuel supposé</legend>
+          {SCENARIOS.map((s, i) => (
+            <label class="simu-scenario">
+              <input type="radio" name="scenario" value={s.taux} checked={i === 1} />
+              <span><strong>{s.nom} · {s.taux}&nbsp;%</strong><small>{s.aide}</small></span>
+            </label>
+          ))}
+          <label class="simu-libre">Autre taux&nbsp;: <input name="taux" type="text" inputmode="decimal" value="6" maxlength="5" /> %</label>
+        </fieldset>
+        <label><span>Frais annuels : <output name="frais-affiches">1 %</output></span>
+          <input name="frais" type="range" min="0" max="3" step="0.25" value="1" />
+        </label>
+       </div>
+      </form>
+
+      <div class="simu-resultats">
+        <div class="simu-vide" data-vide>
+          <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="50" width="16" height="22" rx="3" /><rect x="36" y="38" width="16" height="34" rx="3" /><rect x="62" y="26" width="16" height="46" rx="3" /><rect x="88" y="10" width="16" height="62" rx="3" /></svg>
+          <h2>Votre simulation apparaîtra ici</h2>
+          <p>Indiquez un capital de départ ou un versement mensuel, et si vous le souhaitez votre objectif&nbsp;: le graphique se construit aussitôt.</p>
+          <button type="button" class="btn btn-outline" data-exemple>Voir un exemple</button>
+        </div>
+        <div data-plein hidden aria-live="polite">
+          <p class="simu-intro">Au bout de <strong data-r="duree">10 ans</strong>, avec ces hypothèses&nbsp;:</p>
+          <dl class="simu-chiffres">
+            <div class="simu-principal"><dt>Capital estimé</dt><dd data-r="capital">–</dd></div>
+            <div><dt><i class="cle cle-verse" aria-hidden="true"></i>Total versé</dt><dd data-r="verse">–</dd></div>
+            <div><dt><i class="cle cle-gains" aria-hidden="true"></i>Gains supposés</dt><dd data-r="gains">–</dd></div>
+          </dl>
+          <div class="simu-objectif" data-objectif hidden>
+            <div class="simu-objectif-tete"><strong data-r="objectif-titre"></strong><span data-r="objectif-pct"></span></div>
+            <div class="simu-jauge" aria-hidden="true"><span data-r="jauge"></span></div>
+            <p data-r="objectif-texte"></p>
+          </div>
+          <figure class="simu-graphique">
+            <figcaption class="sr-only">Capital chaque année : part versée et gains supposés</figcaption>
+            <div class="simu-legende" aria-hidden="true"><span><i class="cle cle-verse"></i>Versements</span><span><i class="cle cle-gains"></i>Gains supposés</span><span data-legende-objectif hidden><i class="cle cle-objectif"></i>Objectif</span></div>
+            <div class="simu-zone">
+              <svg viewBox="0 0 640 260" role="img" aria-label="Graphique du capital année par année"></svg>
+              <div class="graphique-bulle" hidden><strong></strong><span></span></div>
+            </div>
+          </figure>
+          <p class="simu-repere" data-r="doublement"></p>
+          <details class="simu-tableau">
+            <summary>Voir le détail année par année</summary>
+            <table><thead><tr><th scope="col">Année</th><th scope="col">Total versé</th><th scope="col">Capital estimé</th></tr></thead><tbody></tbody></table>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="notice"><strong>Simulation pédagogique.</strong> Le rendement est supposé constant chaque année, ce qui n'arrive jamais en réalité&nbsp;: un placement en bourse peut baisser, parfois fortement, et vous pouvez perdre une partie du capital. Impôts et inflation ne sont pas pris en compte. Ce résultat n'est ni une promesse, ni un conseil en investissement.</p>
+      <div class="simu-lecons">
+        <div><h3>Le temps travaille pour vous</h3><p>Les gains produisent à leur tour des gains&nbsp;: ce sont les intérêts composés. Allongez la durée pour voir leur effet grandir.</p></div>
+        <div><h3>Les frais comptent</h3><p>Passez les frais de 0 à 2&nbsp;%&nbsp;: sur une longue durée, l'écart devient important. Comparez toujours les frais avant de choisir.</p></div>
+        <div><h3>Plus de rendement, plus de risque</h3><p>Un rendement supposé plus élevé va de pair avec des variations plus fortes. Il n'existe pas de placement à la fois très rentable et sans risque.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    titre="Apprendre à construire son plan d'épargne"
+    texte="Nos formations vous apprennent à fixer vos objectifs, comparer les placements et comprendre les risques."
+    principal={{ href: "formations.html", libelle: "Voir les formations" }}
+    secondaire={{ href: "marches.html", libelle: "Suivre les marchés" }}
+  />
+</BaseLayout>
+
+<script>
+  import "../scripts/simulateur";
+</script>

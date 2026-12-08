@@ -1,0 +1,93 @@
+---
+// Illustration originale : le Plateau à Abidjan, où siège la BRVM, au bord de la lagune Ébrié.
+// Dessin vectoriel aux couleurs du site (aucune photo reprise d'Internet).
+interface Props { titre?: boolean }
+const { titre = true } = Astro.props;
+
+// silhouettes du quartier d'affaires : [x, largeur, hauteur]
+const tours: Array<[number, number, number]> = [
+  [30, 70, 120], [96, 54, 170], [146, 80, 135], [222, 58, 205], [276, 76, 150], [348, 64, 240],
+  [552, 70, 225], [618, 56, 165], [670, 84, 195], [750, 58, 140], [804, 78, 180], [878, 60, 125],
+];
+const SOL = 400;
+// fenêtres allumées : grille régulière, quelques-unes éteintes (motif reproductible)
+const fenetres = (x: number, l: number, h: number, graine: number) => {
+  const r: Array<[number, number]> = [];
+  for (let y = SOL - h + 16; y < SOL - 12; y += 14)
+    for (let fx = x + 10; fx < x + l - 10; fx += 12)
+      if ((fx * 7 + y * 13 + graine) % 5 !== 0) r.push([fx, y]);
+  return r;
+};
+// courbe de marché qui monte dans le ciel
+const points: Array<[number, number]> = [[40, 300], [120, 280], [190, 292], [260, 240], [330, 255], [400, 205], [470, 222], [540, 168], [610, 182], [680, 130], [760, 146], [840, 96], [920, 72]];
+const ligne = points.map(([x, y]) => `${x},${y}`).join(" ");
+const aire = `M40,${SOL} L${ligne.replace(/ /g, " L")} L920,${SOL} Z`;
+---
+<svg viewBox="0 0 960 540" role="img" aria-labelledby={titre ? "illu-brvm-titre" : undefined} aria-hidden={titre ? undefined : "true"} preserveAspectRatio="xMidYMid slice" class="illustration">
+  {titre && <title id="illu-brvm-titre">Illustration : le quartier du Plateau à Abidjan, siège de la BRVM, au bord de la lagune, avec une courbe de marché qui monte</title>}
+  <defs>
+    <linearGradient id="brvm-ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0C2A78" /><stop offset="0.75" stop-color="#071A4A" /><stop offset="1" stop-color="#030D27" />
+    </linearGradient>
+    <radialGradient id="brvm-halo" cx="0.72" cy="0.28" r="0.45">
+      <stop offset="0" stop-color="#D9B672" stop-opacity="0.45" /><stop offset="1" stop-color="#D9B672" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="brvm-aire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9B672" stop-opacity="0.35" /><stop offset="1" stop-color="#D9B672" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="brvm-tour" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#16307A" /><stop offset="1" stop-color="#0A1A4A" />
+    </linearGradient>
+    <linearGradient id="brvm-or" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6E2B2" /><stop offset="1" stop-color="#B89050" />
+    </linearGradient>
+    <linearGradient id="brvm-eau" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1F5C" /><stop offset="1" stop-color="#030D27" />
+    </linearGradient>
+    <clipPath id="brvm-reflet"><rect x="0" y={SOL} width="960" height="140" /></clipPath>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#brvm-ciel)" />
+  <rect width="960" height="540" fill="url(#brvm-halo)" />
+  {[[80, 60], [190, 40], [300, 90], [720, 50], [860, 34], [520, 70], [610, 28], [40, 140], [900, 180]].map(([x, y]) => <circle cx={x} cy={y} r="1.6" fill="#fff" opacity="0.6" />)}
+
+  <!-- bougies discrètes et courbe de marché -->
+  <g opacity="0.28" stroke="#9FB2EA" stroke-width="2">
+    {[90, 170, 250, 330, 410, 490, 570, 650, 730, 810, 890].map((x, i) => {
+      const haut = 300 - i * 18 - (i % 2) * 14;
+      return <><line x1={x} y1={haut - 18} x2={x} y2={haut + 34} /><rect x={x - 6} y={haut} width="12" height={20 + (i % 3) * 6} fill={i % 3 === 1 ? "none" : "#9FB2EA"} /></>;
+    })}
+  </g>
+  <path d={aire} fill="url(#brvm-aire)" />
+  <polyline points={ligne} fill="none" stroke="#D9B672" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  {points.filter((_, i) => i % 3 === 0).map(([x, y]) => <circle cx={x} cy={y} r="6" fill="#030D27" stroke="#F6E2B2" stroke-width="3" />)}
+  <path d="M900 60 l22 10 -20 12" fill="none" stroke="#F6E2B2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- quartier du Plateau -->
+  {tours.map(([x, l, h], i) => (
+    <g>
+      <rect x={x} y={SOL - h} width={l} height={h} fill="url(#brvm-tour)" />
+      {fenetres(x, l, h, i).map(([fx, fy]) => <rect x={fx} y={fy} width="5" height="7" fill="#D9B672" opacity="0.55" />)}
+    </g>
+  ))}
+  <!-- la tour de la BRVM, au centre -->
+  <g>
+    <rect x="414" y="110" width="132" height={SOL - 110} fill="#0C2A78" />
+    <rect x="414" y="110" width="132" height={SOL - 110} fill="url(#brvm-or)" opacity="0.08" />
+    <polygon points="414,110 480,70 546,110" fill="url(#brvm-or)" />
+    <rect x="426" y="122" width="108" height="34" rx="3" fill="#030D27" stroke="#D9B672" stroke-width="2" />
+    <text x="480" y="147" text-anchor="middle" font-family="Sora, system-ui, sans-serif" font-weight="600" font-size="22" letter-spacing="3" fill="#F6E2B2">BRVM</text>
+    {fenetres(414, 132, SOL - 170, 3).map(([fx, fy]) => <rect x={fx} y={fy} width="6" height="8" fill="#F6E2B2" opacity="0.8" />)}
+  </g>
+
+  <!-- lagune Ébrié et reflets -->
+  <rect x="0" y={SOL} width="960" height="140" fill="url(#brvm-eau)" />
+  <g clip-path="url(#brvm-reflet)" opacity="0.3">
+    <g transform={`translate(0 ${SOL * 2}) scale(1 -1)`}>
+      {tours.map(([x, l, h]) => <rect x={x} y={SOL - h} width={l} height={h} fill="#2A4A9E" />)}
+      <rect x="414" y="110" width="132" height={SOL - 110} fill="#D9B672" opacity="0.7" />
+    </g>
+  </g>
+  {[[60, 420, 160], [300, 436, 120], [470, 428, 60], [620, 452, 180], [120, 470, 90], [760, 488, 130], [380, 500, 160]].map(([x, y, l]) => <line x1={x} y1={y} x2={x + l} y2={y} stroke="#9FB2EA" stroke-width="2" stroke-linecap="round" opacity="0.35" />)}
+  <line x1="0" y1={SOL} x2="960" y2={SOL} stroke="#D9B672" stroke-width="2" opacity="0.6" />
+</svg>

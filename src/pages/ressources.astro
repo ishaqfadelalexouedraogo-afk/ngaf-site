@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Illustration from "../components/illustrations/Illustration.astro";
+import ParcoursOrdre from "../components/ParcoursOrdre.astro";
+import { Image } from "astro:assets";
+
+// photos réelles des guides, déposées dans src/assets/guides/
+const photos = import.meta.glob<{ default: ImageMetadata }>("../assets/guides/*.{jpg,jpeg,png,webp}", { eager: true });
+const photoDe = (fichier: string) => photos[`../assets/guides/${fichier}`]?.default;
+import { parOrdre } from "../lib/format";
+
+const guides = await Promise.all(
+  (await getCollection("guides")).sort(parOrdre).map(async (g) => ({ g, Contenu: (await render(g)).Content })),
+);
+const glossaire = (await getCollection("glossaire")).sort(parOrdre);
+---
+<BaseLayout titre="Ressources" description="Guides d'éducation financière : la BRVM en bref, choisir une SGI, repérer une arnaque, lexique de la bourse." actif="ressources.html">
+  <PageHero fil="Ressources" titre="Guides d'éducation financière" intro="Des repères simples pour comprendre l'épargne et la bourse régionale. Des contenus pédagogiques, jamais des recommandations." />
+
+  <section class="section">
+    <div class="container resources">
+      <nav class="toc" aria-label="Sommaire des guides">
+        <h2>Sommaire</h2>
+        {guides.map(({ g }) => <a href={`#${g.id}`}>{g.data.titre}</a>)}
+        <a href="#lexique">Lexique</a>
+      </nav>
+      <div class="guides">
+        {guides.map(({ g, Contenu }) => (
+          <article class="guide prose" id={g.id}>
+            <p class="guide-kicker">Guide {g.data.ordre}</p>
+            <h2>{g.data.titre}</h2>
+            {g.data.photo && photoDe(g.data.photo.fichier) ? (
+              <figure class="guide-figure">
+                <Image class="guide-photo" src={photoDe(g.data.photo.fichier)!} alt={g.data.photo.alt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 800px" format="webp" />
+                <figcaption>{g.data.photo.alt}. Photo : {g.data.photo.credit}.</figcaption>
+              </figure>
+            ) : (
+              <figure class="guide-figure">
+                <Illustration nom={g.data.illustration} />
+                <figcaption>{g.data.legende}</figcaption>
+              </figure>
+            )}
+            {g.data.reperes && (
+              <dl class="reperes">
+                {g.data.reperes.map((r) => <div><dt>{r.valeur}</dt><dd>{r.libelle}</dd></div>)}
+              </dl>
+            )}
+            <Contenu />
+            {g.id === "brvm" && <ParcoursOrdre />}
+          </article>
+        ))}
+
+        <section class="guide" id="lexique" aria-labelledby="lexique-titre">
+          <p class="guide-kicker">Lexique</p>
+          <h2 id="lexique-titre">Les mots de la bourse</h2>
+          <dl class="glossary">
+            {glossaire.slice(0, 6).map(({ data }) => <div><dt>{data.terme}</dt><dd>{data.definition}</dd></div>)}
+          </dl>
+          <p class="guide-suite"><a class="btn btn-outline" href="glossaire.html">Les {glossaire.length} termes du glossaire</a></p>
+        </section>
+        <p class="notice">Ces guides sont fournis à titre pédagogique. Ils ne constituent ni un conseil en investissement, ni une recommandation d'achat ou de vente.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    titre="Aller plus loin"
+    texte="Nos formations reprennent ces notions en détail, avec des exemples concrets de la BRVM."
+    principal={{ href: "formations.html", libelle: "Voir les formations" }}
+  />
+</BaseLayout>

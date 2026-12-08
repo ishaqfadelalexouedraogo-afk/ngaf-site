@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout titre="Page introuvable" description="Cette page n'existe pas." indexer={false}>
+  <section class="page-hero page-hero-tall">
+    <div class="container">
+      <p class="error-code">404</p>
+      <h1>Cette page n'existe pas</h1>
+      <p class="page-lead">Le lien que vous avez suivi est peut-être ancien ou mal saisi.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold btn-lg" href="index.html">Revenir à l'accueil</a>
+        <a class="btn btn-line btn-lg" href="contact.html">Nous contacter</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

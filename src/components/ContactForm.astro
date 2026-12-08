@@ -1,0 +1,50 @@
+---
+import { OBJETS_CONTACT, SITE } from "../config";
+---
+<form
+  id="contact-form"
+  class="form"
+  novalidate
+  data-supabase-url={SITE.supabase.url}
+  data-supabase-cle={SITE.supabase.cle}
+  data-email={SITE.contact.email}
+  data-whatsapp={SITE.contact.whatsapp}
+>
+  <div class="form-row">
+    <label>Nom et prénom<input name="nom" required minlength="2" maxlength="120" autocomplete="name" /></label>
+    <label>Téléphone ou e-mail<input name="contact" required minlength="5" maxlength="160" autocomplete="email" /></label>
+  </div>
+  <label>Objet
+    <select name="objet" id="objet">
+      {OBJETS_CONTACT.map((o) => <option value={o.valeur}>{o.libelle}</option>)}
+    </select>
+  </label>
+  <label>Message<textarea name="message" rows="6" maxlength="4000"></textarea></label>
+  <!-- Piège à robots : ce champ reste invisible et vide pour un visiteur humain -->
+  <div class="form-trap" aria-hidden="true">
+    <label>Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <label class="form-consent">
+    <input type="checkbox" name="consentement" required />
+    <span>J'accepte que ces informations servent uniquement à me répondre. <a href="confidentialite.html">Politique de confidentialité</a></span>
+  </label>
+  <p class="form-error" id="form-error" role="alert" hidden></p>
+  <p class="form-success" id="form-success" role="status" hidden></p>
+  <button class="btn btn-gold btn-lg" type="submit">Envoyer le message</button>
+</form>
+
+<div class="confirmation confirmation-contact" id="contact-confirmation" hidden tabindex="-1" role="status">
+  <span class="confirmation-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+  <h2>Message envoyé</h2>
+  <p>Merci <strong data-champ="nom"></strong>, votre message est bien arrivé chez NextGen Africa Finance.</p>
+  <dl class="confirmation-recap">
+    <div><dt>Objet</dt><dd data-champ="objet"></dd></div>
+    <div><dt>Nous vous répondrons à</dt><dd data-champ="contact"></dd></div>
+  </dl>
+  <p class="confirmation-note">Nous ne vous demanderons jamais de nous verser de l'argent à investir.</p>
+  <button type="button" class="btn btn-outline" data-action="nouveau-message">Envoyer un autre message</button>
+</div>
+
+<script>
+  import "../scripts/contact-form";
+</script>

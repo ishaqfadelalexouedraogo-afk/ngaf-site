@@ -1,0 +1,17 @@
+---
+interface Lien { href: string; libelle: string }
+interface Props { titre: string; texte: string; principal: Lien; secondaire?: Lien | undefined }
+const { titre, texte, principal, secondaire } = Astro.props;
+---
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2 set:html={titre} />
+      <p set:html={texte} />
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-gold btn-lg" href={principal.href}>{principal.libelle}</a>
+      {secondaire && <a class="btn btn-line btn-lg" href={secondaire.href}>{secondaire.libelle}</a>}
+    </div>
+  </div>
+</section>

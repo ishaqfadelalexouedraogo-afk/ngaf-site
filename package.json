@@ -1,0 +1,40 @@
+{
+  "name": "ngaf-site",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site de NextGen Africa Finance",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test": "playwright test",
+    "test:db": "bash supabase/tests/run.sh",
+    "test:assistant": "node --experimental-strip-types --no-warnings --test tests/assistant.test.ts",
+    "test:unitaires": "node --experimental-strip-types --no-warnings --test tests/assistant.test.ts tests/simulation.test.ts tests/marches.test.ts tests/actualites.test.ts",
+    "maj-marches": "node scripts/maj-marches.mjs",
+    "maj-actualites": "node scripts/maj-actualites.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "@supabase/supabase-js": "^2.119.2",
+    "astro": "7.4.13",
+    "gsap": "3.13.0",
+    "lightweight-charts": "5.3.0",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.20.7",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}

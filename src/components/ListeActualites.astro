@@ -1,0 +1,15 @@
+---
+import { quand, type Article } from "../lib/actualites";
+interface Props { articles: Article[]; compacte?: boolean }
+const { articles, compacte = false } = Astro.props;
+---
+<ul class:list={["actus", { "actus-compacte": compacte }]}>
+  {articles.map((a) => (
+    <li class="actu" data-region={a.region} data-source={a.source} data-pays={a.pays.join("|")}>
+      <a href={a.lien} target="_blank" rel="noopener">
+        <span class="actu-meta"><span class="actu-source">{a.source}</span>{a.date && <time datetime={a.date}>{quand(a.date)}</time>}{a.pays.slice(0, 2).map((p) => <span class="actu-pays">{p}</span>)}</span>
+        <span class="actu-titre">{a.titre}</span>
+      </a>
+    </li>
+  ))}
+</ul>

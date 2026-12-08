@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { getCollection } from "astro:content";
+import PoleCard from "../components/PoleCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { SITE } from "../config";
+import { enLettres, parOrdre } from "../lib/format";
+const poles = (await getCollection("poles")).sort(parOrdre);
+---
+<BaseLayout titre="À propos" description="Mission, valeurs, équipes et périmètre d'activité de NextGen Africa Finance : ce que nous faisons, et ce que nous ne faisons pas." actif="a-propos.html">
+<PageHero fil="À propos" titre="Rendre la finance compréhensible et accessible à tous" intro="NextGen Africa Finance forme les épargnants et accompagne les entreprises, en commençant par le Burkina Faso." />
+  
+
+  <section class="section">
+    <div class="container split">
+      <h2>Notre mission</h2>
+      <div class="prose">
+        <p>Beaucoup d'épargnants de la région n'osent pas investir, faute d'explications claires, ou se laissent séduire par des promesses de gains rapides. Beaucoup de PME, de leur côté, peinent à présenter des chiffres qui convainquent une banque ou un investisseur.</p>
+        <p>Notre mission est de rendre la finance et l'investissement compréhensibles et accessibles à tous. Notre ambition&nbsp;: faire de l'épargne des Burkinabè un moteur pour les entreprises de la région.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-mist">
+    <div class="container">
+      <header class="section-head">
+        <h2>Connect. Empower. Transform.</h2>
+        <p>Notre signature résume ce que nous faisons, et dans quel ordre.</p>
+      </header>
+      <div class="pillars">
+        <div><h3>Connect</h3><p>Relier épargnants, entreprises et professionnels de la finance de l'UEMOA, lors de rencontres et de panels. La mise en relation d'investisseurs avec des projets n'ouvrira qu'après l'obtention des agréments.</p></div>
+        <div><h3>Empower</h3><p>Donner à chacun les connaissances pour décider seul, en connaissance de cause&nbsp;: nous expliquons, nous ne décidons jamais à votre place.</p></div>
+        <div><h3>Transform</h3><p>Contribuer à une épargne locale mieux informée, et à des entreprises mieux préparées à se financer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <header class="section-head">
+        <h2>Ce que nous faisons, et ce que nous ne faisons pas</h2>
+        <p>Pour éviter toute confusion, voici précisément le périmètre de nos activités.</p>
+      </header>
+      <div class="dodont">
+        <div class="do">
+          <h3>Nous faisons</h3>
+          <ul>
+            <li>Former à la bourse régionale, à l'épargne et aux outils d'intelligence artificielle</li>
+            <li>Expliquer le fonctionnement de la BRVM, des SGI et des différents placements</li>
+            <li>Aider à comparer les SGI agréées, sans en recommander une</li>
+            <li>Accompagner les PME dans leur gestion financière&nbsp;: business plan, modèle financier, dossier de crédit, tableau de bord</li>
+            <li>Organiser des ateliers en entreprise, des panels et des conférences</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h3>Nous ne faisons pas</h3>
+          <ul>
+            <li>Recommander un titre à acheter ou à vendre</li>
+            <li>Gérer votre argent ou recevoir des fonds</li>
+            <li>Transmettre des ordres de bourse</li>
+            <li>Promettre ou garantir un rendement</li>
+            <li>Mettre en relation investisseurs et projets avant l'obtention des agréments de l'AMF-UMOA</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipe" class="section team">
+    <div class="container">
+      <header class="section-head section-head-center">
+        <h2>Nos équipes</h2>
+        <p>NextGen Africa Finance a été fondée par {enLettres(SITE.associes)} associés, répartis en {enLettres(poles.length)} pôles d'expertise.</p>
+      </header>
+      <div class="team-grid">
+        {poles.map((pole) => <PoleCard pole={pole} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <h2>Transparence</h2>
+      <div class="prose">
+        <p>NextGen Africa Finance est une société en cours de constitution. Ses informations légales (forme juridique, capital, immatriculation) seront publiées dans les <a href="mentions-legales.html">mentions légales</a> dès son immatriculation.</p>
+        <p>Toute activité réglementée, comme la mise en relation d'investisseurs avec des projets, ne sera proposée qu'après l'obtention des agréments requis auprès de l'Autorité des marchés financiers de l'UMOA (AMF-UMOA).</p>
+      </div>
+    </div>
+  </section>
+
+<CtaBand
+  titre="Envie d'en savoir plus&nbsp;?"
+  texte="Une question sur nos formations, nos services ou un partenariat&nbsp;: écrivez-nous."
+  principal={{ href: "contact.html", libelle: "Nous contacter" }}
+/>
+</BaseLayout>

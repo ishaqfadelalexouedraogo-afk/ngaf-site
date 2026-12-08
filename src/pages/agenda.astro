@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { getCollection } from "astro:content";
+import EventCard from "../components/EventCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+const formations = (await getCollection("evenements")).filter((e) => e.data.type === "formation").sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+---
+<BaseLayout titre="Agenda" description="Les prochaines formations, ateliers et rencontres de NextGen Africa Finance." actif="agenda.html">
+<PageHero fil="Agenda" titre="Nos prochains rendez-vous" intro="Sessions de formation, ateliers et rencontres&nbsp;: retrouvez ici toutes nos dates." />
+  
+
+  <section class="section">
+    <div class="container agenda-grid">
+      <header class="section-head">
+        <h2>Formations</h2>
+        <p>Les inscriptions ouvrent quelques semaines avant chaque session.</p>
+      </header>
+      <div class="events">
+        {formations.length ? formations.map((e) => <EventCard evenement={e} />) : <p>Les prochaines dates seront annoncées ici.</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-mist">
+    <div class="container agenda-grid">
+      <header class="section-head">
+        <h2>Panels et conférences</h2>
+      </header>
+      <div class="prose">
+        <p>Le programme de nos rencontres sera publié sur cette page.</p>
+        <p>Vous souhaitez accueillir, animer ou sponsoriser un panel sur l'investissement au Burkina Faso et dans l'UEMOA&nbsp;? <a href="contact.html?objet=partenariat">Proposez-nous un partenariat</a>.</p>
+      </div>
+    </div>
+  </section>
+
+<CtaBand
+  titre="Ne manquez aucune session"
+  texte="Laissez-nous vos coordonnées, nous vous prévenons dès l'ouverture des inscriptions."
+  principal={{ href: "contact.html?objet=formation", libelle: "Être prévenu de la prochaine formation" }}
+/>
+</BaseLayout>

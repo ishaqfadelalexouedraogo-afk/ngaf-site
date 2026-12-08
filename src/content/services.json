@@ -1,0 +1,56 @@
+[
+  {
+    "id": "formations-bourse",
+    "ordre": 1,
+    "icone": "formation",
+    "titre": "Formations à la bourse",
+    "description": "Trois niveaux : découverte, intermédiaire et avancé. Comprendre la BRVM, les actions, les obligations et les fonds, lire un rapport annuel, construire un plan d'épargne.",
+    "lien": "formations.html#niveaux",
+    "bientot": false
+  },
+  {
+    "id": "ia-finance",
+    "ordre": 2,
+    "icone": "ia",
+    "titre": "IA et finance",
+    "description": "Utiliser l'intelligence artificielle pour analyser une société, bâtir un budget ou un business plan, et repérer les arnaques. Une méthode, jamais une recommandation d'achat.",
+    "lien": "formations.html#ia-finance",
+    "bientot": false
+  },
+  {
+    "id": "conseil-pme",
+    "ordre": 3,
+    "icone": "graphique",
+    "titre": "Conseil aux PME",
+    "description": "Business plan, modèle financier, dossier de crédit bancaire, tableau de bord : nous aidons les entreprises à présenter des chiffres solides.",
+    "lien": "entreprises.html#conseil",
+    "bientot": false
+  },
+  {
+    "id": "ateliers",
+    "ordre": 4,
+    "icone": "groupe",
+    "titre": "Ateliers en entreprise",
+    "description": "Des ateliers d'éducation financière pour vos salariés, sur site, adaptés à leur situation : épargne, retraite, placements.",
+    "lien": "entreprises.html#ateliers",
+    "bientot": false
+  },
+  {
+    "id": "panels",
+    "ordre": 5,
+    "icone": "dialogue",
+    "titre": "Panels et conférences",
+    "description": "Des rencontres avec des professionnels de la finance pour débattre de l'investissement au Burkina et dans l'UEMOA. Ouvertes aux partenaires et sponsors.",
+    "lien": "entreprises.html#panels",
+    "bientot": false
+  },
+  {
+    "id": "mise-en-relation",
+    "ordre": 6,
+    "icone": "reseau",
+    "titre": "Mise en relation",
+    "description": "Rapprocher investisseurs et porteurs de projets, avec un suivi après l'investissement. Ce service ouvrira après l'obtention des agréments nécessaires.",
+    "lien": "entreprises.html#mise-en-relation",
+    "bientot": true
+  }
+]

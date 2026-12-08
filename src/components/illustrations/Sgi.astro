@@ -1,0 +1,64 @@
+---
+// Illustration originale : ouvrir un compte-titres auprès d'une SGI, avec les points à vérifier.
+interface Props { titre?: boolean }
+const { titre = true } = Astro.props;
+const points = ["Agrément AMF-UMOA", "Frais écrits", "Relevés réguliers", "Interlocuteur dédié"];
+---
+<svg viewBox="0 0 960 540" role="img" aria-labelledby={titre ? "illu-sgi-titre" : undefined} aria-hidden={titre ? undefined : "true"} preserveAspectRatio="xMidYMid slice" class="illustration">
+  {titre && <title id="illu-sgi-titre">Illustration : un compte-titres avec les quatre points à vérifier avant de choisir une SGI, un bouclier « agréé » et une loupe sur la liste officielle</title>}
+  <defs>
+    <linearGradient id="sgi-fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F6FB" /><stop offset="1" stop-color="#E3E8F3" />
+    </linearGradient>
+    <linearGradient id="sgi-bouclier" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16307A" /><stop offset="1" stop-color="#030D27" />
+    </linearGradient>
+    <linearGradient id="sgi-or" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6E2B2" /><stop offset="1" stop-color="#B89050" />
+    </linearGradient>
+    <filter id="sgi-ombre" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#030D27" flood-opacity="0.16" />
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#sgi-fond)" />
+  <circle cx="780" cy="120" r="190" fill="none" stroke="#B89050" stroke-opacity="0.25" stroke-width="2" />
+  <circle cx="780" cy="120" r="120" fill="none" stroke="#B89050" stroke-opacity="0.18" stroke-width="2" />
+
+  <!-- liste officielle, en arrière-plan -->
+  <g filter="url(#sgi-ombre)" transform="rotate(-6 640 300)">
+    <rect x="560" y="150" width="250" height="300" rx="14" fill="#fff" />
+    <text x="585" y="192" font-family="Sora, system-ui, sans-serif" font-size="17" font-weight="600" fill="#030D27">Intervenants agréés</text>
+    {[0, 1, 2, 3, 4, 5, 6].map((i) => <><rect x="585" y={218 + i * 30} width="14" height="14" rx="3" fill="#D9B672" opacity="0.8" /><rect x="610" y={221 + i * 30} width={150 - (i % 3) * 30} height="8" rx="4" fill="#C9D0DE" /></>)}
+  </g>
+  <!-- loupe -->
+  <g transform="translate(720 330)">
+    <circle r="62" fill="#fff" fill-opacity="0.35" stroke="#030D27" stroke-width="12" />
+    <circle r="62" fill="none" stroke="url(#sgi-or)" stroke-width="4" />
+    <line x1="46" y1="46" x2="104" y2="104" stroke="#030D27" stroke-width="20" stroke-linecap="round" />
+    <rect x="-34" y="-10" width="70" height="10" rx="5" fill="#B89050" />
+    <rect x="-34" y="10" width="48" height="10" rx="5" fill="#C9D0DE" />
+  </g>
+
+  <!-- compte-titres -->
+  <g filter="url(#sgi-ombre)">
+    <rect x="110" y="70" width="430" height="400" rx="18" fill="#fff" />
+    <rect x="110" y="70" width="430" height="92" rx="18" fill="#030D27" />
+    <rect x="110" y="130" width="430" height="32" fill="#030D27" />
+    <text x="146" y="114" font-family="Sora, system-ui, sans-serif" font-size="26" font-weight="600" fill="#fff">Compte-titres</text>
+    <text x="146" y="142" font-family="Sora, system-ui, sans-serif" font-size="15" fill="#D9B672">Avant d'ouvrir : à vérifier</text>
+    {points.map((p, i) => (
+      <g transform={`translate(146 ${202 + i * 64})`}>
+        <circle cx="18" cy="0" r="18" fill="url(#sgi-or)" />
+        <path d="M9 0 l6 6 l12 -13" fill="none" stroke="#030D27" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="52" y="7" font-family="Sora, system-ui, sans-serif" font-size="21" fill="#030D27">{p}</text>
+        <line x1="52" y1="30" x2="358" y2="30" stroke="#E3E8F3" stroke-width="2" />
+      </g>
+    ))}
+  </g>
+
+  <!-- bouclier « agréé » -->
+  <g transform="translate(500 360)" filter="url(#sgi-ombre)">
+    <path d="M0 -70 L60 -48 L60 6 C60 48 30 72 0 86 C-30 72 -60 48 -60 6 L-60 -48 Z" fill="url(#sgi-bouclier)" stroke="url(#sgi-or)" stroke-width="4" />
+    <path d="M-24 6 l16 16 l34 -38" fill="none" stroke="#F6E2B2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

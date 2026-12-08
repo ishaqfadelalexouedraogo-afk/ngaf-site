@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import ListeActualites from "../components/ListeActualites.astro";
+import { ACTUALITES, quand } from "../lib/actualites";
+
+const articles = ACTUALITES.articles;
+const pays = [...new Set(articles.flatMap((a) => a.pays))].sort();
+const sources = [...new Set(articles.map((a) => a.source))];
+---
+<BaseLayout titre="Actualité économique de l'UEMOA" description="Les derniers titres de l'actualité économique et financière de l'UEMOA et de l'Afrique : BRVM, BCEAO, banques, entreprises, Burkina Faso, Côte d'Ivoire, Sénégal…" actif="actualites.html">
+  <PageHero fil="Actualités" titre="L'actualité économique de la sous-région" intro="Les derniers titres des médias et institutions économiques de l'UEMOA, rassemblés en un seul endroit. Chaque article se lit chez son éditeur." />
+
+  <section class="section">
+    <div class="container actus-page" data-actus>
+      <p class="marches-seance"><span class="marches-pastille" aria-hidden="true"></span>Mise à jour {quand(ACTUALITES.miseAJour)} (heure de Ouagadougou) · rafraîchie automatiquement plusieurs fois par jour</p>
+      <div class="actus-filtres">
+        <div class="analyses-filtres" role="group" aria-label="Zone">
+          <button type="button" data-zone="UEMOA" aria-pressed="true">UEMOA</button>
+          <button type="button" data-zone="" aria-pressed="false">Toute l'Afrique</button>
+        </div>
+        <label><span class="sr-only">Pays</span><select data-filtre-pays><option value="">Tous les pays</option>{pays.map((p) => <option>{p}</option>)}</select></label>
+        <label><span class="sr-only">Source</span><select data-filtre-source><option value="">Toutes les sources</option>{sources.map((p) => <option>{p}</option>)}</select></label>
+      </div>
+      <ListeActualites articles={articles} />
+      <p class="glossaire-vide" hidden data-actus-vide role="status">Aucun titre ne correspond à ces filtres pour le moment.</p>
+      <p class="notice">Titres et liens publiés par leurs éditeurs ({ACTUALITES.sources.map((s, i) => <>{i > 0 && ", "}<a href={s.site} rel="noopener" target="_blank">{s.nom}</a></>)}). NextGen Africa Finance n'en est pas l'auteur et n'en reprend pas le contenu&nbsp;: chaque article se lit sur le site de son éditeur.</p>
+    </div>
+  </section>
+
+  <CtaBand
+    titre="Suivre les marchés"
+    texte="Les indices et les 48 sociétés cotées à la BRVM, d'après les bulletins officiels."
+    principal={{ href: "marches.html", libelle: "Ouvrir le tableau de bord" }}
+    secondaire={{ href: "analyses.html", libelle: "Nos analyses" }}
+  />
+</BaseLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const racine = document.querySelector<HTMLElement>("[data-actus]");
+    if (!racine) return;
+    let zone = "UEMOA";
+    const pays = racine.querySelector<HTMLSelectElement>("[data-filtre-pays]")!;
+    const source = racine.querySelector<HTMLSelectElement>("[data-filtre-source]")!;
+    const vide = racine.querySelector<HTMLElement>("[data-actus-vide]")!;
+    const filtrer = () => {
+      let n = 0;
+      racine.querySelectorAll<HTMLElement>(".actu").forEach((a) => {
+        const ok = (!zone || a.dataset.region === zone) && (!pays.value || a.dataset.pays!.split("|").includes(pays.value)) && (!source.value || a.dataset.source === source.value);
+        a.hidden = !ok; if (ok) n++;
+      });
+      vide.hidden = n > 0;
+    };
+    racine.querySelectorAll<HTMLButtonElement>("[data-zone]").forEach((b) => b.addEventListener("click", () => {
+      zone = b.dataset.zone!;
+      racine.querySelectorAll("[data-zone]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      filtrer();
+    }));
+    pays.addEventListener("input", filtrer); source.addEventListener("input", filtrer);
+    filtrer();
+  });
+</script>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { getCollection } from "astro:content";
+import CourseCard from "../components/CourseCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { parOrdre } from "../lib/format";
+const formations = (await getCollection("formations")).sort(parOrdre);
+const bourse = formations.filter((f) => f.data.categorie === "bourse");
+const ia = formations.filter((f) => f.data.categorie === "ia");
+const evenements = (await getCollection("evenements")).filter((e) => e.data.type === "formation").sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+const premier = evenements[0];
+const premiereSession = premier ? new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" }).format(premier.data.date) : "2027";
+---
+<BaseLayout titre="Formations" description="Formations à la bourse régionale (BRVM) en trois niveaux, et formation IA et finance. Programmes, objectifs et formats." actif="formations.html">
+<PageHero fil="Formations" titre="Comprendre la bourse et l'épargne, pas à pas" intro="Trois niveaux progressifs pour maîtriser la bourse régionale, et une formation dédiée à l'intelligence artificielle appliquée à la finance." />
+  
+
+  <section class="section">
+    <div class="container">
+      <p class="notice notice-info">Les dates, lieux et tarifs de chaque session sont annoncés à l'ouverture des inscriptions. La première session, <strong>gratuite</strong>, aura lieu en {premiereSession} à l'université. <a href="contact.html?objet=formation">Être prévenu</a></p>
+
+      <header class="section-head" id="niveaux">
+        <h2>Trois niveaux pour progresser</h2>
+        <p>Chaque niveau s'appuie sur le précédent. Vous pouvez commencer au niveau qui vous correspond.</p>
+      </header>
+      <div class="courses">
+        {bourse.map((f) => <CourseCard formation={f} />)}
+      </div>
+
+      <header class="section-head section-gap" id="ia-finance">
+        <h2>IA et finance</h2>
+        <p>Une formation à part, accessible à tous les niveaux.</p>
+      </header>
+      <div class="courses">
+        {ia.map((f) => <CourseCard formation={f} />)}
+      </div>
+      <p class="notice">Formation pédagogique&nbsp;: aucune recommandation d'achat ou de vente de titres n'est donnée.</p>
+    </div>
+  </section>
+
+  <section class="section section-mist">
+    <div class="container">
+      <header class="section-head">
+        <h2>Trois façons de vous former</h2>
+      </header>
+      <div class="pillars">
+        <div><h3>En groupe</h3><p>Des sessions en salle, en petits groupes, pour apprendre et échanger avec d'autres épargnants.</p></div>
+        <div><h3>En entreprise</h3><p>Des ateliers pour vos salariés, sur site, adaptés à leur situation. <a href="entreprises.html#ateliers">Voir les ateliers</a></p></div>
+        <div><h3>En individuel</h3><p>Des séances de formation individuelles, sur demande, pour approfondir un sujet à votre rythme.</p></div>
+      </div>
+    </div>
+  </section>
+
+<CtaBand
+  titre="Être prévenu de la prochaine session"
+  texte="Indiquez-nous la formation qui vous intéresse&nbsp;: nous vous écrivons dès l'ouverture des inscriptions."
+  principal={{ href: "contact.html?objet=formation", libelle: "Être prévenu de la prochaine formation" }}
+  secondaire={{ href: "faq.html", libelle: "Questions fréquentes" }}
+/>
+</BaseLayout>

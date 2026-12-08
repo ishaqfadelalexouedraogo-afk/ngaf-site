@@ -1,0 +1,77 @@
+---
+// Courbe d'une série dans le temps, avec repère vertical et info-bulle au survol (une seule série).
+interface Point { date: string; valeur: number; libelle: string; valeurTexte: string }
+interface Props { points: Point[]; titre: string; unite?: string }
+const { points, titre } = Astro.props;
+const L = 720, H = 260, G = 56, D = 16, Hh = 18, B = 30;
+const vals = points.map((p) => p.valeur);
+const brutMin = Math.min(...vals), brutMax = Math.max(...vals);
+const pas = (() => { const e = (brutMax - brutMin) / 4 || 1; const p10 = 10 ** Math.floor(Math.log10(e)); return [1, 2, 5, 10].map((k) => k * p10).find((k) => k >= e)!; })();
+const min = Math.floor(brutMin / pas) * pas, max = Math.ceil(brutMax / pas) * pas;
+const graduations: number[] = []; for (let v = min; v <= max + 1e-9; v += pas) graduations.push(v);
+const x = (i: number) => G + (i * (L - G - D)) / Math.max(1, points.length - 1);
+const y = (v: number) => Hh + ((max - v) * (H - Hh - B)) / (max - min || 1);
+const trace = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p.valeur).toFixed(1)}`).join(" ");
+const aire = `${trace} L${x(points.length - 1).toFixed(1)} ${H - B} L${G} ${H - B} Z`;
+const nf = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+const etiquettes = [0, Math.floor((points.length - 1) / 2), points.length - 1].filter((v, i, a) => a.indexOf(v) === i);
+const dernier = points.at(-1)!;
+---
+<figure class="graphique" data-graphique>
+  <figcaption class="sr-only">{titre}</figcaption>
+  <div class="graphique-zone">
+    <svg viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`${titre}. Dernière valeur : ${dernier.valeurTexte} le ${dernier.libelle}.`}>
+      {graduations.map((v) => <g class="graphique-grille"><line x1={G} x2={L - D} y1={y(v)} y2={y(v)} /><text x={G - 10} y={y(v) + 4}>{nf.format(v)}</text></g>)}
+      {etiquettes.map((i) => <text class="graphique-date" x={x(i)} y={H - 8} text-anchor={i === 0 ? "start" : i === points.length - 1 ? "end" : "middle"}>{points[i]!.libelle}</text>)}
+      <path class="graphique-aire" d={aire} />
+      <path class="graphique-ligne" d={trace} />
+      <circle class="graphique-fin" cx={x(points.length - 1)} cy={y(dernier.valeur)} r="5" />
+      <g class="graphique-repere" visibility="hidden"><line y1={Hh} y2={H - B} /><circle r="5" /></g>
+      <rect class="graphique-capteur" x={G} y={Hh} width={L - G - D} height={H - Hh - B} tabindex="0" role="group" aria-label="Explorer les valeurs du graphique avec les flèches gauche et droite"
+        data-points={JSON.stringify(points.map((p, i) => ({ x: x(i), y: y(p.valeur), d: p.libelle, v: p.valeurTexte })))} data-largeur={L} />
+    </svg>
+    <div class="graphique-bulle" role="status" hidden><strong></strong><span></span></div>
+  </div>
+</figure>
+
+<script>
+  // Repère vertical qui suit la souris (ou les flèches du clavier) et info-bulle de la séance la plus proche
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLElement>("[data-graphique]").forEach((fig) => {
+      const capteur = fig.querySelector<SVGRectElement>(".graphique-capteur")!;
+      const svg = capteur.ownerSVGElement!;
+      const repere = fig.querySelector<SVGGElement>(".graphique-repere")!;
+      const bulle = fig.querySelector<HTMLElement>(".graphique-bulle")!;
+      const pts = JSON.parse(capteur.dataset.points ?? "[]") as Array<{ x: number; y: number; d: string; v: string }>;
+      const largeur = Number(capteur.dataset.largeur);
+      let courant = pts.length - 1;
+      const montrer = (i: number) => {
+        const p = pts[i]; if (!p) return;
+        courant = i;
+        repere.setAttribute("visibility", "visible");
+        repere.querySelector("line")!.setAttribute("x1", String(p.x)); repere.querySelector("line")!.setAttribute("x2", String(p.x));
+        repere.querySelector("circle")!.setAttribute("cx", String(p.x)); repere.querySelector("circle")!.setAttribute("cy", String(p.y));
+        bulle.querySelector("strong")!.textContent = p.v;
+        bulle.querySelector("span")!.textContent = p.d;
+        bulle.hidden = false;
+        const echelle = svg.getBoundingClientRect().width / largeur;
+        bulle.style.left = `${Math.min(Math.max(p.x * echelle, 60), svg.getBoundingClientRect().width - 60)}px`;
+        bulle.style.top = `${p.y * echelle}px`;
+      };
+      const cacher = () => { repere.setAttribute("visibility", "hidden"); bulle.hidden = true; };
+      capteur.addEventListener("pointermove", (e) => {
+        const r = svg.getBoundingClientRect();
+        const xv = ((e.clientX - r.left) / r.width) * largeur;
+        let meilleur = 0; pts.forEach((p, i) => { if (Math.abs(p.x - xv) < Math.abs(pts[meilleur]!.x - xv)) meilleur = i; });
+        montrer(meilleur);
+      });
+      capteur.addEventListener("pointerleave", cacher);
+      capteur.addEventListener("focus", () => montrer(courant));
+      capteur.addEventListener("blur", cacher);
+      capteur.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); montrer(Math.max(0, courant - 1)); }
+        if (e.key === "ArrowRight") { e.preventDefault(); montrer(Math.min(pts.length - 1, courant + 1)); }
+      });
+    });
+  });
+</script>

@@ -1,0 +1,201 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Terminal from "../components/Terminal.astro";
+import ListeActualites from "../components/ListeActualites.astro";
+import { ACTUALITES, quand } from "../lib/actualites";
+import CtaBand from "../components/CtaBand.astro";
+import { MARCHES, dateCourte, dateLongue, milliards, points, pourcent } from "../lib/marches";
+
+const seance = MARCHES.derniereSeance;
+const hist = MARCHES.historique;
+const indiceSerie = (symbole: string, nom: string, cle: "composite" | "brvm30" | "prestige" | "principal") => ({
+  symbole, nom, unite: "pts", points: hist.flatMap((h) => (h[cle] == null ? [] : [{ time: h.date, value: h[cle]! }])),
+});
+const series = [
+  indiceSerie("BRVMC", "BRVM Composite", "composite"), indiceSerie("BRVM30", "BRVM 30", "brvm30"),
+  indiceSerie("BRVMPR", "BRVM Prestige", "prestige"), indiceSerie("BRVMPA", "BRVM Principal", "principal"),
+].filter((s) => s.points.length >= 2);
+const cote = seance.cote;
+const nf0 = new Intl.NumberFormat("fr-FR");
+const nf2 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const paysListe = [...new Set(cote.map((s) => s.pays).filter(Boolean))].sort() as string[];
+const secteursListe = [...new Set(cote.map((s) => s.secteur).filter(Boolean))].sort() as string[];
+const hausses = cote.filter((s) => s.variationJour > 0).length, baisses = cote.filter((s) => s.variationJour < 0).length;
+const actusUemoa = ACTUALITES.articles.filter((a) => a.region === "UEMOA").slice(0, 6);
+const sens = (v: number) => (v > 0 ? "hausse" : v < 0 ? "baisse" : "stable");
+const fleche = (v: number) => (v > 0 ? "▲" : v < 0 ? "▼" : "■");
+const sectoriels = [...seance.sectoriels].sort((a, b) => b.variationAnnuelle - a.variationAnnuelle);
+const amplitude = Math.max(...sectoriels.map((s) => Math.abs(s.variationAnnuelle)), 1);
+const EXPLICATIONS: Record<string, string> = {
+  "BRVM Composite": "Toutes les sociétés cotées",
+  "BRVM 30": "Les 30 sociétés les plus échangées",
+  "BRVM Prestige": "Le compartiment des plus grandes sociétés",
+  "BRVM Principal": "Le compartiment principal",
+};
+---
+<BaseLayout titre="Marchés de la BRVM" description="Tableau de bord des principaux indices de la BRVM : BRVM Composite, BRVM 30, BRVM Prestige, indices sectoriels et capitalisation, d'après le Bulletin officiel de la cote." actif="marches.html">
+  <PageHero fil="Marchés" titre="Les marchés de la BRVM" intro="Les principaux indices de la bourse régionale, mis à jour chaque jour de séance d'après le Bulletin officiel de la cote." />
+
+  <section class="section marches">
+    <div class="container">
+      <p class="marches-seance">
+        <span class="marches-pastille" aria-hidden="true"></span>
+        Séance du <strong>{dateLongue(seance.date)}</strong> · Bulletin officiel de la cote n°&nbsp;{seance.numero} ·
+        <a href={seance.url} rel="noopener" target="_blank">Consulter le bulletin (PDF, BRVM)</a>
+      </p>
+
+      <Terminal series={series} initial="BRVMC" cote={cote} coursUrl="donnees-cours.json" titre="Graphique des indices et des sociétés cotées à la BRVM" />
+      {cote.length > 0 && <p class="marches-note marches-sous-terminal">{cote.length} sociétés cotées · <span class="variation-hausse">{hausses} en hausse</span> · <span class="variation-baisse">{baisses} en baisse</span> · {cote.length - hausses - baisses} stables ou suspendues · historique depuis le {dateCourte(hist[0]!.date)} {hist[0]!.date.slice(0, 4)}</p>}
+
+      <div class="indices">
+        {seance.indices.map((i) => (
+          <article class="indice">
+            <h2>{i.nom}</h2>
+            <p class="indice-aide">{EXPLICATIONS[i.nom]}</p>
+            <p class="indice-valeur">{points(i.valeur)}<span> points</span></p>
+            <dl class="indice-variations">
+              <div class={`variation variation-${sens(i.variationJour)}`}><dt>Jour</dt><dd><span aria-hidden="true">{fleche(i.variationJour)}</span> {pourcent(i.variationJour)}</dd></div>
+              <div class={`variation variation-${sens(i.variationAnnuelle)}`}><dt>Sur l'année</dt><dd><span aria-hidden="true">{fleche(i.variationAnnuelle)}</span> {pourcent(i.variationAnnuelle)}</dd></div>
+            </dl>
+          </article>
+        ))}
+      </div>
+
+      {cote.length > 0 && (
+      <section class="marches-bloc cote" id="cote" aria-labelledby="titre-cote" data-cote>
+        <div class="cote-tete">
+          <h2 id="titre-cote">La cote complète</h2>
+          <p class="marches-note">Les {cote.length} sociétés cotées à la BRVM, séance du {dateCourte(seance.date)}. Cliquez sur un symbole pour la fiche de la société, ou sur <span aria-hidden="true">📈</span><span class="sr-only">l'icône graphique</span> pour son graphique.</p>
+        </div>
+        <div class="cote-filtres">
+          <label><span class="sr-only">Rechercher une société</span><input type="search" placeholder="Rechercher : Sonatel, banque, BOA…" data-cote-recherche autocomplete="off" /></label>
+          <label><span class="sr-only">Pays</span><select data-cote-pays><option value="">Tous les pays</option>{paysListe.map((p) => <option>{p}</option>)}</select></label>
+          <label><span class="sr-only">Secteur</span><select data-cote-secteur><option value="">Tous les secteurs</option>{secteursListe.map((p) => <option>{p}</option>)}</select></label>
+        </div>
+        <div class="cote-defile">
+          <table class="cote-table">
+            <thead><tr>
+              <th scope="col"><button type="button" data-tri="symbole">Société</button></th>
+              <th scope="col" class="cote-masque"><button type="button" data-tri="pays">Pays</button></th>
+              <th scope="col" class="num"><button type="button" data-tri="cours">Cours</button></th>
+              <th scope="col" class="num"><button type="button" data-tri="jour">Jour</button></th>
+              <th scope="col" class="num"><button type="button" data-tri="an">Sur l'année</button></th>
+              <th scope="col" class="num cote-masque"><button type="button" data-tri="volume">Volume</button></th>
+              <th scope="col" class="num cote-masque"><button type="button" data-tri="rdt">Rdt net</button></th>
+              <th scope="col" class="num cote-masque"><button type="button" data-tri="per">PER</button></th>
+              <th scope="col"><span class="sr-only">Graphique</span></th>
+            </tr></thead>
+            <tbody>
+              {cote.map((s) => (
+                <tr data-symbole={s.symbole} data-nom={s.nom} data-pays={s.pays ?? ""} data-secteur={s.secteur ?? ""}
+                    data-cours={s.cours} data-jour={s.variationJour} data-an={s.variationAnnuelle ?? ""} data-volume={s.volume} data-rdt={s.rendement ?? ""} data-per={s.per ?? ""}>
+                  <th scope="row"><a href={`societe-${s.symbole.toLowerCase()}.html`}><span class="cote-sym">{s.symbole}</span><span class="cote-nom">{s.nom}</span></a>{s.suspendu && <span class="badge">Suspendue</span>}</th>
+                  <td class="cote-masque">{s.pays}</td>
+                  <td class="num">{nf0.format(s.cours)}</td>
+                  <td class={`num variation-${sens(s.variationJour)}`}>{pourcent(s.variationJour)}</td>
+                  <td class={`num variation-${sens(s.variationAnnuelle ?? 0)}`}>{s.variationAnnuelle == null ? "–" : pourcent(s.variationAnnuelle)}</td>
+                  <td class="num cote-masque">{nf0.format(s.volume)}</td>
+                  <td class="num cote-masque">{s.rendement == null ? "–" : `${nf2.format(s.rendement)} %`}</td>
+                  <td class="num cote-masque">{s.per == null ? "–" : nf2.format(s.per)}</td>
+                  <td><button type="button" class="cote-voir" data-voir={s.symbole} title={`Afficher ${s.nom} dans le graphique`}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 7 9l4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only">Graphique de {s.nom}</span></button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="marches-note">Cours en FCFA. Rdt net : dernier dividende net rapporté au cours. PER : cours divisé par le bénéfice par action. Source : Bulletin officiel de la cote de la BRVM.</p>
+      </section>
+      )}
+
+      <div class="marches-grille">
+        <section class="marches-bloc" aria-labelledby="titre-cap">
+          <h2 id="titre-cap">Capitalisation</h2>
+          {seance.capitalisation && (
+            <dl class="capitalisation">
+              <div><dt>Marché des actions</dt><dd>{milliards(seance.capitalisation.actions)}</dd></div>
+              <div><dt>Marché des obligations</dt><dd>{milliards(seance.capitalisation.obligations)}</dd></div>
+            </dl>
+          )}
+          <p class="marches-note">La capitalisation est la valeur totale, au cours du jour, des titres cotés.</p>
+        </section>
+        <section class="marches-bloc" aria-labelledby="titre-actus">
+          <h2 id="titre-actus">Actualité économique de l'UEMOA</h2>
+          <ListeActualites articles={actusUemoa} compacte />
+          <p class="marches-note"><a class="text-link" href="actualites.html">Toute l'actualité</a> · mise à jour {quand(ACTUALITES.miseAJour)}</p>
+        </section>
+      </div>
+
+      <section class="marches-bloc" aria-labelledby="titre-secteurs">
+        <h2 id="titre-secteurs">Indices sectoriels, variation depuis le 1<sup>er</sup> janvier</h2>
+        <table class="secteurs">
+          <thead><tr><th scope="col">Secteur</th><th scope="col">Valeur</th><th scope="col">Jour</th><th scope="col" class="secteurs-barre-titre">Depuis le 1<sup>er</sup> janvier</th></tr></thead>
+          <tbody>
+            {sectoriels.map((s) => (
+              <tr>
+                <th scope="row">{s.nom}</th>
+                <td>{points(s.valeur)}</td>
+                <td class={`variation-${sens(s.variationJour)}`}>{pourcent(s.variationJour)}</td>
+                <td>
+                  <span class="secteurs-barre">
+                    <span class={`secteurs-remplissage secteurs-${sens(s.variationAnnuelle)}`} style={`--part:${(Math.abs(s.variationAnnuelle) / amplitude).toFixed(3)}`}></span>
+                  </span>
+                  <span class={`secteurs-valeur variation-${sens(s.variationAnnuelle)}`}><span aria-hidden="true">{fleche(s.variationAnnuelle)}</span> {pourcent(s.variationAnnuelle)}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <p class="notice">Données publiées par la BRVM dans son Bulletin officiel de la cote, reproduites à titre d'information et de pédagogie. Elles ne constituent ni un conseil en investissement, ni une recommandation d'achat ou de vente. Les performances passées ne préjugent pas des performances futures.</p>
+    </div>
+  </section>
+
+  <CtaBand
+    titre="Comprendre ces chiffres"
+    texte="Indice, capitalisation, variation annuelle&nbsp;: nos formations et notre glossaire expliquent chaque notion, sans jargon."
+    principal={{ href: "formations.html", libelle: "Voir les formations" }}
+    secondaire={{ href: "glossaire.html", libelle: "Ouvrir le glossaire" }}
+  />
+</BaseLayout>
+
+<script>
+  // Cote : recherche, filtres et tri des colonnes
+  document.addEventListener("astro:page-load", () => {
+    const bloc = document.querySelector<HTMLElement>("[data-cote]");
+    if (!bloc) return;
+    const corps = bloc.querySelector("tbody")!;
+    const lignes = [...corps.querySelectorAll<HTMLTableRowElement>("tr")];
+    const recherche = bloc.querySelector<HTMLInputElement>("[data-cote-recherche]")!;
+    const pays = bloc.querySelector<HTMLSelectElement>("[data-cote-pays]")!;
+    const secteur = bloc.querySelector<HTMLSelectElement>("[data-cote-secteur]")!;
+    const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const filtrer = () => {
+      const q = norm(recherche.value.trim());
+      for (const l of lignes) {
+        const d = l.dataset;
+        l.hidden = !(
+          (!q || norm(`${d.symbole} ${d.nom} ${d.secteur} ${d.pays}`).includes(q)) &&
+          (!pays.value || d.pays === pays.value) && (!secteur.value || d.secteur === secteur.value)
+        );
+      }
+    };
+    [recherche, pays, secteur].forEach((c) => c.addEventListener("input", filtrer));
+    let cle = "", sensTri = 1;
+    bloc.querySelectorAll<HTMLButtonElement>("[data-tri]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.tri!;
+      sensTri = cle === k ? -sensTri : (k === "symbole" || k === "pays" ? 1 : -1);
+      cle = k;
+      bloc.querySelectorAll("th[aria-sort]").forEach((th) => th.removeAttribute("aria-sort"));
+      b.closest("th")!.setAttribute("aria-sort", sensTri > 0 ? "ascending" : "descending");
+      const val = (l: HTMLTableRowElement) => (k === "symbole" ? l.dataset.nom! : k === "pays" ? l.dataset.pays! : l.dataset[k] === "" ? null : Number(l.dataset[k]));
+      lignes.sort((a, z) => {
+        const x = val(a), y = val(z);
+        if (x === null) return 1; if (y === null) return -1;
+        return (typeof x === "string" ? x.localeCompare(y as string, "fr") : x - (y as number)) * sensTri;
+      });
+      corps.append(...lignes);
+    }));
+  });
+</script>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { SITE } from "../config";
+const actif = Boolean(SITE.supabase.url && SITE.supabase.cle);
+---
+<BaseLayout titre="Connexion" description="Connectez-vous à votre espace NextGen Africa Finance pour poser vos questions sur nos formations." actif="connexion.html" indexer={false}>
+  <PageHero fil="Connexion" titre="Votre espace membre" intro="Connectez-vous pour poser vos questions sur nos formations et retrouver nos réponses." />
+  <section class="section">
+    <div class="container compte">
+      <div class="compte-carte" id="connexion" data-actif={actif ? "1" : undefined}>
+        <div data-etat="formulaire" hidden={!actif}>
+          <h2>Se connecter</h2>
+          <p class="compte-intro">Indiquez votre adresse e-mail : nous vous envoyons un lien de connexion. Pas de mot de passe à retenir. Si vous n'avez pas encore de compte, il est créé automatiquement.</p>
+          <form class="form" id="form-connexion" novalidate>
+            <label>Adresse e-mail<input type="email" name="email" required autocomplete="email" inputmode="email" /></label>
+            <label class="form-consent">
+              <input type="checkbox" name="consentement" required />
+              <span>J'accepte que mon adresse serve à me connecter et à répondre à mes questions. <a href="confidentialite.html">Politique de confidentialité</a></span>
+            </label>
+            <p class="form-error" role="alert" hidden></p>
+            <button class="btn btn-gold btn-lg" type="submit">Recevoir mon lien de connexion</button>
+          </form>
+        </div>
+        <div class="confirmation" data-etat="envoye" hidden tabindex="-1">
+          <span class="confirmation-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg></span>
+          <h2>Vérifiez votre boîte e-mail</h2>
+          <p>Un lien de connexion vient d'être envoyé à <strong data-champ="email"></strong>. Cliquez dessus depuis cet appareil pour accéder à votre espace.</p>
+          <p class="confirmation-note">Rien reçu après quelques minutes&nbsp;? Regardez dans les courriers indésirables, ou <button type="button" class="lien-bouton" data-action="recommencer">recommencez avec une autre adresse</button>.</p>
+        </div>
+        <div data-etat="indisponible" hidden={actif}>
+          <h2>Bientôt disponible</h2>
+          <p class="compte-intro">L'espace membre ouvrira très prochainement. En attendant, posez votre question sur une formation depuis notre <a href="contact.html?objet=formation">formulaire de contact</a>.</p>
+        </div>
+      </div>
+      <aside class="compte-aside">
+        <h2>Pourquoi un compte&nbsp;?</h2>
+        <ul class="check-list">
+          <li>Poser vos questions sur une formation</li>
+          <li>Retrouver nos réponses au même endroit</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import "../scripts/connexion";
+</script>

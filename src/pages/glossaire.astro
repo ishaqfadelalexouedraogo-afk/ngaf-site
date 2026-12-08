@@ -1,0 +1,74 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+const sansAccent = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+const termes = (await getCollection("glossaire")).sort((a, b) => sansAccent(a.data.terme).localeCompare(sansAccent(b.data.terme), "fr"));
+const lettre = (t: string) => sansAccent(t)[0]!.toUpperCase();
+const groupes = Map.groupBy(termes, (t) => lettre(t.data.terme));
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const donnees = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  name: "Glossaire de la finance et de la bourse",
+  hasDefinedTerm: termes.map((t) => ({ "@type": "DefinedTerm", name: t.data.terme, description: t.data.definition })),
+};
+---
+<BaseLayout titre="Glossaire financier" description={`Glossaire de la bourse et de la finance : ${termes.length} termes expliqués simplement, de l'action au taux directeur.`} actif="glossaire.html" donneesStructurees={donnees}>
+  <PageHero fil="Glossaire" titre="Glossaire de la finance et de la bourse" intro={`${termes.length} mots de l'épargne, de la BRVM et de la gestion d'entreprise, expliqués simplement.`} />
+
+  <section class="section">
+    <div class="container glossaire-page">
+      <div class="glossaire-outils">
+        <label class="glossaire-recherche">
+          <span class="sr-only">Rechercher un terme</span>
+          <input type="search" placeholder="Rechercher un terme : dividende, PER, inflation…" autocomplete="off" data-recherche />
+        </label>
+        <nav class="glossaire-alphabet" aria-label="Accès par lettre">
+          {alphabet.map((l) => groupes.has(l) ? <a href={`#lettre-${l}`}>{l}</a> : <span aria-hidden="true">{l}</span>)}
+        </nav>
+        <p class="glossaire-vide" hidden data-vide role="status">Aucun terme ne correspond. <a href="contact.html">Suggérez-le-nous</a>.</p>
+      </div>
+      {[...groupes].map(([l, liste]) => (
+        <section class="glossaire-groupe" id={`lettre-${l}`} aria-labelledby={`titre-${l}`}>
+          <h2 id={`titre-${l}`}>{l}</h2>
+          <dl class="glossary">
+            {liste.map(({ id, data }) => <div id={id}><dt>{data.terme}</dt><dd>{data.definition}</dd></div>)}
+          </dl>
+        </section>
+      ))}
+      <p class="notice">Définitions pédagogiques et simplifiées. Pour un usage juridique ou réglementaire, reportez-vous aux textes de l'AMF-UMOA et de la BCEAO.</p>
+    </div>
+  </section>
+
+  <CtaBand
+    titre="Mettre ces notions en pratique"
+    texte="Essayez le simulateur d'épargne ou suivez les indices de la BRVM."
+    principal={{ href: "simulateur.html", libelle: "Ouvrir le simulateur" }}
+    secondaire={{ href: "marches.html", libelle: "Suivre les marchés" }}
+  />
+</BaseLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const champ = document.querySelector<HTMLInputElement>("[data-recherche]");
+    if (!champ) return;
+    const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    const vide = document.querySelector<HTMLElement>("[data-vide]")!;
+    champ.addEventListener("input", () => {
+      const q = norm(champ.value.trim());
+      let total = 0;
+      document.querySelectorAll<HTMLElement>(".glossaire-groupe").forEach((g) => {
+        let n = 0;
+        g.querySelectorAll<HTMLElement>(".glossary > div").forEach((d) => {
+          const ok = !q || norm(d.textContent ?? "").includes(q);
+          d.hidden = !ok; if (ok) n++;
+        });
+        g.hidden = n === 0; total += n;
+      });
+      vide.hidden = total > 0;
+    });
+  });
+</script>

@@ -1,0 +1,71 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { SITE } from "../config";
+import { dateAnalyse, parDate, tempsLecture } from "../lib/analyses";
+
+export async function getStaticPaths() {
+  const analyses = await getCollection("analyses");
+  return analyses.map((a) => ({ params: { slug: a.id }, props: { analyse: a } }));
+}
+interface Props { analyse: CollectionEntry<"analyses"> }
+const { analyse } = Astro.props;
+const { Content } = await render(analyse);
+const autres = (await getCollection("analyses")).filter((a) => a.id !== analyse.id).sort(parDate).slice(0, 2);
+const d = analyse.data;
+const donnees = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: d.titre,
+  description: d.resume,
+  datePublished: d.date.toISOString().slice(0, 10),
+  author: { "@type": "Organization", name: `${SITE.nom} – ${d.auteur}` },
+  publisher: { "@type": "Organization", name: SITE.nom },
+  inLanguage: "fr",
+};
+---
+<BaseLayout titre={d.titre} description={d.resume} actif="analyses.html" donneesStructurees={donnees}>
+  <article>
+    <header class="page-hero analyse-entete">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><a href="analyses.html">Analyses</a><span aria-current="page">{d.theme}</span></nav>
+        <p class="analyse-meta analyse-meta-clair"><span class="analyse-theme">{d.theme}</span> · {tempsLecture(analyse)} min de lecture</p>
+        <h1>{d.titre}</h1>
+        <p class="page-lead">{d.resume}</p>
+        <p class="analyse-signature">Par le {d.auteur} · <time datetime={d.date.toISOString().slice(0, 10)}>{dateAnalyse(d.date)}</time></p>
+      </div>
+    </header>
+    <section class="section">
+      <div class="container analyse-corps">
+        <div class="prose"><Content /></div>
+        {d.sources.length > 0 && (
+          <aside class="analyse-sources" aria-labelledby="sources-titre">
+            <h2 id="sources-titre">Sources</h2>
+            <ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.libelle}</a></li>)}</ul>
+          </aside>
+        )}
+        <p class="notice">Analyse pédagogique. Elle ne constitue ni un conseil en investissement, ni une recommandation d'achat ou de vente. Les performances passées ne préjugent pas des performances futures.</p>
+        {autres.length > 0 && (
+          <nav class="analyse-suite" aria-label="Autres analyses">
+            <h2>À lire aussi</h2>
+            <div class="analyses-grille">
+              {autres.map((a) => (
+                <a class="analyse-carte" href={`analyse-${a.id}.html`}>
+                  <span class="analyse-meta"><span class="analyse-theme">{a.data.theme}</span> · {dateAnalyse(a.data.date)}</span>
+                  <span class="analyse-titre">{a.data.titre}</span>
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
+      </div>
+    </section>
+  </article>
+  <CtaBand
+    titre="Comprendre avant d'investir"
+    texte="Nos formations reprennent ces notions avec des exemples concrets de la BRVM."
+    principal={{ href: "formations.html", libelle: "Voir les formations" }}
+    secondaire={{ href: "analyses.html", libelle: "Toutes les analyses" }}
+  />
+</BaseLayout>

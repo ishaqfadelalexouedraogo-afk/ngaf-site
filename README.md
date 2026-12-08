@@ -34,7 +34,7 @@ Les textes des autres pages sont dans `src/pages/*.astro`.
 
 Les chiffres viennent uniquement des **Bulletins officiels de la cote** publiés par la BRVM (brvm.org), jamais d'une autre source ni d'une saisie manuelle. La commande `npm run maj-marches` télécharge les derniers bulletins, en extrait les indices, la capitalisation et les indices sectoriels, et met à jour `src/content/marches.json` (il faut l'outil `pdftotext`, paquet `poppler-utils`).
 
-Chaque soir de séance, GitHub relance cette mise à jour puis republie le site. Le fichier mis à jour n'est pas réenregistré dans le dépôt : l'historique du graphique reste celui de la dernière version enregistrée, complété par les bulletins disponibles en ligne. Pour conserver un historique long, lancer `npm run maj-marches` de temps en temps et enregistrer le fichier.
+Chaque soir de séance (du lundi au vendredi, 21 h 17 UTC), GitHub relance cette mise à jour, vérifie le site, le republie, puis enregistre le fichier `marches.json` dans la branche `main` (message « Marchés : bulletin officiel de la cote du … ») : l'historique du graphique s'allonge ainsi de séance en séance. Cet enregistrement automatique ne touche à aucun autre fichier. Si la branche `main` est protégée, autoriser GitHub Actions à y écrire (Settings → Branches), sinon l'étape « Enregistrer les données des marchés » échouera sans gêner la publication. Pour lancer la mise à jour à la main : onglet Actions → Site → Run workflow.
 
 ## Simulateur d'épargne (simulateur.html)
 

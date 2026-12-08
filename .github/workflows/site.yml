@@ -42,6 +42,13 @@ jobs:
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null
           npm run maj-marches
+      - name: Garder les données des marchés pour l'enregistrement
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@v4
+        with:
+          name: marches
+          path: src/content/marches.json
+          retention-days: 1
       - name: Vérifier les types et construire
         run: npm run build
       - name: Installer le navigateur de test
@@ -59,6 +66,31 @@ jobs:
         if: github.ref == 'refs/heads/main'
         with:
           path: dist
+
+  # Enregistre dans le dépôt les nouvelles séances de la BRVM, pour garder l'historique du graphique.
+  # Tâche séparée : elle ne s'exécute qu'une fois les tests réussis et ne touche qu'au fichier des marchés.
+  enregistrer-marches:
+    name: Enregistrer les données des marchés
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: verifier
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: marches
+          path: src/content
+      - name: Enregistrer s'il y a une nouvelle séance
+        run: |
+          if git diff --quiet -- src/content/marches.json; then echo "Aucune nouvelle séance."; exit 0; fi
+          if [ -n "$(git status --porcelain -- . ':!src/content/marches.json')" ]; then echo "Fichier inattendu modifié"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/marches.json
+          git commit -m "Marchés : bulletin officiel de la cote du $(jq -r .derniereSeance.date src/content/marches.json)"
+          git push
 
   publier:
     name: Publier sur GitHub Pages

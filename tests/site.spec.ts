@@ -399,19 +399,24 @@ test.describe("Outils pédagogiques", () => {
     await expect(page.locator("a[href*='brvm.org']").first()).toBeVisible();
   });
 
-  test("le simulateur recalcule à chaque réglage", async ({ page }) => {
+  test("le simulateur accepte les montants tapés librement et montre l'objectif", async ({ page }) => {
     await page.goto("simulateur.html");
-    const capital = page.locator('[data-r="capital"]');
+    await expect(page.locator("[data-vide]")).toBeVisible();
+    await expect(page.locator(".simu-graphique")).toBeHidden();
     await page.locator('input[name="frais"]').fill("0");
-    await page.locator('input[name="capital"]').fill("0");
-    await page.locator('input[name="mensuel"]').fill("10000");
-    await page.locator('input[name="duree"]').fill("1");
     await page.locator('input[name="scenario"][value="3"]').check();
     await page.locator('input[name="taux"]').fill("0");
-    await page.locator('input[name="taux"]').dispatchEvent("change");
-    await expect(capital).toHaveText(/^120\s000\sFCFA$/);
+    await page.locator('input[name="duree"]').fill("1");
+    await page.locator('input[name="mensuel"]').pressSequentially("10 000");
+    await expect(page.locator('input[name="mensuel"]')).toHaveValue(/^10\s000$/);
+    await expect(page.locator(".simu-graphique")).toBeVisible();
+    await expect(page.locator('[data-r="capital"]')).toHaveText(/^120\s000\sFCFA$/);
     await expect(page.locator(".simu-graphique svg rect.simu-barre-verse")).toHaveCount(1);
-    await expect(page.locator(".simu-tableau tbody tr")).toHaveCount(1);
+    await page.locator('input[name="objectif"]').pressSequentially("240000");
+    await expect(page.locator('input[name="objectif"]')).toHaveValue(/^240\s000$/);
+    await expect(page.locator(".simu-ligne-objectif")).toHaveCount(1);
+    await expect(page.locator("[data-objectif]")).toContainText(/20\s000\sFCFA par mois/);
+    await expect(page.locator("[data-objectif]")).toContainText("2 ans");
   });
 
   test("le glossaire se filtre en tapant un mot", async ({ page }) => {

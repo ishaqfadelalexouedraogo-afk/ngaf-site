@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { anneesPourDoubler, simuler } from "../src/lib/simulation.ts";
+import { anneesPourDoubler, lireMontant, moisPourObjectif, simuler, versementNecessaire } from "../src/lib/simulation.ts";
 
 const proche = (a: number, b: number, tol = 1) => assert.ok(Math.abs(a - b) <= tol, `${a} ≠ ${b}`);
 
@@ -37,4 +37,29 @@ test("un rendement négatif fait perdre de l'argent", () => {
 test("durée de doublement", () => {
   proche(anneesPourDoubler(7.2), 9.97, 0.05);
   assert.equal(anneesPourDoubler(0), Infinity);
+});
+
+test("versement nécessaire pour un objectif : on retombe sur l'objectif", () => {
+
+  const p = { capitalInitial: 100000, versementMensuel: 0, dureeAnnees: 10, tauxAnnuel: 6, fraisAnnuels: 1 };
+  const m = versementNecessaire(p, 5_000_000);
+  const fin = simuler({ ...p, versementMensuel: m }).at(-1)!;
+  assert.ok(Math.abs(fin.capital - 5_000_000) < 1);
+  assert.equal(versementNecessaire({ ...p, tauxAnnuel: 0, fraisAnnuels: 0, capitalInitial: 0 }, 1_200_000), 10_000);
+  assert.equal(versementNecessaire(p, 50_000), 0);
+});
+
+test("mois pour atteindre un objectif", () => {
+
+  const p = { capitalInitial: 0, versementMensuel: 10000, dureeAnnees: 1, tauxAnnuel: 0 };
+  assert.equal(moisPourObjectif(p, 120000), 12);
+  assert.equal(moisPourObjectif({ ...p, versementMensuel: 0 }, 1), null);
+});
+
+test("lecture des montants tapés librement", () => {
+
+  assert.equal(lireMontant("150 000"), 150000);
+  assert.equal(lireMontant("1.250.000 FCFA"), 1250000);
+  assert.equal(lireMontant("150 000"), 150000);
+  assert.equal(lireMontant(""), 0);
 });

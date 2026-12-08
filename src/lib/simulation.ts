@@ -33,3 +33,39 @@ export const anneesPourDoubler = (tauxAnnuel: number): number => (tauxAnnuel > 0
 
 const nf = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
 export const fcfa = (n: number): string => `${nf.format(Math.round(n))} FCFA`;
+
+/** Taux mensuel équivalent, net de frais. */
+const tauxMensuel = (p: Parametres) => Math.pow(1 + (p.tauxAnnuel - (p.fraisAnnuels ?? 0)) / 100, 1 / 12) - 1;
+
+/**
+ * Versement mensuel nécessaire pour atteindre un objectif au bout de la durée choisie
+ * (mêmes hypothèses que simuler). 0 si le capital de départ suffit déjà.
+ */
+export function versementNecessaire(p: Parametres, objectif: number): number {
+  const n = Math.round(Math.max(0, p.dureeAnnees) * 12);
+  if (n === 0) return Infinity;
+  const r = tauxMensuel(p);
+  const croissance = Math.pow(1 + r, n);
+  const reste = objectif - Math.max(0, p.capitalInitial) * croissance;
+  if (reste <= 0) return 0;
+  const facteur = Math.abs(r) < 1e-12 ? n : ((1 + r) * (croissance - 1)) / r;
+  return reste / facteur;
+}
+
+/** Nombre de mois nécessaires pour atteindre l'objectif avec ces versements (null au-delà de maxAnnees). */
+export function moisPourObjectif(p: Parametres, objectif: number, maxAnnees = 60): number | null {
+  const r = tauxMensuel(p);
+  let capital = Math.max(0, p.capitalInitial);
+  if (capital >= objectif) return 0;
+  for (let m = 1; m <= maxAnnees * 12; m++) {
+    capital = (capital + Math.max(0, p.versementMensuel)) * (1 + r);
+    if (capital >= objectif) return m;
+  }
+  return null;
+}
+
+/** Lit un montant tapé librement : « 150 000 », « 150.000 », « 150000 FCFA »… */
+export const lireMontant = (texte: string): number => {
+  const chiffres = texte.replace(/\D/g, "");
+  return chiffres ? Math.min(Number(chiffres), 1e13) : 0;
+};

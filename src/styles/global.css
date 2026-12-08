@@ -943,3 +943,46 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .outil, .outil:hover { transition: none; transform: none; } }
 .guide-suite { margin-top: 24px !important; }
 @media (min-width: 720px) { .glossaire-alphabet { display: grid; grid-template-columns: repeat(26, 1fr); } .glossaire-alphabet a, .glossaire-alphabet span { width: auto; } }
+
+/* Simulateur : saisie libre, objectif, état vide */
+.simu-champ { display: grid; gap: 8px; }
+.simu-champ > label { font-weight: 500; font-size: 14.5px; color: var(--navy-950); }
+.simu-reglages input[type=text] { font: 400 17px var(--sans); padding: 12px 14px; border: 1px solid #C9D0DE; border-radius: 4px; background: var(--white); width: 100%; font-variant-numeric: tabular-nums; }
+.simu-reglages input[type=text]:focus { outline: 2px solid var(--royal); outline-offset: 1px; border-color: var(--royal); }
+.simu-aide { font-weight: 400; color: var(--muted); font-size: 13px; }
+.simu-puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.simu-puces button { font: 500 13px var(--sans); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--navy-950); cursor: pointer; }
+.simu-puces button:hover { border-color: var(--royal); color: var(--royal); }
+.simu-duree { display: flex; align-items: center; gap: 14px; }
+.simu-duree input[type=range] { flex: 1; }
+.simu-duree-saisie { display: inline-flex; align-items: center; gap: 6px; font-size: 14.5px; white-space: nowrap; }
+.simu-reglages .simu-duree-saisie input { width: 58px; text-align: center; padding: 8px; }
+.simu-vide { display: grid; justify-items: center; text-align: center; gap: 12px; padding: clamp(32px, 6vw, 72px) 24px; border: 1px dashed #C9D0DE; border-radius: 4px; }
+.simu-vide svg { width: 120px; height: 80px; }
+.simu-vide svg rect { fill: #E3E8F3; }
+.simu-vide svg rect:last-child { fill: var(--gold-light); }
+.simu-vide h2 { font-size: 1.35rem; color: var(--navy-950); }
+.simu-vide p { color: var(--muted); max-width: 40ch; }
+.simu-objectif { border: 1px solid var(--line); border-left: 4px solid var(--royal); border-radius: 4px; padding: 16px 18px; margin-bottom: 20px; }
+.simu-objectif.est-atteint { border-left-color: var(--gains); }
+.simu-objectif-tete { display: flex; justify-content: space-between; gap: 12px; color: var(--navy-950); }
+.simu-objectif-tete span { font-variant-numeric: tabular-nums; font-weight: 600; }
+.simu-jauge { height: 8px; background: #E6E9F0; border-radius: 99px; margin: 10px 0; overflow: hidden; }
+.simu-jauge span { display: block; height: 100%; background: var(--royal); border-radius: 99px; transition: width .35s ease; }
+.est-atteint .simu-jauge span { background: var(--gains); }
+.simu-objectif p { color: var(--muted); font-size: 15px; margin: 0; }
+.cle-objectif { background: none; border-top: 2px dashed var(--navy-950); height: 0; width: 16px; border-radius: 0; }
+.simu-ligne-objectif { stroke: var(--navy-950); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.simu-axe-objectif { fill: var(--navy-950); font-weight: 600; }
+/* Les montants, puis le résultat, puis les hypothèses : sur téléphone, le graphique apparaît juste sous les montants */
+.simu-form { display: contents; }
+.simulateur { grid-template-areas: "montants resultats" "hypotheses resultats"; grid-template-rows: auto 1fr; row-gap: 20px; }
+.simu-bloc-montants { grid-area: montants; }
+.simu-bloc-hypotheses { grid-area: hypotheses; align-self: start; border-top-color: var(--line); }
+.simu-resultats { grid-area: resultats; position: sticky; top: 140px; }
+.simu-objectif-tete span { white-space: nowrap; }
+@media (max-width: 960px) {
+  .simulateur { grid-template-areas: "montants" "resultats" "hypotheses"; grid-template-rows: none; row-gap: 32px; }
+  .simu-resultats { position: static; }
+}
+@media (max-width: 640px) { .simu-graphique .simu-axe { font-size: 19px; } .simu-chiffres { grid-template-columns: 1fr 1fr; } .simu-principal { grid-column: 1 / -1; } }

@@ -83,6 +83,7 @@ if (form) {
         form.reset();
         objet.value = voulu ?? objet.options[0]?.value ?? "";
         confirmer(nom, libelleObjet, contact);
+        document.dispatchEvent(new CustomEvent("ngaf:mesure", { detail: { nom: "contact" } }));
       } catch (err) {
         const texte = err instanceof Error && err.message !== "envoi" ? err.message : "Le message n'a pas pu être envoyé. Vérifiez votre connexion et réessayez.";
         montrerErreur(texte);

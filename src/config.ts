@@ -14,6 +14,8 @@ export const SITE = {
   },
   // adresse de la fonction de l'assistant IA (vide : l'assistant n'apparaît pas)
   assistant: (env.PUBLIC_ASSISTANT_URL ?? "").trim(),
+  // mesure d'audience anonyme (Worker « collecte » sur Cloudflare) ; mettre une valeur vide pour la couper
+  mesure: env.PUBLIC_MESURE_URL === undefined ? "https://collecte.ishaqfadelalex-ouedraogo.workers.dev/e" : env.PUBLIC_MESURE_URL.trim(),
   supabase: {
     url: (env.PUBLIC_SUPABASE_URL ?? "").trim().replace(/\/$/, ""),
     cle: (env.PUBLIC_SUPABASE_ANON_KEY ?? "").trim(),

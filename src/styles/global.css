@@ -242,13 +242,13 @@ p { margin: 0; }
 .form-error { color: #B42318; font-size: 15px; font-weight: 500; }
 
 /* ---------- Pied de page ---------- */
-.site-footer { background: var(--navy-950); color: rgba(255,255,255,.72); font-size: 15px; padding-top: 72px; }
-.footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 56px; }
-.footer-brand { display: flex; gap: 16px; align-items: flex-start; }
-/* logo aux couleurs d'origine (bleu nuit et or), posé sur un cartouche clair comme dans l'en-tête */
-.footer-brand a { display: inline-block; background: #fff; border-radius: 12px; padding: 12px 18px; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
-.footer-brand img { width: auto; height: 66px; display: block; }
-.footer-brand strong { color: var(--white); font-weight: 600; }
+.site-footer { background: var(--navy-950); color: rgba(255,255,255,.72); font-size: 15px; }
+/* bandeau clair : le logo garde ses couleurs d'origine, comme dans l'en-tête */
+.footer-bandeau { background: #F6F4EE; border-top: 3px solid var(--gold); }
+.footer-brand { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; padding-block: 28px; }
+.footer-brand img { width: auto; height: 72px; display: block; }
+.footer-signature { margin: 0; color: var(--navy-950); font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+.footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; padding-top: 56px; padding-bottom: 56px; }
 .site-footer h2 { font-size: 15px; font-weight: 600; color: var(--gold-light); margin-bottom: 16px; letter-spacing: 0; }
 .site-footer nav { display: flex; flex-direction: column; gap: 10px; }
 .site-footer nav a { color: rgba(255,255,255,.8); text-decoration: none; }

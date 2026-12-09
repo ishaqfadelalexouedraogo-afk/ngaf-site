@@ -5,12 +5,15 @@ import { SITE } from "../config";
 const annee = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand" translate="no">
+  <div class="footer-bandeau">
+    <div class="container footer-brand" translate="no">
       <a href="index.html" aria-label={`${SITE.nom}, retour à l'accueil`}>
-        <Image src={logo} alt={`${SITE.nom} – ${SITE.signature}`} height={66} densities={[1, 2]} format="webp" />
+        <Image src={logo} alt={SITE.nom} height={72} densities={[1, 2]} format="webp" />
       </a>
+      <p class="footer-signature">{SITE.signature}</p>
     </div>
+  </div>
+  <div class="container footer-grid">
     <nav aria-label="Le cabinet">
       <h2>Le cabinet</h2>
       <a href="a-propos.html">À propos</a>

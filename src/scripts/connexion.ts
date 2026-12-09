@@ -38,6 +38,7 @@ document.addEventListener("astro:page-load", async () => {
       return;
     }
     confirmation.querySelector('[data-champ="email"]')!.textContent = email;
+    document.dispatchEvent(new CustomEvent("ngaf:mesure", { detail: { nom: "connexion" } }));
     montrer("envoye");
     confirmation.focus();
   });

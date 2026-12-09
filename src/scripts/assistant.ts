@@ -123,7 +123,7 @@ function brancher(): void {
     }
   };
 
-  form.addEventListener("submit", (e) => { e.preventDefault(); const q = champ.value; champ.value = ""; champ.style.height = ""; void poser(q); });
+  form.addEventListener("submit", (e) => { e.preventDefault(); const q = champ.value; if (q.trim()) document.dispatchEvent(new CustomEvent("ngaf:mesure", { detail: { nom: "question-assistant" } })); champ.value = ""; champ.style.height = ""; void poser(q); });
   champ.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
   champ.addEventListener("input", () => { champ.style.height = "auto"; champ.style.height = `${Math.min(champ.scrollHeight, 120)}px`; });
   racine.querySelectorAll<HTMLButtonElement>(".ia-suggestion").forEach((b) => b.addEventListener("click", () => void poser(b.textContent ?? "")));

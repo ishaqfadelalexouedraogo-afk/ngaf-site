@@ -138,6 +138,8 @@ document.addEventListener("astro:page-load", () => {
     }));
   };
 
+  // première utilisation du simulateur sur cette page (pour la mesure d'audience, sans les montants)
+  form.addEventListener("input", () => document.dispatchEvent(new CustomEvent("ngaf:mesure", { detail: { nom: "simulateur" } })), { once: true });
   form.addEventListener("input", (e) => {
     const cible = e.target as HTMLInputElement;
     if (cible.matches("[data-montant]")) formaterMontant(cible);

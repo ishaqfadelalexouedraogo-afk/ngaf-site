@@ -75,9 +75,13 @@ p { margin: 0; }
 .topbar a:first-child { border-left: 0; }
 .topbar a:last-child { padding-right: 0; }
 .topbar a:hover { color: var(--gold-light); }
-.nav { display: flex; align-items: center; justify-content: space-between; min-height: 84px; gap: 24px; }
+.nav { display: flex; align-items: center; justify-content: space-between; min-height: 84px; gap: 40px; }
+/* en-tête plus large que le contenu : logo près du bord gauche, menu aéré jusqu'au bord droit */
+.site-header .container { max-width: none; padding-left: clamp(20px, 3.75vw, 72px); padding-right: clamp(20px, 3.75vw, 72px); }
 .brand img { width: auto; height: 66px; }
-.menu { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
+.menu { display: flex; align-items: center; gap: clamp(22px, 2.6vw, 44px); }
+.menu .btn { margin-left: clamp(4px, 1vw, 16px); }
+.menu a { white-space: nowrap; }
 .menu a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 400; font-size: 16px; padding: 6px 0; border-bottom: 2px solid transparent; }
 .menu a:not(.btn):hover { border-bottom-color: var(--gold); }
 .menu-toggle { display: none; background: none; border: 0; padding: 12px; cursor: pointer; }
@@ -268,7 +272,7 @@ p { margin: 0; }
 .legal ul { padding-left: 20px; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1260px) {
   .menu-toggle { display: block; }
   .menu {
     position: absolute; left: 0; right: 0; top: 100%; background: var(--white);
@@ -279,6 +283,8 @@ p { margin: 0; }
   .menu a:not(.btn) { padding: 16px 0; border-bottom: 1px solid var(--line); }
   .menu .btn { margin-top: 16px; }
   .nav { position: relative; }
+}
+@media (max-width: 1080px) {
   .service-grid { grid-template-columns: 1fr 1fr; }
   .service, .service:not(:nth-child(3n+1)) { padding: 36px 28px 40px 0; border-left: 0; }
   .service:nth-child(2n) { padding-left: 28px; border-left: 1px solid #CDD3E0; }
@@ -1125,7 +1131,7 @@ a.tc-source:hover { text-decoration: underline; }
 .actus-filtres { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0 20px; }
 .actus-filtres .analyses-filtres { margin: 0; }
 .actus-filtres select { font: 400 15px var(--sans); padding: 9px 12px; border: 1px solid #C9D0DE; border-radius: 4px; background: var(--white); }
-@media (min-width: 1081px) { .menu .menu-mobile { display: none; } }
+@media (min-width: 1261px) { .menu .menu-mobile { display: none; } }
 .accueil-actus { margin-top: 40px; background: var(--white); border-radius: 4px; padding: 24px 28px 8px; border-top: 3px solid var(--gold); }
 .accueil-actus-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .accueil-actus-tete h3 { font: 400 1.4rem/1.2 var(--serif); color: var(--navy-950); }

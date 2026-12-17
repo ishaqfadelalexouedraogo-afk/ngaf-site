@@ -47,7 +47,7 @@ const donnees = {
   donneesStructurees={donnees}
 >
   <section class="hero">
-    <p class="hero-filigrane" aria-hidden="true" translate="no">NGAF</p>
+    <p class="hero-filigrane" aria-hidden="true" translate="no" data-texte="NGAF"></p>
     <div class="container hero-inner">
       <div class="hero-text">
       <h1>Investir, <span>ça s'apprend.</span></h1>
@@ -240,5 +240,16 @@ const donnees = {
 </BaseLayout>
 
 <script>
-  import "../scripts/home";
+  // Les animations (GSAP, environ 120 Ko) ne sont chargées qu'une fois la page affichée et inactive,
+  // pour que le texte et les boutons de l'accueil apparaissent sans attendre.
+  type Module = typeof import("../scripts/home");
+  let module: Module | null = null;
+  const plusTard = (f: () => void) => ("requestIdleCallback" in window ? window.requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 300));
+  document.addEventListener("astro:page-load", () => {
+    if (!document.querySelector(".hero") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    plusTard(() => {
+      void import("../scripts/home").then((m) => { module = m; if (document.querySelector(".hero")) m.lancerAccueil(); });
+    });
+  });
+  document.addEventListener("astro:before-swap", () => module?.arreterAccueil());
 </script>

@@ -110,7 +110,7 @@ test.describe("Accueil", () => {
 
   test("le bandeau présente le filigrane et les cartes NextGen", async ({ page }) => {
     await page.goto("index.html");
-    await expect(page.locator(".hero-filigrane")).toHaveText("NGAF");
+    await expect(page.locator(".hero-filigrane")).toHaveAttribute("data-texte", "NGAF");
     await expect(page.locator(".hero .verre-engagement")).toContainText("Aucun argent reçu");
     await expect(page.locator(".hero .verre-engagement")).toBeVisible({ timeout: 8000 });
   });

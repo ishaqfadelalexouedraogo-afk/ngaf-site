@@ -1,0 +1,24 @@
+---
+// Recherche dans tout le site : bouton dans l'en-tête, fenêtre de recherche (Ctrl + K ou « / »).
+---
+<button type="button" class="recherche-bouton" data-recherche-ouvrir aria-haspopup="dialog" aria-label="Rechercher dans le site" aria-keyshortcuts="Control+K">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+  <span class="recherche-libelle">Rechercher</span>
+  <kbd class="recherche-touche" aria-hidden="true">Ctrl K</kbd>
+</button>
+<dialog class="recherche" data-recherche-site aria-label="Rechercher dans le site">
+  <div class="recherche-cadre">
+    <div class="recherche-champ">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      <input type="search" data-recherche-champ placeholder="Une société, un terme, une analyse…" autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="false" aria-controls="recherche-resultats" aria-autocomplete="list" aria-label="Rechercher dans le site" />
+      <button type="button" class="recherche-fermer" data-recherche-fermer>Fermer</button>
+    </div>
+    <ul id="recherche-resultats" class="recherche-resultats" role="listbox" aria-label="Résultats"></ul>
+    <p class="recherche-etat" data-recherche-etat aria-live="polite">Tapez le nom d'une société (Sonatel, SNTS), un terme (dividende) ou un sujet (inflation).</p>
+  </div>
+</dialog>
+
+<script>
+  import "../scripts/recherche";
+</script>

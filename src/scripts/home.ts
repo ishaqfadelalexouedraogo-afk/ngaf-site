@@ -398,8 +398,9 @@ function demarrer(): void {
     statement.setAttribute("aria-label", statement.textContent);
     statement.innerHTML = statement.textContent.trim().split(/\s+/)
       .map((w) => `<span class="word" aria-hidden="true">${w}</span>`).join(" ");
-    gsap.fromTo(statement.querySelectorAll(".word"), { opacity: 0.14 }, {
-      opacity: 1, stagger: 0.08, ease: "none",
+    // départ en gris lisible (contraste suffisant), arrivée dans la couleur du titre
+    gsap.fromTo(statement.querySelectorAll(".word"), { color: "#646E86" }, {
+      color: getComputedStyle(statement).color, stagger: 0.08, ease: "none",
       scrollTrigger: { trigger: statement, start: "top 85%", end: "bottom 45%", scrub: true },
     });
   }
@@ -439,9 +440,11 @@ function demarrer(): void {
   if (document.readyState !== "complete") window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
 }
 
-document.addEventListener("astro:page-load", () => {
+/** Lance les animations de l'accueil (appelé par la page, une fois celle-ci affichée). */
+export function lancerAccueil(): void {
   if (document.querySelector(".hero")) demarrer();
-});
-document.addEventListener("astro:before-swap", () => {
+}
+/** Arrête proprement les animations avant de quitter l'accueil. */
+export function arreterAccueil(): void {
   nettoyages.splice(0).forEach((arreter) => arreter());
-});
+}

@@ -60,6 +60,16 @@ function brancher(): void {
     if (ouvert) { champ.focus(); fil.scrollTop = fil.scrollHeight; } else bouton.focus();
   };
   bouton.addEventListener("click", () => ouvrir(fenetre.hidden));
+
+  // pendant la lecture, le bouton ne doit pas masquer le texte : il s'efface en descendant et revient en remontant
+  let dernierY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    const bas = window.innerHeight + y >= document.documentElement.scrollHeight - 80;
+    if (y < 200 || bas || y < dernierY - 6) racine.classList.remove("est-cache");
+    else if (y > dernierY + 6) racine.classList.add("est-cache");
+    if (Math.abs(y - dernierY) > 6) dernierY = y;
+  }, { passive: true });
   racine.querySelector(".ia-fermer")!.addEventListener("click", () => ouvrir(false));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !fenetre.hidden) ouvrir(false); });
 

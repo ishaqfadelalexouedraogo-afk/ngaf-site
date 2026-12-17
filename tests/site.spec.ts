@@ -124,10 +124,10 @@ test.describe("Accueil", () => {
     await expect(page.locator(".hero-map .uemoa.ci")).toHaveCount(1);
   });
 
-  test("l'accueil reste court : sept sections, l'équipe est sur À propos", async ({ page }) => {
+  test("l'accueil reste court : six sections, l'équipe est sur À propos", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("index.html");
-    await expect(page.locator("main > section, main > .cta-band")).toHaveCount(7);
+    await expect(page.locator("main > section, main > .cta-band")).toHaveCount(6);
     await page.goto("a-propos.html");
     await expect(page.getByRole("heading", { name: "Ce qui nous distingue" })).toBeVisible();
     await expect(page.locator("#equipe .member").first()).toBeVisible();

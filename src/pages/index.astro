@@ -14,6 +14,15 @@ import ListeActualites from "../components/ListeActualites.astro";
 import { ACTUALITES } from "../lib/actualites";
 
 const services = (await getCollection("services")).sort(parOrdre);
+// l'offre phare (formations) d'abord ; les services pas encore ouverts restent sur la page Entreprises
+const actifs = services.filter((s) => !s.data.bientot).map((s) => s.data);
+const phare = actifs.find((s) => s.icone === "formation");
+const pourEntreprises = new Set(["graphique", "groupe", "dialogue"]);
+const groupes = [
+  { titre: "Pour les particuliers", services: actifs.filter((s) => s !== phare && !pourEntreprises.has(s.icone)) },
+  { titre: "Pour les entreprises", services: actifs.filter((s) => pourEntreprises.has(s.icone)) },
+].filter((g) => g.services.length);
+const moisAnnee = (d: Date) => new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" }).format(d);
 const guides = (await getCollection("guides")).sort(parOrdre);
 const evenements = (await getCollection("evenements")).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 const premier = evenements[0];
@@ -115,14 +124,39 @@ const donnees = {
         <h2>Nos services</h2>
         <p>Lire un rapport annuel, comparer des placements, choisir une SGI agréée, repérer une arnaque&nbsp;: nous donnons ces clés avant d'engager son argent, aux épargnants comme aux PME.</p>
       </header>
-      <div class="service-grid">
-        {services.map(({ data: s }) => (
-          <article class:list={["service", { "service-soon": s.bientot }]}>
-            <Icon nom={s.icone} />
-            <h3><a href={s.lien}>{s.titre}</a>{s.bientot && <span class="badge">Bientôt</span>}</h3>
-            <p>{s.description}</p>
+      <div class="offre">
+        {phare && (
+          <article class="offre-phare">
+            <Icon nom={phare.icone} />
+            <h3><a href={phare.lien}>{phare.titre}</a></h3>
+            <p>{phare.description}</p>
+            {premier && (
+              <p class="offre-session">
+                Prochaine session&nbsp;: <strong>{premier.data.titre}</strong>, {moisAnnee(premier.data.date)}.
+              </p>
+            )}
+            <p class="offre-liens">
+              <a class="btn btn-gold" href="contact.html?objet=formation"><span class="pilule-long">Être prévenu de la prochaine formation</span><span class="pilule-court">Être prévenu des formations</span></a>
+              <a class="text-link" href={phare.lien}>Voir les trois niveaux</a>
+            </p>
           </article>
-        ))}
+        )}
+        <div class="offre-autres">
+          {groupes.map((g) => (
+            <div class="offre-groupe">
+              <h3 class="offre-groupe-titre">{g.titre}</h3>
+              <ul>
+                {g.services.map((s) => (
+                  <li>
+                    <Icon nom={s.icone} />
+                    <div><a href={s.lien}>{s.titre}</a><p>{s.description}</p></div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <p class="offre-entreprises"><a class="text-link" href="entreprises.html">Toutes les solutions pour les entreprises</a></p>
+        </div>
       </div>
     </div>
   </section>

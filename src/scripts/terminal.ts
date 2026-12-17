@@ -1,12 +1,19 @@
 // Terminal de marché : graphique interactif (TradingView Lightweight Charts™, licence Apache 2.0),
 // liste de suivi, choix de la période et du type de tracé. Les données viennent des Bulletins officiels de la cote.
 import {
-  AreaSeries, ColorType, CrosshairMode, HistogramSeries, LineSeries, LineStyle, createChart, createTextWatermark,
-  type IChartApi, type ISeriesApi, type MouseEventParams, type Time,
+  AreaSeries, ColorType, CrosshairMode, HistogramSeries, LineSeries, LineStyle, createChart, createSeriesMarkers, createTextWatermark,
+  type IChartApi, type ISeriesApi, type ISeriesMarkersPluginApi, type MouseEventParams, type SeriesMarker, type Time,
 } from "lightweight-charts";
 
 export type Point = { time: string; value: number; volume?: number };
 type Serie = { symbole: string; nom: string; unite: string; points: Point[] };
+/** Événement de contexte : géopolitique, macroéconomie ou vie d'une société (micro). */
+type Evt = { date: string; categorie: "geopolitique" | "macro" | "micro"; symboles?: string[]; titre: string; detail: string; source: string; lien?: string };
+const CAT = {
+  geopolitique: { nom: "Géopolitique", lettre: "G", couleur: "#E07A63" },
+  macro: { nom: "Macroéconomie", lettre: "M", couleur: "#6F93F2" },
+  micro: { nom: "Société", lettre: "S", couleur: "#5FC28F" },
+} as const;
 
 const C = {
   fond: "#030D27", texte: "rgba(232,236,245,.78)", grille: "rgba(255,255,255,.055)", or: "#D9B672", orFonce: "#B89050",
@@ -29,12 +36,15 @@ class Terminal {
   private periode = "Tout";
   private filigrane;
   private observateur: ResizeObserver;
+  private marqueurs!: ISeriesMarkersPluginApi<Time>;
+  private categories = new Set<string>(Object.keys(CAT));
+  private places: { evt: Evt; time: string }[] = [];
 
-  constructor(private racine: HTMLElement, private zone: HTMLElement, private legende: HTMLElement) {
+  constructor(private racine: HTMLElement, private zone: HTMLElement, private legende: HTMLElement, private evenements: Evt[] = []) {
     const petit = zone.clientWidth < 560;
     this.chart = createChart(zone, {
       autoSize: true,
-      layout: { background: { type: ColorType.Solid, color: C.fond }, textColor: C.texte, fontFamily: "Sora, system-ui, sans-serif", fontSize: petit ? 11 : 12, attributionLogo: true },
+      layout: { background: { type: ColorType.Solid, color: C.fond }, textColor: C.texte, fontFamily: "Sora, system-ui, sans-serif", fontSize: petit ? 11 : 12, attributionLogo: false },
       grid: { vertLines: { color: C.grille }, horzLines: { color: C.grille } },
       crosshair: { mode: CrosshairMode.Magnet, vertLine: { color: C.repere, style: LineStyle.Dashed, labelBackgroundColor: C.orFonce }, horzLine: { color: C.repere, style: LineStyle.Dashed, labelBackgroundColor: C.orFonce } },
       rightPriceScale: { borderColor: "rgba(255,255,255,.12)", scaleMargins: { top: 0.12, bottom: 0.08 } },
@@ -43,10 +53,12 @@ class Terminal {
       handleScroll: { vertTouchDrag: false },
     });
     this.prix = this.creerPrix();
+    this.marqueurs = createSeriesMarkers(this.prix, []);
     this.volume = this.chart.addSeries(HistogramSeries, { priceFormat: { type: "volume" }, priceLineVisible: false, lastValueVisible: false }, 1);
     this.chart.panes()[1]?.setHeight(petit ? 56 : 84);
     this.filigrane = createTextWatermark(this.chart.panes()[0]!, { horzAlign: "center", vertAlign: "center", lines: [{ text: "", color: "rgba(217,182,114,.07)", fontSize: petit ? 36 : 64, fontStyle: "600" }] });
     this.chart.subscribeCrosshairMove((p) => this.majLegende(p));
+    this.chart.timeScale().subscribeVisibleTimeRangeChange(() => this.majContexte());
     this.observateur = new ResizeObserver(() => this.appliquerPeriode());
     this.observateur.observe(zone);
   }
@@ -67,6 +79,7 @@ class Terminal {
     this.chart.panes()[1]?.setHeight(avecVolume ? (this.zone.clientWidth < 560 ? 56 : 84) : 0);
     this.prix.applyOptions({ priceFormat: serie.unite === "FCFA" ? { type: "price", precision: 0, minMove: 1 } : { type: "price", precision: 2, minMove: 0.01 } });
     this.filigrane.applyOptions({ lines: [{ text: serie.symbole, color: "rgba(217,182,114,.07)", fontSize: this.zone.clientWidth < 560 ? 36 : 64, fontStyle: "600" }] });
+    this.placerEvenements();
     this.appliquerPeriode();
     this.majLegende();
     this.racine.querySelectorAll<HTMLElement>("[data-symbole]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.symbole === serie.symbole)));
@@ -77,7 +90,72 @@ class Terminal {
     this.chart.removeSeries(this.prix);
     this.type = type;
     this.prix = this.creerPrix();
+    this.marqueurs = createSeriesMarkers(this.prix, []);
     if (this.serie) this.afficher(this.serie);
+  }
+
+  /** Active ou masque une catégorie de contexte. */
+  basculerCategorie(c: string): boolean {
+    if (this.categories.has(c)) this.categories.delete(c); else this.categories.add(c);
+    this.placerEvenements();
+    this.majLegende();
+    return this.categories.has(c);
+  }
+
+  /** Place chaque événement pertinent sur la première séance qui suit (ou égale) sa date. */
+  private placerEvenements(): void {
+    const s = this.serie;
+    this.places = [];
+    if (s?.points.length) {
+      const premier = s.points[0]!.time, dernier = s.points.at(-1)!.time;
+      for (const evt of this.evenements) {
+        if (!this.categories.has(evt.categorie)) continue;
+        if (evt.categorie === "micro" && !evt.symboles?.includes(s.symbole)) continue;
+        if (evt.date < premier || evt.date > dernier) continue;
+        const p = s.points.find((x) => x.time >= evt.date);
+        if (p) this.places.push({ evt, time: p.time });
+      }
+    }
+    const marques: SeriesMarker<Time>[] = this.places.map(({ evt, time }) => ({
+      time: time as Time, position: "aboveBar", shape: "circle", color: CAT[evt.categorie].couleur, text: CAT[evt.categorie].lettre, size: 1,
+    }));
+    this.marqueurs.setMarkers(marques);
+    this.majContexte();
+  }
+
+  /** Liste, sous le graphique, des événements de la période visible. */
+  private majContexte(): void {
+    const liste = this.racine.querySelector<HTMLOListElement>("[data-contexte-liste]");
+    const vide = this.racine.querySelector<HTMLElement>("[data-contexte-vide]");
+    if (!liste) return;
+    const r = this.chart.timeScale().getVisibleRange();
+    const de = r ? (typeof r.from === "string" ? r.from : enDate(r.from).toISOString().slice(0, 10)) : "";
+    const a = r ? (typeof r.to === "string" ? r.to : enDate(r.to).toISOString().slice(0, 10)) : "9999";
+    const visibles = this.places.filter((p) => p.time >= de && p.time <= a).reverse();
+    liste.replaceChildren(...visibles.map(({ evt }) => {
+      const li = document.createElement("li");
+      li.className = `tc-evt tc-${evt.categorie}`;
+      const tete = document.createElement("p");
+      tete.className = "tc-tete";
+      const pastille = document.createElement("span");
+      pastille.className = `tf-pastille tf-${evt.categorie}`; pastille.textContent = CAT[evt.categorie].lettre; pastille.setAttribute("aria-hidden", "true");
+      const date = document.createElement("time");
+      date.dateTime = evt.date; date.textContent = dateFr.format(new Date(`${evt.date}T00:00:00Z`));
+      const cat = document.createElement("span");
+      cat.className = "tc-cat"; cat.textContent = CAT[evt.categorie].nom;
+      tete.append(pastille, date, cat);
+      const titre = document.createElement("p");
+      titre.className = "tc-titre-evt"; titre.textContent = evt.titre;
+      const detail = document.createElement("p");
+      detail.className = "tc-detail"; detail.textContent = evt.detail + " ";
+      const src = evt.lien ? document.createElement("a") : document.createElement("span");
+      src.className = "tc-source"; src.textContent = `Source : ${evt.source}`;
+      if (src instanceof HTMLAnchorElement) { src.href = evt.lien!; src.rel = "noopener"; src.target = "_blank"; }
+      detail.append(src);
+      li.append(tete, titre, detail);
+      return li;
+    }));
+    if (vide) vide.hidden = visibles.length > 0;
   }
 
   changerPeriode(p: string): void { this.periode = p; this.appliquerPeriode(); this.majLegende(); }
@@ -128,6 +206,7 @@ class Terminal {
     ligne(`tl-var tl-${sens(varPeriode)}`, `${pct(varPeriode)} ${this.periode === "Tout" ? "sur l'historique" : this.periode === "YTD" ? "depuis janvier" : `sur ${this.periode.replace("M", " mois").replace("1A", "1 an")}`}`);
     if (point.volume) ligne("tl-vol", `Vol. ${nf0.format(point.volume)}`);
     ligne("tl-date", dateFr.format(new Date(`${point.time}T00:00:00Z`)));
+    for (const { evt } of this.places.filter((x) => x.time === point.time)) ligne(`tl-evt tl-evt-${evt.categorie}`, `${CAT[evt.categorie].lettre} · ${evt.titre}`);
   }
 
   detruire(): void { this.observateur.disconnect(); this.chart.remove(); }
@@ -157,7 +236,8 @@ async function monter(): Promise<void> {
     series.set(sym, s);
     return s;
   };
-  const t = new Terminal(racine, zone, legende);
+  const evenements = JSON.parse(racine.querySelector("script[data-contexte]")?.textContent ?? "[]") as Evt[];
+  const t = new Terminal(racine, zone, legende, evenements);
   actif = t;
   const initial = racine.dataset.initial ?? [...series.keys()][0]!;
   const choisir = async (sym: string, defiler = false): Promise<void> => {
@@ -173,8 +253,9 @@ async function monter(): Promise<void> {
   else await choisir(demande);
 
   racine.addEventListener("click", (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-periode],[data-type],[data-symbole],[data-onglet]");
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-periode],[data-type],[data-symbole],[data-onglet],[data-categorie]");
     if (!b) return;
+    if (b.dataset.categorie) b.setAttribute("aria-pressed", String(t.basculerCategorie(b.dataset.categorie)));
     if (b.dataset.periode) t.changerPeriode(b.dataset.periode);
     if (b.dataset.type) { t.changerType(b.dataset.type as "aire" | "ligne"); racine.querySelectorAll("[data-type]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }
     if (b.dataset.symbole) void choisir(b.dataset.symbole);

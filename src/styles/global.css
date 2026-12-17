@@ -1029,7 +1029,31 @@ p { margin: 0; }
 .tl-l-nom { grid-area: nom; font-size: 12px; color: rgba(232,236,245,.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tl-l-val { grid-area: val; text-align: right; font-size: 13.5px; font-variant-numeric: tabular-nums; }
 .tl-l-var { grid-area: var; text-align: right; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.terminal a[href*="tradingview"] { opacity: .6; }
+/* Contexte : géopolitique, macroéconomie, sociétés */
+.terminal-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 14px; border-bottom: 1px solid var(--t-ligne); font-size: 12.5px; }
+.tf-titre { color: rgba(232,236,245,.6); margin-right: 2px; }
+.terminal-filtres button { display: inline-flex; align-items: center; gap: 6px; font: 500 12.5px var(--sans); color: rgba(232,236,245,.85); background: rgba(255,255,255,.04); border: 1px solid var(--t-ligne); border-radius: 999px; padding: 4px 10px 4px 4px; cursor: pointer; }
+.terminal-filtres button[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.terminal-filtres button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 1px; }
+.tf-pastille { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font: 700 10.5px/1 var(--sans); color: #030D27; flex: none; }
+.tf-geopolitique { background: #E07A63; } .tf-macro { background: #6F93F2; } .tf-micro { background: #5FC28F; }
+.tl-evt { flex-basis: 100%; font-size: 12.5px; color: #fff; }
+.tl-evt-geopolitique { color: #F0A08F; } .tl-evt-macro { color: #A9C0FF; } .tl-evt-micro { color: #8FDCB3; }
+.terminal-contexte { border-top: 1px solid var(--t-ligne); padding: 14px 14px 12px; }
+.tc-titre { font: 600 13px var(--sans); color: var(--gold-light); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 10px; }
+.tc-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; max-height: 340px; overflow-y: auto; }
+.tc-evt { background: rgba(255,255,255,.04); border: 1px solid var(--t-ligne); border-left: 3px solid; border-radius: 6px; padding: 10px 12px; }
+.tc-geopolitique { border-left-color: #E07A63; } .tc-macro { border-left-color: #6F93F2; } .tc-micro { border-left-color: #5FC28F; }
+.tc-evt p { margin: 0; }
+.tc-tete { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(232,236,245,.65); }
+.tc-cat { margin-left: auto; }
+.tc-titre-evt { font-weight: 600; font-size: 14px; color: #fff; margin: 6px 0 4px !important; }
+.tc-detail { font-size: 13px; line-height: 1.5; color: rgba(232,236,245,.78); }
+.tc-source { color: var(--gold-light); white-space: nowrap; }
+a.tc-source:hover { text-decoration: underline; }
+.tc-vide { font-size: 13px; color: rgba(232,236,245,.6); margin: 0; }
+.tc-credit { font-size: 11.5px; color: rgba(232,236,245,.5); margin: 12px 0 0; }
+.tc-credit a { color: rgba(232,236,245,.7); text-decoration: underline; }
 .marches-sous-terminal { margin-bottom: 36px !important; }
 @media (max-width: 900px) {
   .terminal-corps { grid-template-columns: 1fr; }

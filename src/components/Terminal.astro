@@ -1,6 +1,8 @@
 ---
 // Terminal de marché : graphique interactif + liste de suivi (voir src/scripts/terminal.ts).
 import type { Societe } from "../lib/marches";
+import { divisions } from "../lib/cours";
+import contexteBrut from "../content/contexte.json";
 type Serie = { symbole: string; nom: string; unite: string; points: { time: string; value: number; volume?: number }[] };
 interface Props {
   series: Serie[];              // séries incluses dans la page (indices, ou la société de la page)
@@ -21,8 +23,30 @@ const listes = cote.length ? [
   { id: "baisses", nom: "Baisses", lignes: [...actives].sort((a, b) => a.variationJour - b.variationJour).slice(0, 8).map((s) => ({ symbole: s.symbole, nom: s.nom, valeur: nf0.format(s.cours), variation: s.variationJour })) },
   { id: "volumes", nom: "Volumes", lignes: [...actives].sort((a, b) => b.valeur - a.valeur).slice(0, 8).map((s) => ({ symbole: s.symbole, nom: s.nom, valeur: nf0.format(s.cours), variation: s.variationJour })) },
 ] : [];
+// Contexte (géopolitique, macro, micro) : événements vérifiés de src/content/contexte.json,
+// plus les opérations sur titres repérées automatiquement dans les bulletins de la BRVM.
+type Evt = { date: string; categorie: "geopolitique" | "macro" | "micro"; symboles?: string[]; titre: string; detail: string; source: string; lien?: string };
+const verifies = contexteBrut.evenements as Evt[];
+const symbolesPage = [...new Set([...series.map((x) => x.symbole), ...cote.map((x) => x.symbole)])];
+const jours = (a: string, b: string) => Math.abs(Date.parse(a) - Date.parse(b)) / 864e5;
+const auto: Evt[] = symbolesPage.flatMap((sym) => divisions(sym)
+  .filter((d) => !verifies.some((e) => e.symboles?.includes(sym) && jours(e.date, d.date) <= 5))
+  .map((d) => {
+    const n = Math.round(d.rapport), division = n >= 2 && Math.abs(d.rapport / n - 1) < 0.06;
+    const nom = cote.find((x) => x.symbole === sym)?.nom ?? series.find((x) => x.symbole === sym)?.nom ?? sym;
+    return { date: d.date, categorie: "micro" as const, symboles: [sym], titre: division ? `${nom} : division du titre par ${n}` : `${nom} : opération sur titres`,
+      detail: division ? "Repérée dans le Bulletin officiel de la cote ; les cours passés du graphique sont ajustés." : `Écart entre la clôture de la veille et le cours de référence (rapport ${d.rapport.toLocaleString("fr-FR")}) : division, regroupement ou détachement exceptionnel. Les cours passés sont ajustés.`,
+      source: "Bulletin officiel de la cote (BRVM)" };
+  }));
+const contexte = [...verifies, ...auto].sort((a, b) => a.date.localeCompare(b.date));
+const CATEGORIES = [
+  { id: "geopolitique", nom: "Géopolitique", lettre: "G" },
+  { id: "macro", nom: "Macroéconomie", lettre: "M" },
+  { id: "micro", nom: "Sociétés", lettre: "S" },
+];
 ---
 <section class:list={["terminal", { "terminal-seul": !listes.length }]} data-terminal data-initial={initial} data-cours={coursUrl} aria-label={titre}>
+  <script type="application/json" data-contexte set:html={JSON.stringify(contexte).replace(/</g, "\\u003c")} />
   <script type="application/json" data-series set:html={JSON.stringify(series).replace(/</g, "\\u003c")} />
   <div class="terminal-motif" aria-hidden="true"></div>
   <div class="terminal-barre">
@@ -42,6 +66,10 @@ const listes = cote.length ? [
       <button type="button" data-type="aire" aria-pressed="true" title="Aire"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 7 9l4 3 7-8v13H2Z" fill="currentColor" opacity=".35"/><path d="M2 15 7 9l4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only">Aire</span></button>
       <button type="button" data-type="ligne" aria-pressed="false" title="Ligne"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15 7 9l4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only">Ligne</span></button>
     </div>
+  </div>
+  <div class="terminal-filtres" role="group" aria-label="Contexte affiché sur le graphique">
+    <span class="tf-titre">Contexte</span>
+    {CATEGORIES.map((c) => <button type="button" data-categorie={c.id} aria-pressed="true"><span class={`tf-pastille tf-${c.id}`} aria-hidden="true">{c.lettre}</span>{c.nom}</button>)}
   </div>
   <div class="terminal-corps">
     <div class="terminal-zone">
@@ -65,6 +93,12 @@ const listes = cote.length ? [
         ))}
       </aside>
     )}
+  </div>
+  <div class="terminal-contexte">
+    <h3 class="tc-titre">Contexte de la période affichée</h3>
+    <ol class="tc-liste" data-contexte-liste></ol>
+    <p class="tc-vide" data-contexte-vide hidden>Aucun événement de contexte sur cette période pour les catégories choisies.</p>
+    <p class="tc-credit">Événements : sources citées pour chacun. Graphique : <a href="https://www.tradingview.com/" rel="noopener" target="_blank">TradingView Lightweight Charts™</a>, © 2025 TradingView, Inc.</p>
   </div>
 </section>
 

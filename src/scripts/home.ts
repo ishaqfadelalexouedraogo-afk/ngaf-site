@@ -392,33 +392,6 @@ function demarrer(): void {
     });
   }
 
-  // ---------- La phrase forte s'allume mot à mot ----------
-  const statement = document.querySelector<HTMLElement>(".statement h2");
-  if (statement) {
-    statement.setAttribute("aria-label", statement.textContent);
-    statement.innerHTML = statement.textContent.trim().split(/\s+/)
-      .map((w) => `<span class="word" aria-hidden="true">${w}</span>`).join(" ");
-    // départ en gris lisible (contraste suffisant), arrivée dans la couleur du titre
-    gsap.fromTo(statement.querySelectorAll(".word"), { color: "#646E86" }, {
-      color: getComputedStyle(statement).color, stagger: 0.08, ease: "none",
-      scrollTrigger: { trigger: statement, start: "top 85%", end: "bottom 45%", scrub: true },
-    });
-  }
-
-  // ---------- Les chiffres clés défilent ----------
-  document.querySelectorAll(".facts dt").forEach((dt) => {
-    const end = parseInt(dt.textContent, 10);
-    if (!end) return;
-    const from = end > 1000 ? end - 12 : 0;
-    const obj = { v: from };
-    dt.textContent = String(from);
-    gsap.to(obj, {
-      v: end, duration: end > 1000 ? 1.4 : 1.6, ease: "power2.out",
-      onUpdate: () => { dt.textContent = String(Math.round(obj.v)); },
-      scrollTrigger: { trigger: dt, start: "top 88%", once: true },
-    });
-  });
-
   // ---------- Faisceau de lumière dans l'appel à l'action ----------
   const band = document.querySelector(".cta-band");
   if (band) {

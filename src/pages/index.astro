@@ -3,19 +3,17 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroMap from "../components/HeroMap.astro";
 import Icon from "../components/Icon.astro";
-import PoleCard from "../components/PoleCard.astro";
 import EventCard from "../components/EventCard.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Illustration from "../components/illustrations/Illustration.astro";
 import { SITE } from "../config";
-import { enLettres, majuscule, parOrdre } from "../lib/format";
+import { parOrdre } from "../lib/format";
 import { MARCHES as marches, dateCourte, points, pourcent, seancesRecentes } from "../lib/marches";
 import { parDate } from "../lib/analyses";
 import ListeActualites from "../components/ListeActualites.astro";
 import { ACTUALITES } from "../lib/actualites";
 
 const services = (await getCollection("services")).sort(parOrdre);
-const poles = (await getCollection("poles")).sort(parOrdre);
 const guides = (await getCollection("guides")).sort(parOrdre);
 const evenements = (await getCollection("evenements")).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 const premier = evenements[0];
@@ -27,7 +25,6 @@ const nbTermes = (await getCollection("glossaire")).length;
 const serie = seancesRecentes(marches).map((s) => s.composite);
 const [mini, maxi] = [Math.min(...serie), Math.max(...serie)];
 const courbe = serie.map((v, i) => `${i ? "L" : "M"}${((i / Math.max(1, serie.length - 1)) * 200).toFixed(1)},${(44 - ((v - mini) / (maxi - mini || 1)) * 40).toFixed(1)}`).join(" ");
-const mois = (d: Date) => new Intl.DateTimeFormat("fr-FR", { month: "long", timeZone: "UTC" }).format(d);
 
 const donnees = {
   "@context": "https://schema.org",
@@ -69,32 +66,6 @@ const donnees = {
           </div>
         </div>
       </HeroMap>
-    </div>
-  </section>
-
-  <section class="section intro">
-    <div class="container intro-grid">
-      <article class="intro-item">
-        <svg class="icon-xl" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9B672"/><stop offset="1" stop-color="#1B3A8C"/></linearGradient></defs><ellipse cx="26" cy="46" rx="16" ry="5" fill="none" stroke="url(#g1)" stroke-width="3.4"/><path d="M10 46v6c0 2.8 7.2 5 16 5s16-2.2 16-5v-6M10 38v8M42 38v8" fill="none" stroke="url(#g1)" stroke-width="3.4"/><ellipse cx="26" cy="38" rx="16" ry="5" fill="none" stroke="url(#g1)" stroke-width="3.4"/><circle cx="42" cy="20" r="13" fill="none" stroke="url(#g1)" stroke-width="3.4"/><path d="M37 21.5l4 4 7-9" fill="none" stroke="url(#g1)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h2>Des décisions d'épargne plus éclairées</h2>
-        <p>Lire un rapport annuel, comparer des placements, choisir une SGI agréée, repérer une arnaque&nbsp;: nos formations donnent ces clés avant d'engager son argent.</p>
-      </article>
-      <article class="intro-item">
-        <svg class="icon-xl" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9B672"/><stop offset="1" stop-color="#1B3A8C"/></linearGradient></defs><path d="M10 54h46" stroke="url(#g2)" stroke-width="3.6" stroke-linecap="round"/><path d="M16 48V36M26 48V30M36 48V34M46 48V24" stroke="url(#g2)" stroke-width="5" stroke-linecap="round"/><path d="M12 30 24 20l9 6 17-15" fill="none" stroke="url(#g2)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 11h8v8" fill="none" stroke="url(#g2)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h2>Chez NextGen Africa Finance</h2>
-        <p>Analyse financière, comptabilité, droit, trésorerie et intelligence artificielle, au service des épargnants comme des PME.</p>
-      </article>
-    </div>
-
-    <div class="container statement">
-      <h2>Les grandes décisions financières méritent une vision claire</h2>
-      <p>Une pédagogie sans jargon, appuyée sur des exemples concrets de la BRVM et de l'UEMOA.</p>
-      <dl class="facts">
-        <div><dt>{SITE.associes}</dt><dd>associés fondateurs</dd></div>
-        <div><dt>{poles.length}</dt><dd>pôles d'expertise</dd></div>
-        <div><dt>{SITE.paysUemoa}</dt><dd>pays de l'UEMOA couverts par la BRVM</dd></div>
-        {premier && <div><dt>{premier.data.date.getUTCFullYear()}</dt><dd>première formation gratuite, en {mois(premier.data.date)}</dd></div>}
-      </dl>
     </div>
   </section>
 
@@ -142,7 +113,7 @@ const donnees = {
     <div class="container">
       <header class="section-head">
         <h2>Nos services</h2>
-        <p>Trois missions&nbsp;: former, accompagner et, à terme, relier les investisseurs aux projets d'entreprises.</p>
+        <p>Lire un rapport annuel, comparer des placements, choisir une SGI agréée, repérer une arnaque&nbsp;: nous donnons ces clés avant d'engager son argent, aux épargnants comme aux PME.</p>
       </header>
       <div class="service-grid">
         {services.map(({ data: s }) => (
@@ -189,33 +160,6 @@ const donnees = {
             <span class="insight-text">{g.data.resume}</span>
           </a>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section commitments">
-    <div class="container commit-grid">
-      <h2>Ce qui nous distingue</h2>
-      <div class="commit-list">
-        <div><h3>Une équipe locale</h3><p>Une équipe burkinabè, présente à Ouagadougou, qui connaît le terrain et les réalités des épargnants.</p></div>
-        <div><h3>Indépendante</h3><p>Nous vous aidons à comparer les SGI agréées, sans en recommander une&nbsp;: vous restez libre de choisir la vôtre.</p></div>
-        <div><h3>Pédagogique</h3><p>Expliquer simplement, avec des exemples concrets de la BRVM et de l'économie de la région.</p></div>
-        <div><h3>Intègre</h3><p>Nous ne recevons jamais votre argent et ne vous disons jamais quel titre acheter.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="equipe" class="section team">
-    <div class="container">
-      <header class="section-head section-head-center">
-        <h2>Nos équipes</h2>
-        <p>{majuscule(enLettres(SITE.associes))} associés fondateurs, organisés en {enLettres(poles.length)} pôles.</p>
-      </header>
-      <div class="team-grid">
-        {poles.filter((p) => p.data.accueil).map((pole) => <PoleCard pole={pole} />)}
-      </div>
-      <div class="team-more">
-        <a class="btn btn-outline" href="a-propos.html#equipe">Découvrir les {enLettres(poles.length)} pôles</a>
       </div>
     </div>
   </section>

@@ -617,6 +617,8 @@ p { margin: 0; }
 }
 .pilule span { width: 38px; height: 38px; border-radius: 50%; background: var(--navy-950); position: relative; flex: none; transition: transform .25s cubic-bezier(.2,.7,.2,1); }
 .pilule span::before { content: ""; position: absolute; left: 13px; top: 14px; width: 9px; height: 9px; border-top: 2px solid var(--gold-light); border-right: 2px solid var(--gold-light); transform: rotate(45deg); }
+.pilule b { font-weight: inherit; }
+.pilule-court { display: none; }
 .pilule:hover { background: #E8CB8F; box-shadow: 0 10px 30px rgba(217,182,114,.25); }
 .pilule:hover span { transform: translateX(3px); }
 .pilule-verre {
@@ -653,6 +655,8 @@ p { margin: 0; }
   .hero h1 { font-size: 2.6rem; }
   .verre-engagement { position: relative; left: auto; bottom: auto; width: auto; margin-top: 18px; }
   .pilule { width: 100%; justify-content: space-between; }
+  .pilule-long { display: none; }
+  .pilule-court { display: inline; }
   .pilule-verre { justify-content: center; }
 }
 
@@ -666,6 +670,10 @@ p { margin: 0; }
 .ia-bouton svg { width: 22px; height: 22px; color: var(--gold-light); }
 .ia-bouton:hover { transform: translateY(-2px); background: var(--navy-800); }
 .ia.est-ouvert .ia-bouton { display: none; }
+/* le bouton s'efface pendant la lecture (défilement vers le bas) et revient dès qu'on remonte */
+.ia-bouton { transition: transform .3s cubic-bezier(.2,.7,.2,1), opacity .3s, background-color .2s; }
+.ia.est-cache:not(.est-ouvert) .ia-bouton { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .ia-bouton { transition: none; } }
 .ia-fenetre {
   width: min(390px, calc(100vw - 24px)); height: min(600px, calc(100dvh - 40px)); display: flex; flex-direction: column;
   background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 30px 70px rgba(3,13,39,.35); border: 1px solid var(--line);
@@ -706,7 +714,8 @@ p { margin: 0; }
 @media (max-width: 720px) {
   .ia { right: 12px; bottom: 12px; }
   .ia-bouton span { display: none; }
-  .ia-bouton { padding: 14px; }
+  .ia-bouton { padding: 12px; }
+  .ia-bouton svg { width: 20px; height: 20px; }
   .ia.est-ouvert { left: 12px; }
   .ia-fenetre { width: 100%; height: calc(100dvh - 24px); }
 }

@@ -78,7 +78,8 @@ p { margin: 0; }
 .nav { display: flex; align-items: center; justify-content: space-between; min-height: 84px; gap: 40px; }
 /* en-tête plus large que le contenu : logo près du bord gauche, menu aéré jusqu'au bord droit */
 .site-header .container { max-width: none; padding-left: clamp(20px, 3.75vw, 72px); padding-right: clamp(20px, 3.75vw, 72px); }
-.brand img { width: auto; height: 66px; }
+.brand { flex: none; display: block; line-height: 0; }
+.brand img { width: auto; height: 66px; max-width: none; }
 .menu { display: flex; align-items: center; gap: clamp(22px, 2.6vw, 44px); }
 .menu .btn { margin-left: clamp(4px, 1vw, 16px); }
 .menu a { white-space: nowrap; }

@@ -24,6 +24,7 @@ export const SITE = {
 
 export const NAVIGATION = [
   { href: "a-propos.html", label: "À propos" },
+  { href: "actualites.html", label: "Actualités" },
   { href: "formations.html", label: "Formations" },
   { href: "entreprises.html", label: "Entreprises" },
   { href: "marches.html", label: "Marchés" },

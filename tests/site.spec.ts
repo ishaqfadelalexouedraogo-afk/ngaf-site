@@ -247,8 +247,7 @@ test.describe("Navigation sans rechargement", () => {
     await page.locator("a.brand").click();
     await expect(page.locator("h1")).toContainText("Investir, ça s'apprend");
     await expect(page.locator(".hero-particles")).toHaveCount(1);
-    await ouvrirMenu();
-    await page.locator('#menu a[href="contact.html"]').click();
+    await page.locator('.site-footer a.btn[href="contact.html"]').click();
     await expect(page.locator("h1")).toContainText("Parlons de votre projet");
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
     await page.getByRole("button", { name: "Envoyer le message" }).click();

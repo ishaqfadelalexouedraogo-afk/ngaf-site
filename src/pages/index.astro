@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroMap from "../components/HeroMap.astro";
 import Icon from "../components/Icon.astro";
-import EventCard from "../components/EventCard.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Illustration from "../components/illustrations/Illustration.astro";
 import { SITE } from "../config";
@@ -78,6 +77,50 @@ const donnees = {
     </div>
   </section>
 
+
+  <section id="services" class="section services">
+    <div class="container">
+      <header class="section-head">
+        <h2>Nos services</h2>
+        <p>Lire un rapport annuel, comparer des placements, choisir une SGI agréée, repérer une arnaque&nbsp;: nous donnons ces clés avant d'engager son argent, aux épargnants comme aux PME.</p>
+      </header>
+      <div class="offre">
+        {phare && (
+          <article class="offre-phare">
+            <Icon nom={phare.icone} />
+            <h3><a href={phare.lien}>{phare.titre}</a></h3>
+            <p>{phare.description}</p>
+            {premier && (
+              <p class="offre-session">
+                Prochaine session&nbsp;: <strong>{premier.data.titre}</strong>, {moisAnnee(premier.data.date)}. <a href="agenda.html">Voir l'agenda</a>
+              </p>
+            )}
+            <p class="offre-liens">
+              <a class="btn btn-gold" href="contact.html?objet=formation"><span class="pilule-long">Être prévenu de la prochaine formation</span><span class="pilule-court">Être prévenu des formations</span></a>
+              <a class="text-link" href={phare.lien}>Voir les trois niveaux</a>
+            </p>
+          </article>
+        )}
+        <div class="offre-autres">
+          {groupes.map((g) => (
+            <div class="offre-groupe">
+              <h3 class="offre-groupe-titre">{g.titre}</h3>
+              <ul>
+                {g.services.map((s) => (
+                  <li>
+                    <Icon nom={s.icone} />
+                    <div><a href={s.lien}>{s.titre}</a><p>{s.description}</p></div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <p class="offre-entreprises"><a class="text-link" href="entreprises.html">Toutes les solutions pour les entreprises</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="outils" class="section outils" aria-labelledby="outils-titre">
     <div class="container">
       <header class="section-head section-head-row">
@@ -88,7 +131,7 @@ const donnees = {
       </header>
       <div class="outils-grille">
         <a class="outil outil-marche" href="marches.html">
-          <span class="outil-kicker">Marchés · séance du {dateCourte(marches.derniereSeance.date)}</span>
+          <span class="outil-kicker">Marchés, séance du {dateCourte(marches.derniereSeance.date)}</span>
           <span class="outil-titre">BRVM Composite</span>
           <span class="outil-valeur">{points(composite.valeur)}</span>
           <span class:list={["outil-variation", composite.variationJour >= 0 ? "hausse" : "baisse"]}>{composite.variationJour >= 0 ? "▲" : "▼"} {pourcent(composite.variationJour)} sur la séance</span>
@@ -114,49 +157,6 @@ const donnees = {
           <a class="text-link" href="actualites.html">Toute l'actualité</a>
         </div>
         <ListeActualites articles={actus} />
-      </div>
-    </div>
-  </section>
-
-  <section id="services" class="section services">
-    <div class="container">
-      <header class="section-head">
-        <h2>Nos services</h2>
-        <p>Lire un rapport annuel, comparer des placements, choisir une SGI agréée, repérer une arnaque&nbsp;: nous donnons ces clés avant d'engager son argent, aux épargnants comme aux PME.</p>
-      </header>
-      <div class="offre">
-        {phare && (
-          <article class="offre-phare">
-            <Icon nom={phare.icone} />
-            <h3><a href={phare.lien}>{phare.titre}</a></h3>
-            <p>{phare.description}</p>
-            {premier && (
-              <p class="offre-session">
-                Prochaine session&nbsp;: <strong>{premier.data.titre}</strong>, {moisAnnee(premier.data.date)}.
-              </p>
-            )}
-            <p class="offre-liens">
-              <a class="btn btn-gold" href="contact.html?objet=formation"><span class="pilule-long">Être prévenu de la prochaine formation</span><span class="pilule-court">Être prévenu des formations</span></a>
-              <a class="text-link" href={phare.lien}>Voir les trois niveaux</a>
-            </p>
-          </article>
-        )}
-        <div class="offre-autres">
-          {groupes.map((g) => (
-            <div class="offre-groupe">
-              <h3 class="offre-groupe-titre">{g.titre}</h3>
-              <ul>
-                {g.services.map((s) => (
-                  <li>
-                    <Icon nom={s.icone} />
-                    <div><a href={s.lien}>{s.titre}</a><p>{s.description}</p></div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <p class="offre-entreprises"><a class="text-link" href="entreprises.html">Toutes les solutions pour les entreprises</a></p>
-        </div>
       </div>
     </div>
   </section>
@@ -198,16 +198,6 @@ const donnees = {
     </div>
   </section>
 
-  <section class="section agenda">
-    <div class="container agenda-grid">
-      <header class="section-head">
-        <h2>Agenda</h2>
-        <p>Nos prochaines sessions et rencontres.</p>
-        <a class="text-link" href="agenda.html">Voir tout l'agenda</a>
-      </header>
-      {premier && <EventCard evenement={premier} />}
-    </div>
-  </section>
 
   <CtaBand
     titre="Prêt à faire vos premiers pas&nbsp;?"

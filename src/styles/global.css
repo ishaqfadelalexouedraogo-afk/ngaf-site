@@ -511,16 +511,7 @@ p { margin: 0; }
 .statement .word { display: inline; }
 .cta-band { position: relative; overflow: hidden; }
 .cta-band .cta-inner { position: relative; z-index: 1; }
-.beam {
-  position: absolute; top: 0; bottom: 0; right: 16%; width: 260px; transform-origin: 50% 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 50% 22% at 50% 100%, rgba(246,226,178,.55), rgba(217,182,114,0) 70%),
-    linear-gradient(to bottom, rgba(217,182,114,0), rgba(217,182,114,.35) 70%, rgba(246,226,178,.6));
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 42%, #000 58%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 42%, #000 58%, transparent);
-  filter: blur(6px);
-}
-@media (max-width: 720px) { .beam { right: -40px; width: 180px; opacity: .6; } }
+
 
 @media (min-width: 1081px) {
   .hero-figure { margin-right: calc(-1 * min(6vw, 96px)); }

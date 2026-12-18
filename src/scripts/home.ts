@@ -396,18 +396,6 @@ function demarrer(): void {
     });
   }
 
-  // ---------- Faisceau de lumière dans l'appel à l'action ----------
-  const band = document.querySelector(".cta-band");
-  if (band) {
-    const beam = document.createElement("div");
-    beam.className = "beam"; beam.setAttribute("aria-hidden", "true");
-    band.prepend(beam);
-    gsap.fromTo(beam, { scaleY: 0, opacity: 0 }, {
-      scaleY: 1, opacity: 1, ease: "power2.out", duration: 1.6,
-      scrollTrigger: { trigger: band, start: "top 80%", once: true },
-    });
-  }
-
   // les polices et la carte modifient la mise en page : on recalcule
   });
   nettoyages.push(() => portee.revert());

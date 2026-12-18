@@ -24,11 +24,11 @@ export const SITE = {
 
 export const NAVIGATION = [
   { href: "a-propos.html", label: "À propos" },
-  { href: "actualites.html", label: "Actualités" },
+  // une seule entrée pour l'actualité de la sous-région et nos analyses ; des onglets relient les deux pages
+  { href: "actualites.html", label: "Actualités & analyses", pages: ["actualites.html", "analyses.html"] },
   { href: "formations.html", label: "Formations" },
   { href: "entreprises.html", label: "Entreprises" },
   { href: "marches.html", label: "Marchés" },
-  { href: "analyses.html", label: "Analyses" },
   { href: "ressources.html", label: "Ressources" },
 ] as const;
 

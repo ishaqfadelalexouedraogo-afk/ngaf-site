@@ -8,12 +8,14 @@ import { ACTUALITES, quand } from "../lib/actualites";
 const articles = ACTUALITES.articles;
 const pays = [...new Set(articles.flatMap((a) => a.pays))].sort();
 const sources = [...new Set(articles.map((a) => a.source))];
+import OngletsInfo from "../components/OngletsInfo.astro";
 ---
 <BaseLayout titre="Actualité économique de l'UEMOA" description="Les derniers titres de l'actualité économique et financière de l'UEMOA et de l'Afrique : BRVM, BCEAO, banques, entreprises, Burkina Faso, Côte d'Ivoire, Sénégal…" actif="actualites.html">
-  <PageHero fil="Actualités" titre="L'actualité économique de la sous-région" intro="Les derniers titres des médias et institutions économiques de l'UEMOA, rassemblés en un seul endroit. Chaque article se lit chez son éditeur." />
+  <PageHero fil="Actualités & analyses" titre="L'actualité économique de la sous-région" intro="Les derniers titres des médias et institutions économiques de l'UEMOA, rassemblés en un seul endroit. Chaque article se lit chez son éditeur." />
 
   <section class="section">
     <div class="container actus-page" data-actus>
+      <OngletsInfo actif="actualites" />
       <p class="marches-seance"><span class="marches-pastille" aria-hidden="true"></span>Mise à jour {quand(ACTUALITES.miseAJour)} (heure de Ouagadougou) · rafraîchie automatiquement plusieurs fois par jour</p>
       <div class="actus-filtres">
         <div class="analyses-filtres" role="group" aria-label="Zone">

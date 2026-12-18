@@ -1225,3 +1225,13 @@ a.tc-source:hover { text-decoration: underline; }
 .onglets-info a:hover { color: var(--navy-950); }
 .onglets-info a[aria-current="page"] { color: var(--navy-950); border-bottom-color: var(--gold); font-weight: 600; }
 @media (max-width: 720px) { .onglets-info a { padding: 10px 12px; font-size: 15px; } }
+
+/* La direction : sur téléphone, deux colonnes et des pastilles plus petites */
+@media (max-width: 720px) {
+  .direction-grid { grid-template-columns: 1fr 1fr; gap: 4px; }
+  .direction-grid .member { padding: 28px 12px 32px; }
+  .direction-grid .avatar { width: 88px; height: 88px; font-size: 30px; margin-bottom: 18px; }
+  .direction-grid .member h3 { font-size: 1.2rem; }
+  .direction-grid .member-role { font-size: 14px; margin-top: 10px; }
+  .direction-grid .member-bio { font-size: 14px; }
+}

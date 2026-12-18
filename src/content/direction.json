@@ -1,0 +1,34 @@
+[
+  {
+    "id": "alex-ouedraogo",
+    "ordre": 1,
+    "nom": "Alex OUEDRAOGO",
+    "titre": "Président-directeur général",
+    "role": "Fixe la stratégie de NextGen Africa Finance et la représente auprès de ses partenaires.",
+    "photo": null
+  },
+  {
+    "id": "rachid-isaac-mogmenga",
+    "ordre": 2,
+    "nom": "Rachid Isaac MOGMENGA",
+    "titre": "Directeur général adjoint",
+    "role": "Seconde le président dans la direction de la société au quotidien.",
+    "photo": null
+  },
+  {
+    "id": "adama-ouedraogo",
+    "ordre": 3,
+    "nom": "Adama OUEDRAOGO",
+    "titre": "Administrateur, analyste financier",
+    "role": "Siège au conseil d'administration et y apporte son regard d'analyste financier.",
+    "photo": null
+  },
+  {
+    "id": "razack-badaye-abdoul-kone",
+    "ordre": 4,
+    "nom": "Razack Badaye Abdoul KONE",
+    "titre": "Administrateur",
+    "role": "Siège au conseil d'administration de la société.",
+    "photo": null
+  }
+]

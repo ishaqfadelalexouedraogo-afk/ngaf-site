@@ -131,6 +131,9 @@ test.describe("Accueil", () => {
     await page.goto("a-propos.html");
     await expect(page.getByRole("heading", { name: "Ce qui nous distingue" })).toBeVisible();
     await expect(page.locator("#equipe .member").first()).toBeVisible();
+    await expect(page.locator("#direction .member")).toHaveCount(4);
+    await expect(page.locator("#direction .member").first()).toContainText("Alex OUEDRAOGO");
+    await expect(page.locator("#direction .member").first()).toContainText("Président-directeur général");
   });
 });
 

@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+
+interface Props { personne: CollectionEntry<"direction"> }
+const { nom, titre, role, photo } = Astro.props.personne.data;
+// en attendant la photo : initiales du prénom et du nom de famille (dernier mot, écrit en capitales)
+const mots = nom.split(" ");
+const initiales = (mots[0][0] + mots[mots.length - 1][0]).toUpperCase();
+const photos = import.meta.glob<{ default: ImageMetadata }>("../assets/equipe/*.{jpg,jpeg,png,webp}", { eager: true });
+const image = photo ? photos[`../assets/equipe/${photo}`]?.default : undefined;
+---
+<article class="member">
+  {image
+    ? <Image class="avatar" src={image} alt={nom} width={168} height={168} densities={[1, 2]} format="webp" />
+    : <span class="avatar" aria-hidden="true">{initiales}</span>}
+  <h3>{nom}</h3>
+  <p class="member-role">{titre}</p>
+  <p class="member-bio">{role}</p>
+</article>

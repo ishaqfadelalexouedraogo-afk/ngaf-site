@@ -2,10 +2,9 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// L'Afrique en particules : le continent se compose au chargement, puis son contour se dessine ;
-// le Burkina Faso et la Côte d'Ivoire sont mis en avant. Ensuite, des vagues parcourent le continent
-// en permanence, avec un reflet doré, y compris pendant le défilement de la page. Les particules
-// s'écartent au passage de la souris.
+// L'Afrique en points de lumière : le continent se compose au chargement. Ensuite, des ondes partent
+// de la BRVM (Abidjan) et traversent le continent, et une lueur relie Abidjan aux sept autres capitales
+// de l'UEMOA. Le curseur fait naître de petites ondes là où il passe.
 //
 // Le site navigue sans recharger la page (Astro ClientRouter) : l'animation démarre à chaque
 // arrivée sur l'accueil (« astro:page-load ») et s'arrête proprement avant de le quitter.
@@ -73,22 +72,36 @@ function demarrer(): void {
     const T = N + STARS;
     const px = new Float32Array(N), py = new Float32Array(N), k8 = new Uint8Array(N);
     ordre.forEach((src, i) => { px[i] = hx[src]; py[i] = hy[src]; k8[i] = kind[src]; });
-    const pz = new Float32Array(T);
-    const ox = new Float32Array(T), oy = new Float32Array(T), vx = new Float32Array(T), vy = new Float32Array(T);
-    const delay = new Float32Array(T), phase = new Float32Array(T), sx0 = new Float32Array(T), sy0 = new Float32Array(T);
+    const pz = new Float32Array(T), delay = new Float32Array(T), phase = new Float32Array(T), sx0 = new Float32Array(T), sy0 = new Float32Array(T);
     for (let i = 0; i < T; i++) {
       pz[i] = rand() * 2 - 1;
       delay[i] = rand() * 0.55;
       phase[i] = rand() * Math.PI * 2;
       sx0[i] = rand(); sy0[i] = rand();
     }
-    const centre = (k: number): [number, number] => { let x = 0, y = 0, n = 0; for (let i = 0; i < N; i++) if (k8[i] === k) { x += px[i]; y += py[i]; n++; } return [x / (n || 1), y / (n || 1)]; };
-    const [bfx, bfy] = centre(2), [cix, ciy] = centre(3);
     const debutGroupe = [0, 1, 2, 3, 4].map((k) => { const i = k8.findIndex((v) => v >= k); return i === -1 ? N : i; });
     const formes = (sel: string) => [...svg.querySelectorAll(sel)].map((p) => new Path2D(p.getAttribute("d") ?? ""));
-    const tousPays = formes("path.land, path.uemoa"), bfForme = formes("path.uemoa.bf"), ciForme = formes("path.uemoa.ci"), uemoaFormes = formes("path.uemoa");
+    const tousPays = formes("path.land, path.uemoa"), bfForme = formes("path.uemoa.bf"), uemoaFormes = formes("path.uemoa");
 
-    // ---------- Toile et couches précalculées ----------
+    // ---------- Géographie du récit : la BRVM à Abidjan, reliée aux sept autres pays de l'UEMOA ----------
+    const ABIDJAN = { x: 140, y: 327 }, OUAGA = { x: 165, y: 256 };
+    const villes = [...svg.querySelectorAll<SVGCircleElement>("circle.city")].map((c) => ({ x: +c.getAttribute("cx")!, y: +c.getAttribute("cy")! }));
+    villes.push(OUAGA);
+    // arc entre Abidjan et chaque capitale : courbe tendue vers le nord
+    const arcs = villes.map((v) => {
+      const dx = v.x - ABIDJAN.x, dy = v.y - ABIDJAN.y, l = Math.hypot(dx, dy) || 1;
+      const sens = dx >= 0 ? -1 : 1;
+      return { x0: ABIDJAN.x, y0: ABIDJAN.y, x1: v.x, y1: v.y, cx: (ABIDJAN.x + v.x) / 2 + sens * (dy / l) * l * 0.28, cy: (ABIDJAN.y + v.y) / 2 - sens * (dx / l) * l * 0.28 - l * 0.12 };
+    });
+    const surArc = (a: typeof arcs[number], u: number): [number, number] => {
+      const m = 1 - u;
+      return [m * m * a.x0 + 2 * m * u * a.cx + u * u * a.x1, m * m * a.y0 + 2 * m * u * a.cy + u * u * a.y1];
+    };
+    // distance de chaque point à Abidjan (en unités de la carte) : sert aux ondes et à la lumière
+    const dA = new Float32Array(N);
+    for (let i = 0; i < N; i++) dA[i] = Math.hypot(px[i] - ABIDJAN.x, py[i] - ABIDJAN.y);
+
+    // ---------- Toile et couche fixe ----------
     const canvas = document.createElement("canvas");
     canvas.className = "hero-particles";
     canvas.setAttribute("aria-hidden", "true");
@@ -97,69 +110,56 @@ function demarrer(): void {
     if (conteneur !== hero) canvas.classList.add("hero-particles-carte");
     conteneur.prepend(canvas);
     const ctx = canvas.getContext("2d")!;
-    const nouvelleCouche = () => document.createElement("canvas");
-    const contours = nouvelleCouche();   // frontières et pays mis en avant, dessinés une fois
-    const repos = nouvelleCouche();      // particules au repos, dessinées une fois
-    const halo = nouvelleCouche();       // halo doré réutilisable
+    const fixe = document.createElement("canvas");   // continent en points, frontières et arcs : dessinés une seule fois
+    const halo = document.createElement("canvas");   // halo doré réutilisable
     halo.width = halo.height = 128;
     {
       const h = halo.getContext("2d")!;
       const g = h.createRadialGradient(64, 64, 0, 64, 64, 64);
-      g.addColorStop(0, "rgba(217,182,114,1)"); g.addColorStop(1, "rgba(217,182,114,0)");
+      g.addColorStop(0, "rgba(255,226,160,1)"); g.addColorStop(0.35, "rgba(217,182,114,.45)"); g.addColorStop(1, "rgba(217,182,114,0)");
       h.fillStyle = g; h.fillRect(0, 0, 128, 128);
     }
-    let W = 0, H = 0, dpr = 1, scale = 1, mx = 0, my = 0, reposAJour = false;
+    let W = 0, H = 0, dpr = 1, scale = 1, mx = 0, my = 0, fixeAJour = false;
 
     // continent, autres pays de l'UEMOA, Burkina Faso, Côte d'Ivoire
-    const COLORS = ["rgb(255,240,205)", "rgb(255,236,190)", "rgb(255,255,250)", "rgb(255,246,220)"];
-    const ALPHA = [0.38, 0.5, 0.9, 0.8];
-    const SIZE = [1.25, 1.4, 1.8, 1.7];
-    const taille = (i: number) => SIZE[k8[i]] * (0.85 + scale * 0.5) * (0.8 + 0.2 * (pz[i] + 1));
+    const COLORS = ["rgb(217,182,114)", "rgb(236,206,146)", "rgb(255,246,224)", "rgb(250,228,180)"];
+    const ALPHA = [0.62, 0.88, 1, 0.95];
+    const SIZE = [1.5, 1.7, 2, 1.9];
+    // la lumière vient de la BRVM : les points s'éteignent doucement en s'éloignant d'Abidjan
+    const lumiere = (i: number) => (k8[i] === 0 ? 0.5 + 0.5 * Math.exp(-dA[i] / 480) : 1);
+    const taille = (i: number) => SIZE[k8[i]] * (0.8 + scale * 0.55) * (0.8 + 0.2 * (pz[i] + 1));
 
-    // Les couches précalculées ne couvrent que le cadre de la carte (X0, Y0 : son coin, en pixels de la toile).
-    // Sur petit appareil, elles sont préparées en résolution standard puis agrandies : deux fois moins de pixels.
     let X0 = 0, Y0 = 0, dprCouche = 1;
-    const cadre = () => ({ x: mx, y: my - 24, w: VB.w * scale, h: VB.h * scale + 48 });
-    const dessinerContours = () => {
+    const cadre = () => ({ x: mx - 10, y: my - 10, w: VB.w * scale + 20, h: VB.h * scale + 20 });
+    const dessinerFixe = () => {
       const f = cadre();
-      contours.width = Math.ceil(f.w * dprCouche) + 2; contours.height = Math.ceil(f.h * dprCouche) + 2;
-      const c = contours.getContext("2d")!;
+      fixe.width = Math.ceil(f.w * dprCouche); fixe.height = Math.ceil(f.h * dprCouche);
+      const c = fixe.getContext("2d")!;
+      // dans le repère de la carte
       c.setTransform(dprCouche * scale, 0, 0, dprCouche * scale, dprCouche * (mx - VB.x * scale - f.x), dprCouche * (my - VB.y * scale - f.y));
       c.lineJoin = "round";
-      // continent doré en volume : dégradé or, ombre portée, puis reflet clair en haut à gauche
-      const or = c.createLinearGradient(40, 0, 620, 740);
-      or.addColorStop(0, "#F1D9A2"); or.addColorStop(0.35, "#DDB872"); or.addColorStop(0.7, "#B89050"); or.addColorStop(1, "#7A5A24");
-      c.save();
-      c.shadowColor = "rgba(0,0,0,0.55)"; c.shadowBlur = 30 * dprCouche; c.shadowOffsetY = 18 * dprCouche;
-      c.fillStyle = or; tousPays.forEach((f) => c.fill(f));
-      c.restore();
-      // second passage sans ombre : chaque pays projetait son ombre sur ses voisins
-      c.fillStyle = or; tousPays.forEach((f) => c.fill(f));
-      const reflet = c.createLinearGradient(0, 0, 700, 740);
-      reflet.addColorStop(0, "rgba(255,255,255,0.3)"); reflet.addColorStop(0.4, "rgba(255,255,255,0)");
-      c.fillStyle = reflet; tousPays.forEach((f) => c.fill(f));
-      // frontières fines et pays mis en avant
-      c.lineWidth = 0.8 / scale; c.strokeStyle = "rgba(3,13,39,0.28)";
-      tousPays.forEach((f) => c.stroke(f));
-      c.fillStyle = "rgba(255,244,214,0.16)"; uemoaFormes.forEach((f) => c.fill(f));
-      c.fillStyle = "rgba(255,241,208,0.6)"; ciForme.forEach((f) => c.fill(f));
-      c.fillStyle = "rgba(255,247,226,0.88)"; bfForme.forEach((f) => c.fill(f));
-      c.lineWidth = 2 / scale;
-      c.strokeStyle = "rgba(255,250,235,0.95)"; ciForme.forEach((f) => c.stroke(f));
-      c.strokeStyle = "rgba(255,255,255,1)"; bfForme.forEach((f) => c.stroke(f));
-    };
-    // image au repos : contours et particules fusionnés en une seule couche
-    const dessinerRepos = () => {
-      const f = cadre();
-      repos.width = contours.width; repos.height = contours.height;
-      const c = repos.getContext("2d")!;
-      c.drawImage(contours, 0, 0);
+      c.fillStyle = "rgba(217,182,114,0.05)"; tousPays.forEach((p) => c.fill(p));
+      c.fillStyle = "rgba(240,214,160,0.08)"; uemoaFormes.forEach((p) => c.fill(p));
+      c.lineWidth = 1 / scale; c.strokeStyle = "rgba(240,214,160,0.38)"; uemoaFormes.forEach((p) => c.stroke(p));
+      c.lineWidth = 1.6 / scale; c.strokeStyle = "rgba(255,250,235,0.9)"; bfForme.forEach((p) => c.stroke(p));
+      // arcs fins entre Abidjan et les capitales
+      c.lineWidth = 1.1 / scale; c.strokeStyle = "rgba(255,236,196,0.42)";
+      for (const a of arcs) { c.beginPath(); c.moveTo(a.x0, a.y0); c.quadraticCurveTo(a.cx, a.cy, a.x1, a.y1); c.stroke(); }
+      // points du continent, groupés par couleur
       c.setTransform(dprCouche, 0, 0, dprCouche, -f.x * dprCouche, -f.y * dprCouche);
       for (let k = 0; k < 4; k++) {
-        c.fillStyle = COLORS[k]; c.globalAlpha = ALPHA[k] * 0.875;
-        for (let i = debutGroupe[k]; i < debutGroupe[k + 1]; i++) { const s = taille(i); c.fillRect(mx + px[i] * scale, my + py[i] * scale, s, s); }
+        c.fillStyle = COLORS[k];
+        for (let i = debutGroupe[k]; i < debutGroupe[k + 1]; i++) {
+          c.globalAlpha = ALPHA[k] * lumiere(i);
+          const s = taille(i);
+          c.beginPath(); c.arc(mx + px[i] * scale, my + py[i] * scale, s / 2, 0, Math.PI * 2); c.fill();
+        }
       }
-      reposAJour = true;
+      c.globalAlpha = 1;
+      // capitales
+      c.fillStyle = "rgb(255,246,224)";
+      for (const v of villes) { c.beginPath(); c.arc(mx + v.x * scale, my + v.y * scale, 2.4, 0, Math.PI * 2); c.fill(); }
+      fixeAJour = true;
     };
     const layout = (): void => {
       dpr = Math.min(window.devicePixelRatio || 1, modeste ? 1.5 : 2);
@@ -169,10 +169,9 @@ function demarrer(): void {
       scale = Math.min(sr.width / VB.w, sr.height / VB.h);
       mx = sr.left - hr.left + (sr.width - VB.w * scale) / 2;
       my = sr.top - hr.top + (sr.height - VB.h * scale) / 2;
-      dprCouche = modeste ? 1 : dpr;
+      dprCouche = modeste ? Math.min(dpr, 1.5) : dpr;
       X0 = Math.round(cadre().x * dpr); Y0 = Math.round(cadre().y * dpr);
-      dessinerContours();
-      reposAJour = false;
+      fixeAJour = false;
     };
     layout();
     const observateur = new ResizeObserver(layout);
@@ -180,46 +179,29 @@ function demarrer(): void {
     observateur.observe(svg);
     document.fonts?.ready.then(layout);
 
-    // ---------- Souris ----------
-    let mouseX = -9999, mouseY = -9999, dernierMouvement = -1e9;
+    // ---------- Ondes ----------
+    // Une onde part de la BRVM toutes les 3,4 secondes et traverse le continent en s'affaiblissant.
+    // Le curseur fait naître de petites ondes locales là où il passe sur la carte.
+    const PERIODE = 3400, VIE = 7600, RMAX = 860, LARGEUR = 18;
+    type Onde = { x: number; y: number; debut: number; vie: number; rmax: number; force: number };
+    const ondesCurseur: Onde[] = [];
+    let derniereOndeCurseur = 0;
     hero.addEventListener("pointermove", (e) => {
+      const now = performance.now();
+      if (now - derniereOndeCurseur < 320) return;
       const r = conteneur.getBoundingClientRect();
-      mouseX = e.clientX - r.left; mouseY = e.clientY - r.top;
-      dernierMouvement = performance.now();
+      const x = (e.clientX - r.left - mx) / scale, y = (e.clientY - r.top - my) / scale;
+      if (x < 0 || y < 0 || x > VB.w || y > VB.h) return;
+      derniereOndeCurseur = now;
+      ondesCurseur.push({ x, y, debut: now, vie: 1500, rmax: 150, force: 0.85 });
+      if (ondesCurseur.length > 6) ondesCurseur.shift();
     }, { passive: true });
-    hero.addEventListener("pointerleave", () => { mouseX = mouseY = -9999; });
 
     // ---------- Rendu ----------
     const start = performance.now();
     const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
-    let running = true, derniereImage = 0, agitation = 1, visible = true;
-
-    // Vagues : le continent est découpé en fines bandes verticales, chacune décalée selon deux ondes
-    // qui se superposent. Toutes les couches (contours, particules, halos, repères) suivent la même onde.
-    const BANDE = mobile ? 5 : modeste ? 4 : 3;          // largeur d'une bande, en pixels écran
-    let decalages = new Float32Array(0);                 // décalage vertical de chaque bande pour l'image en cours
-    const vagueEn = (x: number): number => {
-      const i = Math.floor((x - mx) / BANDE);
-      return decalages[Math.min(Math.max(i, 0), decalages.length - 1)] ?? 0;
-    };
-    const calculerVagues = (t: number): void => {
-      const n = Math.ceil((VB.w * scale) / BANDE) + 1;
-      if (decalages.length !== n) decalages = new Float32Array(n);
-      const a1 = 7 * Math.max(scale, 0.55), a2 = 2.6 * Math.max(scale, 0.55);   // houle douce
-      for (let i = 0; i < n; i++) {
-        const x = i * BANDE;
-        decalages[i] = a1 * Math.sin(x * 0.022 - t * 0.0011) + a2 * Math.sin(x * 0.061 + t * 0.0015 + 1.3);
-      }
-    };
-    // recopie une couche précalculée en la faisant onduler, bande par bande (toile en pixels réels)
-    const onduler = (source: HTMLCanvasElement): void => {
-      const k = dpr / dprCouche;
-      const pas = Math.max(1, Math.round(BANDE * dprCouche));
-      for (let x = 0, i = 0; x < source.width; x += pas, i++) {
-        const l = Math.min(pas, source.width - x);
-        ctx.drawImage(source, x, 0, l, source.height, X0 + x * k, Y0 + (decalages[i] ?? 0) * dpr, l * k, source.height * k);
-      }
-    };
+    let running = true, derniereImage = 0, visible = true;
+    const INTRO = 2600;
 
     function frame(now: number): void {
       if (!running) return;
@@ -228,127 +210,149 @@ function demarrer(): void {
       derniereImage = now;
 
       const t = now - start;
-      const intro = Math.min(1, t / 2600);
-      const lines = Math.min(1, Math.max(0, (t - 1500) / 1400));   // les contours apparaissent après l'assemblage
-      calculerVagues(t);
-      // calcul particule par particule seulement pendant l'assemblage ou au passage de la souris ;
-      // le reste du temps, on fait onduler l'image déjà dessinée (beaucoup plus léger)
-      const actif = intro < 1 || now - dernierMouvement < 1500 || agitation > 0.05;
+      const intro = Math.min(1, t / INTRO);
+      const lignes = Math.min(1, Math.max(0, (t - 1500) / 1400));   // arcs et étiquettes après l'assemblage
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // halos : Burkina Faso et Côte d'Ivoire
-      const pulse = 0.6 + 0.4 * Math.sin(t * 0.0021);
-      const dessinerHalo = (x: number, y: number, rayon: number, a: number) => {
-        if (a <= 0.005) return;
-        const r = rayon * scale + 30, cx = mx + x * scale;
-        ctx.globalAlpha = a;
-        ctx.drawImage(halo, cx - r, my + y * scale + vagueEn(cx) - r, r * 2, r * 2);
-      };
-      dessinerHalo(bfx, bfy, 120, 0.30 * pulse * intro);
-      dessinerHalo(cix, ciy, 110, 0.22 * (1.4 - pulse) * intro);
+      // halo de la BRVM
+      const ax = mx + ABIDJAN.x * scale, ay = my + ABIDJAN.y * scale;
+      const pouls = 0.75 + 0.25 * Math.sin(t * 0.0019);
+      {
+        const r = 150 * scale + 24;
+        ctx.globalAlpha = 0.32 * pouls * intro;
+        ctx.drawImage(halo, ax - r, ay - r, r * 2, r * 2);
+      }
 
-      if (actif) {
-        reposAJour = reposAJour && intro >= 1;
-        // contours ondulés
-        if (lines > 0) {
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.globalAlpha = lines;
-          onduler(contours);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        const R = 80 * Math.max(scale, 0.6), R2 = R * R;
-        let energie = 0;
+      if (intro < 1) {
+        // assemblage : chaque point rejoint sa place
         for (let k = 0; k < 4; k++) {
           ctx.fillStyle = COLORS[k];
-          const base = ALPHA[k];
-          let alphaCourant = -1;
           for (let i = debutGroupe[k]; i < debutGroupe[k + 1]; i++) {
-            let x = mx + px[i] * scale;
-            let y = my + py[i] * scale + vagueEn(x);
-            // assemblage au chargement
-            const a = intro < 1 ? easeOut(Math.min(1, Math.max(0, (intro - delay[i]) / (1 - delay[i] + 1e-6)))) : 1;
-            if (a < 1) { x = sx0[i] * W + (x - sx0[i] * W) * a; y = sy0[i] * H + (y - sy0[i] * H) * a; }
-            // la souris écarte les particules, un ressort les ramène
-            const ddx = x + ox[i] - mouseX, ddy = y + oy[i] - mouseY, d2 = ddx * ddx + ddy * ddy;
-            if (d2 < R2) { const n = Math.sqrt(d2) || 1; const f = (1 - n / R) * 2.2; vx[i] += (ddx / n) * f; vy[i] += (ddy / n) * f; }
-            if (vx[i] !== 0 || ox[i] !== 0 || vy[i] !== 0 || oy[i] !== 0) {
-              vx[i] = (vx[i] - ox[i] * 0.06) * 0.86; vy[i] = (vy[i] - oy[i] * 0.06) * 0.86;
-              ox[i] += vx[i]; oy[i] += vy[i];
-              const e = Math.abs(ox[i]) + Math.abs(oy[i]);
-              if (e < 0.01 && Math.abs(vx[i]) + Math.abs(vy[i]) < 0.01) { ox[i] = oy[i] = vx[i] = vy[i] = 0; } else energie += e;
-            }
-            // transparence arrondie : moins de changements d'état, beaucoup plus rapide
-            const alpha = Math.round(base * (0.25 + 0.75 * a) * 16) / 16;
-            if (alpha !== alphaCourant) { ctx.globalAlpha = alpha; alphaCourant = alpha; }
+            const a = easeOut(Math.min(1, Math.max(0, (intro - delay[i]) / (1 - delay[i] + 1e-6))));
+            const x = mx + px[i] * scale, y = my + py[i] * scale;
+            ctx.globalAlpha = Math.round(ALPHA[k] * lumiere(i) * (0.25 + 0.75 * a) * 16) / 16;
             const s = taille(i);
-            ctx.fillRect(x + ox[i], y + oy[i], s, s);
+            ctx.fillRect(sx0[i] * W + (x - sx0[i] * W) * a - s / 2, sy0[i] * H + (y - sy0[i] * H) * a - s / 2, s, s);
           }
         }
-        agitation = energie / Math.max(1, N) * 50;
       } else {
-        if (!reposAJour) dessinerRepos();
-        // continent ondulé (une seule couche), puis reflet doré appliqué sur ce qui est déjà dessiné
+        if (!fixeAJour) dessinerFixe();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.globalAlpha = 1;
-        onduler(repos);
-        const bw = repos.width * (dpr / dprCouche), bh = repos.height * (dpr / dprCouche);
-        // le reflet traverse le continent d'ouest en est toutes les 7 secondes environ
-        const cycle = (t % 7000) / 7000;
-        const rx = X0 + (cycle * 1.6 - 0.3) * bw, larg = 150 * scale * dpr + 40;
-        const g = ctx.createLinearGradient(rx - larg, Y0, rx + larg, Y0 + bh * 0.35);
-        g.addColorStop(0, "rgba(255,244,214,0)"); g.addColorStop(0.5, "rgba(255,244,214,0.5)"); g.addColorStop(1, "rgba(255,244,214,0)");
-        ctx.globalCompositeOperation = "source-atop";
-        ctx.fillStyle = g;
-        ctx.fillRect(X0, Y0, bw, bh);
-        ctx.globalCompositeOperation = "source-over";
+        const k = dpr / dprCouche;
+        ctx.drawImage(fixe, X0, Y0, fixe.width * k, fixe.height * k);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        // scintillement : quelques particules s'illuminent à tour de rôle
-        const pas = 18, decalage = Math.floor(t / 90) % pas;
-        ctx.fillStyle = "rgb(255,248,230)";
-        for (let i = decalage; i < N; i += pas) {
-          const lueur = Math.sin(t * 0.004 + phase[i] * 3);
-          if (lueur < 0.55) continue;
-          ctx.globalAlpha = (lueur - 0.55) * 1.6;
-          const s = taille(i), x = mx + px[i] * scale;
-          ctx.fillRect(x, my + py[i] * scale + vagueEn(x), s, s);
+
+        // ondes de la BRVM : la première part à la fin de l'assemblage
+        const tO = t - INTRO;
+        const rayons: Array<[number, number]> = [];
+        for (let n = Math.floor(tO / PERIODE); n >= 0; n--) {
+          const age = tO - n * PERIODE;
+          if (age > VIE) break;
+          const r = RMAX * easeOut(age / VIE) ** 0.85;
+          rayons.push([r, Math.pow(1 - age / VIE, 1.3)]);
+        }
+        // anneau très discret sur l'océan, pour qu'on lise l'onde en entier
+        ctx.lineWidth = 1;
+        for (const [r, f] of rayons) {
+          ctx.strokeStyle = "rgb(255,236,196)"; ctx.globalAlpha = 0.11 * f;
+          ctx.beginPath(); ctx.arc(ax, ay, r * scale, 0, Math.PI * 2); ctx.stroke();
+        }
+        const curseur = ondesCurseur.filter((o) => now - o.debut < o.vie).map((o) => {
+          const u = (now - o.debut) / o.vie;
+          return { x: o.x, y: o.y, r: o.rmax * easeOut(u), f: o.force * (1 - u) };
+        });
+        // points traversés par une onde : plus clairs, plus gros, légèrement soulevés
+        ctx.fillStyle = "rgb(255,236,192)";
+        const L2 = LARGEUR * LARGEUR;
+        for (let i = 0; i < N; i++) {
+          let I = 0, dxo = 0, dyo = 0;
+          for (const [r, f] of rayons) {
+            const e = dA[i] - r;
+            if (e > -3 * LARGEUR && e < 3 * LARGEUR) {
+              const g = Math.exp(-(e * e) / L2) * f;
+              I += g;
+              const l = dA[i] || 1;
+              dxo += ((px[i] - ABIDJAN.x) / l) * g * 4; dyo += ((py[i] - ABIDJAN.y) / l) * g * 4;
+            }
+          }
+          for (const o of curseur) {
+            const ddx = px[i] - o.x, ddy = py[i] - o.y;
+            if (Math.abs(ddx) > o.r + 40 || Math.abs(ddy) > o.r + 40) continue;
+            const d = Math.hypot(ddx, ddy), e = d - o.r;
+            if (e > -36 && e < 36) { const g = Math.exp(-(e * e) / 160) * o.f; I += g; dxo += (ddx / (d || 1)) * g * 3; dyo += (ddy / (d || 1)) * g * 3; }
+          }
+          if (I < 0.05) continue;
+          ctx.globalAlpha = Math.min(0.85, Math.round(I * 0.8 * 16) / 16);
+          const s = taille(i) * (1 + 0.4 * Math.min(1, I));
+          ctx.beginPath(); ctx.arc(mx + (px[i] + dxo) * scale, my + (py[i] + dyo) * scale, s / 2, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // flux : une lueur part d'Abidjan vers chaque capitale, l'une après l'autre
+        for (let j = 0; j < arcs.length; j++) {
+          const cycle = ((tO + j * 640) % 5200) / 5200;
+          const u = cycle / 0.42;               // trajet pendant 42 % du cycle, puis repos
+          if (u > 1.25) continue;
+          const a = arcs[j];
+          for (let q = 0; q < 9; q++) {
+            const uu = u - q * 0.025;
+            if (uu < 0 || uu > 1) continue;
+            const [x, y] = surArc(a, uu);
+            ctx.globalAlpha = (1 - q / 9) * 0.95 * (u > 1 ? 1 - (u - 1) / 0.25 : 1);
+            ctx.fillStyle = "rgb(255,246,226)";
+            const s = (2.6 - q * 0.2) * (0.8 + scale * 0.4);
+            ctx.beginPath(); ctx.arc(mx + x * scale, my + y * scale, s, 0, Math.PI * 2); ctx.fill();
+          }
+          // la capitale s'allume à l'arrivée
+          if (u > 1 && u < 1.25) {
+            const g = 1 - (u - 1) / 0.25, cx = mx + a.x1 * scale, cy = my + a.y1 * scale;
+            ctx.globalAlpha = 0.5 * g; ctx.strokeStyle = "rgb(255,246,226)"; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.arc(cx, cy, 3 + 10 * (1 - g), 0, Math.PI * 2); ctx.stroke();
+          }
         }
       }
 
-      // repère de la BRVM (Abidjan), comme dans la légende
-      {
-        const ax = mx + 160 * scale, ay = my + 337 * scale + vagueEn(ax);
-        const ring = (t / 2200) % 1;
-        ctx.strokeStyle = "#fff";
-        ctx.globalAlpha = intro; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.arc(ax, ay, 5.5, 0, Math.PI * 2); ctx.stroke();
-        ctx.globalAlpha = intro * (1 - ring); ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.arc(ax, ay, 6 + 16 * ring, 0, Math.PI * 2); ctx.stroke();
-      }
-      // étiquettes reliées par un trait fin : Burkina Faso et Côte d'Ivoire
-      if (lines > 0 && W > 720) {
-        const etiquette = (x: number, y: number, lx: number, ly: number, text: string, color: string) => {
-          const ax0 = mx + x * scale, ay = my + y * scale + vagueEn(ax0);
-          const bx0 = mx + lx * scale, by0 = my + ly * scale + vagueEn(ax0);
-          ctx.globalAlpha = lines;
-          ctx.strokeStyle = color; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(ax0, ay); ctx.lineTo(bx0, by0); ctx.lineTo(bx0 + (lx < x ? -14 : 14), by0); ctx.stroke();
-          ctx.beginPath(); ctx.arc(ax0, ay, 2.5, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
-          ctx.font = "500 14px Sora, system-ui, sans-serif";
-          ctx.textBaseline = "middle"; ctx.textAlign = lx < x ? "right" : "left";
-          const tx = bx0 + (lx < x ? -20 : 20);
-          // étiquette sur pastille bleu nuit, lisible sur le continent doré comme sur le fond
-          const lt = ctx.measureText(text).width, px0 = lx < x ? tx - lt - 10 : tx - 10;
-          ctx.fillStyle = "rgba(3,13,39,0.88)";
-          ctx.beginPath(); ctx.roundRect(px0, by0 - 13, lt + 20, 26, 13); ctx.fill();
-          ctx.fillStyle = color; ctx.fillText(text, tx, by0);
+      // la BRVM : cœur lumineux
+      ctx.globalAlpha = intro;
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(ax, ay, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(ax, ay, 7.5, 0, Math.PI * 2); ctx.stroke();
+
+      // étiquettes posées sur la carte, reliées par un trait fin
+      if (lignes > 0) {
+        const petit = W < 720;
+        const etiquette = (x: number, y: number, lx: number, ly: number, texte: string, sous: string) => {
+          const x0 = mx + x * scale, y0 = my + y * scale, x1 = mx + lx * scale, y1 = my + ly * scale;
+          const gauche = lx < x;
+          ctx.globalAlpha = lignes;
+          ctx.strokeStyle = "rgba(255,246,226,.7)"; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+          ctx.font = `600 ${petit ? 12 : 14}px Sora, system-ui, sans-serif`;
+          const l1 = ctx.measureText(texte).width;
+          ctx.font = `400 ${petit ? 11 : 12.5}px Sora, system-ui, sans-serif`;
+          const l2 = sous ? ctx.measureText(sous).width : 0;
+          const lw = Math.max(l1, l2) + 24, lh = sous ? (petit ? 40 : 46) : (petit ? 26 : 30);
+          const bx = gauche ? x1 - lw : x1, by = y1 - lh / 2;
+          ctx.fillStyle = "rgba(3,13,39,.86)"; ctx.strokeStyle = "rgba(240,214,160,.45)";
+          ctx.beginPath(); ctx.roundRect(bx, by, lw, lh, 10); ctx.fill(); ctx.stroke();
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillStyle = "rgb(255,246,226)";
+          ctx.font = `600 ${petit ? 12 : 14}px Sora, system-ui, sans-serif`;
+          ctx.fillText(texte, bx + 12, sous ? by + lh * 0.33 : y1);
+          if (sous) {
+            ctx.fillStyle = "rgba(240,214,160,.95)";
+            ctx.font = `400 ${petit ? 11 : 12.5}px Sora, system-ui, sans-serif`;
+            ctx.fillText(sous, bx + 12, by + lh * 0.7);
+          }
         };
-        etiquette(bfx, bfy, bfx + 70, bfy - 150, "Burkina Faso", "rgb(252,238,205)");
-        etiquette(cix, ciy + 8, cix - 20, ciy + 120, "Côte d'Ivoire", "rgb(232,200,135)");
-        ctx.textAlign = "left";
+        etiquette(ABIDJAN.x, ABIDJAN.y, ABIDJAN.x + (petit ? 70 : -50), ABIDJAN.y + 95, "BRVM", "Abidjan, Côte d'Ivoire");
+        etiquette(OUAGA.x, OUAGA.y, OUAGA.x + 85, OUAGA.y - 120, "Burkina Faso", "notre point de départ");
       }
+
       // étoiles de fond
       ctx.fillStyle = "#fff";
       for (let i = N; i < T; i++) {

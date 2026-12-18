@@ -124,23 +124,32 @@ p { margin: 0; }
 /* Carte de l'Afrique */
 .hero-figure { margin: 0; position: relative; }
 .hero-map { width: 100%; height: auto; max-height: 640px; overflow: visible; display: block; }
-.map-rings circle { fill: none; stroke: rgba(255,255,255,.09); stroke-width: 1.2; }
-.map-rings circle:nth-child(3), .map-rings circle:nth-child(6) { stroke: rgba(217,182,114,.3); }
-.hero-map .land { fill: url(#map-land); stroke: rgba(3,13,39,.28); stroke-width: 1; stroke-linejoin: round; }
-.hero-map .uemoa { fill: #E8CB8F; stroke: rgba(3,13,39,.6); stroke-width: 1; stroke-linejoin: round; transition: fill .2s; }
-.hero-map .uemoa:hover { fill: #B89050; }
-.hero-map .uemoa.bf { fill: #FFF7E2; stroke: #fff; stroke-width: 2; }
-.hero-map .uemoa.ci { fill: #F6E2B2; stroke: #FFFAEB; stroke-width: 2; }
-.hero-map .link { fill: none; stroke: #fff; stroke-width: 1.6; stroke-dasharray: 4 5; opacity: .8; }
-.hero-map .city { fill: #fff; stroke: var(--navy-950); stroke-width: 1.5; }
-.hero-map .hub { fill: var(--navy-950); stroke: #fff; stroke-width: 3; }
-.hero-map .pulse { fill: none; stroke: #fff; stroke-width: 1.5; }
+.map-rings circle { fill: none; stroke: rgba(255,236,196,.07); stroke-width: 1; }
+.map-rings circle:nth-child(2), .map-rings circle:nth-child(4) { stroke: rgba(255,236,196,.13); }
+/* carte fixe, même style que l'animation : continent en points dorés, UEMOA plus clair, Burkina Faso cerné */
+.hero-map .land { fill: url(#map-points); stroke: none; }
+.hero-map .uemoa { fill: url(#map-points-uemoa); stroke: rgba(240,214,160,.38); stroke-width: 1; stroke-linejoin: round; }
+.hero-map .uemoa.bf { fill: url(#map-points-bf); stroke: rgba(255,250,235,.9); stroke-width: 1.6; }
+.hero-map .arc { fill: none; stroke: rgba(255,236,196,.42); stroke-width: 1.1; }
+.hero-map .city { fill: #FFF6E0; stroke: none; }
+/* sur téléphone, les étiquettes de la carte fixe seraient trop petites : la légende les remplace */
+@media (max-width: 720px) {
+  .hero-map .map-label { display: none; }
+  .hero:not(.has-particles) .map-legend { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; margin-top: 12px; }
+}
+.hero-map .hub { fill: none; stroke: #fff; stroke-width: 1.5; }
+.hero-map .hub-coeur { fill: #fff; }
+.hero-map .pulse { fill: none; stroke: #fff; stroke-width: 1.2; }
+.hero-map .map-label path { fill: none; stroke: rgba(255,246,226,.7); stroke-width: 1; }
+.hero-map .map-label rect { fill: rgba(3,13,39,.86); stroke: rgba(240,214,160,.45); stroke-width: 1; }
+.hero-map .map-label text { font: 600 19px var(--sans); fill: #FFF6E2; }
+.hero-map .map-label .sous { font-weight: 400; font-size: 16px; fill: rgba(240,214,160,.95); }
 .map-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; margin-top: 12px; font-size: 13.5px; color: rgba(255,255,255,.78); }
 .map-legend span { display: inline-flex; align-items: center; gap: 8px; }
 .key { display: inline-block; width: 12px; height: 12px; }
-.key-uemoa { background: #E2C17D; border-radius: 2px; }
-.key-bf { background: #FFF7E2; border-radius: 2px; }
-.key-ci { background: #F6E2B2; border-radius: 2px; }
+.key-uemoa { background: #ECCE92; border-radius: 2px; }
+.key-bf { background: #FFF6E0; border-radius: 2px; outline: 1.5px solid #fff; outline-offset: 1px; }
+.key-ci { background: #FAE4B4; border-radius: 2px; }
 .key-hub { border-radius: 50%; border: 2.5px solid #fff; background: var(--navy-950); }
 
 /* ---------- Approche ---------- */

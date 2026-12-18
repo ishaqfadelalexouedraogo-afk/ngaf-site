@@ -1,0 +1,12 @@
+---
+// Onglets entre les deux pages de « Actualités & analyses ».
+interface Props { actif: "actualites" | "analyses" }
+const { actif } = Astro.props;
+const onglets = [
+  { cle: "actualites", href: "actualites.html", label: "Actualités" },
+  { cle: "analyses", href: "analyses.html", label: "Analyses" },
+] as const;
+---
+<nav class="onglets-info" aria-label="Actualités et analyses">
+  {onglets.map((o) => <a href={o.href} aria-current={o.cle === actif ? "page" : undefined}>{o.label}</a>)}
+</nav>

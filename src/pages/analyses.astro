@@ -8,12 +8,14 @@ import { dateAnalyse, parDate, tempsLecture } from "../lib/analyses";
 const analyses = (await getCollection("analyses")).sort(parDate);
 const [une, ...autres] = analyses;
 const themes = [...new Set(analyses.map((a) => a.data.theme))];
+import OngletsInfo from "../components/OngletsInfo.astro";
 ---
 <BaseLayout titre="Analyses économiques et financières" description="Les analyses de NextGen Africa Finance : marchés de la BRVM, économie de l'UEMOA et finance des entreprises, expliqués simplement et sourcés." actif="analyses.html">
-  <PageHero fil="Analyses" titre="Analyses économiques et financières" intro="Marchés, économie de l'UEMOA, finance des entreprises&nbsp;: nos analyses expliquent l'actualité sans jargon. Chaque chiffre cité renvoie à sa source." />
+  <PageHero fil="Actualités & analyses" titre="Analyses économiques et financières" intro="Marchés, économie de l'UEMOA, finance des entreprises&nbsp;: nos analyses expliquent l'actualité sans jargon. Chaque chiffre cité renvoie à sa source." />
 
   <section class="section">
     <div class="container">
+      <OngletsInfo actif="analyses" />
       <nav class="analyses-filtres" aria-label="Filtrer par thème" data-filtres>
         <button type="button" aria-pressed="true" data-theme="">Tout</button>
         {themes.map((t) => <button type="button" aria-pressed="false" data-theme={t}>{t}</button>)}

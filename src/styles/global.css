@@ -1221,3 +1221,10 @@ a.tc-source:hover { text-decoration: underline; }
   .recherche-cat { grid-row: auto; }
 }
 .offre-session a { color: var(--royal); margin-left: 4px; white-space: nowrap; }
+
+/* Onglets « Actualités & analyses » */
+.onglets-info { display: flex; gap: 4px; margin: 0 0 28px; border-bottom: 1px solid var(--line, rgba(3,13,39,.12)); overflow-x: auto; }
+.onglets-info a { padding: 12px 18px; font: 500 16px var(--sans); color: #4A5468; text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.onglets-info a:hover { color: var(--navy-950); }
+.onglets-info a[aria-current="page"] { color: var(--navy-950); border-bottom-color: var(--gold); font-weight: 600; }
+@media (max-width: 720px) { .onglets-info a { padding: 10px 12px; font-size: 15px; } }

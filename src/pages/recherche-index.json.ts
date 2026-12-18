@@ -12,6 +12,8 @@ export const GET: APIRoute = async () => {
   const pages: Entree[] = [
     { t: "Accueil", u: "index.html", c: "Page" },
     ...NAVIGATION.map((l) => ({ t: l.label, u: l.href, c: "Page" as const })),
+    { t: "Actualités de l'UEMOA", u: "actualites.html", c: "Page", k: "actualité économie presse" },
+    { t: "Analyses", u: "analyses.html", c: "Page", k: "articles marchés économie" },
     { t: "Simulateur d'épargne", u: "simulateur.html", c: "Page", k: "épargne placement intérêts composés calcul" },
     { t: "Glossaire", u: "glossaire.html", c: "Page", k: "définitions lexique" },
     { t: "Agenda", u: "agenda.html", c: "Page", k: "dates événements" },

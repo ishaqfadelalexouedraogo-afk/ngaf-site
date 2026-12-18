@@ -90,7 +90,15 @@ export function lireCote(texte) {
     // ligne suivante : code du secteur, et parfois la fin du nom
     const suite = (lignes[i + 1] ?? "").match(/^\s*([A-Z]{2,3})\b\s*(.*)$/);
     let secteur = null;
-    if (suite && SECTEUR_CODE[suite[1]]) { secteur = SECTEUR_CODE[suite[1]]; if (suite[2].trim()) nom += ` ${suite[2].trim()}`; }
+    // la ligne suivante peut aussi porter la fin d'un montant trop long (« 1 394 374 » puis « 965 ») :
+    // le texte complète le nom, les chiffres complètent la valeur échangée
+    let finValeur = "";
+    if (suite && SECTEUR_CODE[suite[1]]) {
+      secteur = SECTEUR_CODE[suite[1]];
+      const reste = suite[2].trim().match(/^(.*?)\s*(\d[\d ]*)?$/) ?? ["", "", ""];
+      if (reste[1].trim()) nom += ` ${reste[1].trim()}`;
+      finValeur = (reste[2] ?? "").trim();
+    }
     const num = (c) => (c && /^-?(\d[\d ]*)?(,\d+)?$/.test(c) && /\d/.test(c) ? nombre(c.replace(/^(-?),/, "$10,")) : null);
     const pct = (c) => (c && /%$/.test(c) ? nombre(c.replace("%", "")) : null);
     const precedent = num(cols[0]), ouverture = num(cols[1]), cloture = num(cols[2]);
@@ -100,6 +108,7 @@ export function lireCote(texte) {
     const avant = [];
     while (k < cols.length && pct(cols[k]) === null) avant.push(cols[k++]);
     const variationAnnuelle = pct(cols[k++]);
+    if (finValeur && avant.length >= 3) avant[1] = `${avant[1]} ${finValeur}`;
     const [volume, valeur, reference] = avant.length >= 3 ? avant.map(num) : [null, null, num(avant.at(-1))];
     const dividende = num(cols[k]);
     let dateDividende = null;

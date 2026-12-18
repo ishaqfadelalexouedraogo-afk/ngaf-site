@@ -50,3 +50,14 @@ test("cote complète : les 48 sociétés et leurs chiffres", () => {
   assert.equal(sicc.suspendu, true);
   assert.equal(sicc.cours, 8400);
 });
+
+test("un montant coupé sur deux lignes complète la valeur, pas le nom (bulletin du 14 déc. 2026)", () => {
+  const cote = lireCote(readFileSync(new URL("./fixtures/boc-20261214.txt", import.meta.url), "utf8"));
+  assert.equal(cote.length, 48);
+  const snts = cote.find((s: { symbole: string }) => s.symbole === "SNTS");
+  assert.ok(snts);
+  assert.equal(snts.nom, "SONATEL SN");
+  assert.equal(snts.valeur, 1394374965);
+  assert.equal(snts.volume, 357562);
+  assert.ok(cote.every((s: { nom: string }) => !/\d/.test(s.nom)));
+});

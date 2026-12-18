@@ -41,7 +41,7 @@ const anglais = lienTraduction(new URL(fichier === "index.html" ? "" : fichier, 
       <span class="menu-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
     </button>
     <nav id="menu" class="menu" aria-label="Navigation principale">
-      {NAVIGATION.map((l) => <a href={l.href} aria-current={courant(l.href)}>{l.label}</a>)}
+      {NAVIGATION.map((l) => <a href={l.href} aria-current={"pages" in l ? (l.pages.some((p) => p === actif) ? "page" : undefined) : courant(l.href)}>{l.label}</a>)}
       <a class="menu-mobile" href="simulateur.html" aria-current={courant("simulateur.html")}>Simulateur</a>
     </nav>
   </div>

@@ -22,6 +22,18 @@ const poles = defineCollection({
   }),
 });
 
+// La direction : nom, titre et rôle de chacun ; la photo (dans src/assets/equipe/) viendra plus tard
+const direction = defineCollection({
+  loader: file("src/content/direction.json"),
+  schema: z.object({
+    ordre: z.number().int().positive(),
+    nom: texte,
+    titre: texte,
+    role: texte,
+    photo: z.string().trim().min(1).nullable(),
+  }),
+});
+
 const formations = defineCollection({
   loader: file("src/content/formations.json"),
   schema: z.object({
@@ -107,4 +119,4 @@ const analyses = defineCollection({
   }),
 });
 
-export const collections = { poles, formations, evenements, faq, glossaire, services, guides, analyses };
+export const collections = { poles, direction, formations, evenements, faq, glossaire, services, guides, analyses };

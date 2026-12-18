@@ -3,10 +3,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import { getCollection } from "astro:content";
 import PoleCard from "../components/PoleCard.astro";
+import DirigeantCard from "../components/DirigeantCard.astro";
 import CtaBand from "../components/CtaBand.astro";
 import { SITE } from "../config";
 import { enLettres, parOrdre } from "../lib/format";
 const poles = (await getCollection("poles")).sort(parOrdre);
+const direction = (await getCollection("direction")).sort(parOrdre);
 ---
 <BaseLayout titre="À propos" description="Mission, valeurs, équipes et périmètre d'activité de NextGen Africa Finance : ce que nous faisons, et ce que nous ne faisons pas." actif="a-propos.html">
 <PageHero fil="À propos" titre="Rendre la finance compréhensible et accessible à tous" intro="NextGen Africa Finance forme les épargnants et accompagne les entreprises, en commençant par le Burkina Faso." />
@@ -76,6 +78,18 @@ const poles = (await getCollection("poles")).sort(parOrdre);
             <li>Mettre en relation investisseurs et projets avant l'obtention des agréments de l'AMF-UMOA</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="direction" class="section">
+    <div class="container">
+      <header class="section-head section-head-center">
+        <h2>La direction</h2>
+        <p>Les quatre personnes qui dirigent NextGen Africa Finance et répondent de ses engagements.</p>
+      </header>
+      <div class="team-grid direction-grid">
+        {direction.map((p) => <DirigeantCard personne={p} />)}
       </div>
     </div>
   </section>

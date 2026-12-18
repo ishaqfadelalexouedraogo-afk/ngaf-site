@@ -283,7 +283,13 @@ p { margin: 0; }
 /* bandeau clair : le logo garde ses couleurs d'origine, comme dans l'en-tête */
 /* bas de page sobre, d'une seule couleur, aligné sur les bords de l'en-tête */
 .site-footer .container { max-width: none; padding-left: clamp(20px, 3.75vw, 72px); padding-right: clamp(20px, 3.75vw, 72px); }
-.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px; padding-top: 64px; padding-bottom: 48px; }
+.footer-grid { display: grid; grid-template-columns: 1.2fr repeat(5, 1fr); gap: 40px; padding-top: 64px; padding-bottom: 48px; }
+/* écran moyen : le logo passe au-dessus, les cinq colonnes gardent assez de place */
+@media (max-width: 1400px) and (min-width: 1081px) {
+  .footer-grid { grid-template-columns: repeat(5, 1fr); row-gap: 32px; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+.site-footer .btn { white-space: nowrap; }
 .footer-brand img { width: auto; height: 52px; display: block; }
 .site-footer h2 { font-size: 15px; font-weight: 600; color: var(--gold-light); margin-bottom: 16px; letter-spacing: 0; }
 .site-footer nav { display: flex; flex-direction: column; gap: 10px; }

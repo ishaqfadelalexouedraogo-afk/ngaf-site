@@ -32,3 +32,45 @@ test("classe les titres UEMOA ou Afrique", () => {
 test("décode les entités HTML", () => {
   assert.equal(decoder("Syst&#232;me &amp; qualit&#233; &laquo;&nbsp;ISO&nbsp;&raquo;"), "Système & qualité « ISO »");
 });
+
+import { casseNormale } from "../scripts/maj-actualites.mjs";
+import { evenementDe, fusionner, societesCitees } from "../scripts/contexte-auto.mjs";
+
+test("titre tout en majuscules remis en casse normale, sigles et pays conservés", () => {
+  assert.equal(casseNormale("BRIDGE BANK GROUP CÔTE D’IVOIRE FAIT SON ENTRÉE À LA BRVM"), "Bridge Bank Group Côte d’Ivoire fait son entrée à la BRVM");
+  assert.equal(casseNormale("La BRVM recrute"), "La BRVM recrute");
+});
+
+const art = (titre: string, extra = {}) => ({ titre, date: "2026-12-08T09:00:00.000Z", lien: `https://ex.org/${encodeURIComponent(titre)}`, source: "Sika Finance", region: "UEMOA", ...extra });
+
+test("sociétés cotées reconnues dans les titres, sans confusion de pays", () => {
+  assert.deepEqual(societesCitees("Télécoms : Sonatel acquiert 35 % de Comium Gambia"), ["SNTS"]);
+  assert.deepEqual(societesCitees("BOA Mali consolide ses performances"), ["BOAM"]);
+  assert.deepEqual(societesCitees("L'OPV de Coris Bank Bénin freine le marché"), []);
+  assert.deepEqual(societesCitees("Orange Côte d'Ivoire publie ses résultats"), ["ORAC"]);
+  assert.deepEqual(societesCitees("Orange Mali lance une offre"), []);
+});
+
+test("classement en événements de contexte", () => {
+  assert.equal(evenementDe(art("Sonatel acquiert 35 % de Comium Gambia"))?.categorie, "micro");
+  assert.equal(evenementDe(art("Sonatel réaffirme son engagement auprès des familles")), null);
+  assert.equal(evenementDe(art("BCEAO : le taux directeur maintenu à 3,25 %"))?.categorie, "macro");
+  assert.equal(evenementDe(art("Présidentielle au Togo : les résultats proclamés"))?.categorie, "geopolitique");
+  assert.equal(evenementDe(art("Sénégal : SunuChampions lance la sélection de 15 champions")), null);
+  assert.equal(evenementDe(art("Sélection d'un prestataire pour le nettoyage des immeubles", { source: "BCEAO" })), null);
+  assert.equal(evenementDe(art("Kenya : nouvelle élection présidentielle", { region: "Afrique" })), null);
+  assert.equal(evenementDe(art("Sans date", { date: null })), null);
+});
+
+test("fusion : historique conservé, pas de doublon, une seule macro par semaine", () => {
+  const maintenant = Date.parse("2026-12-10T00:00:00Z");
+  const ancien = { ...evenementDe(art("BCEAO : réserves de change en hausse", { source: "BCEAO" }))!, date: "2026-11-02" };
+  const r = fusionner([ancien], [
+    art("BCEAO : le taux directeur maintenu"), art("FMI : la croissance du Sénégal révisée", { date: "2026-12-09T08:00:00.000Z" }),
+    art("Sonatel : bénéfice en hausse de 10 %"), art("Sonatel : bénéfice en hausse de 10 %"),
+  ], maintenant);
+  assert.equal(r.filter((e) => e.categorie === "macro").length, 2);   // novembre (conservé) + une pour la semaine du 7 décembre
+  assert.equal(r.filter((e) => e.categorie === "micro").length, 1);
+  assert.ok(r.some((e) => e.date === "2026-11-02"));
+  assert.equal(fusionner([{ ...ancien, date: "2025-01-01" }], [], maintenant).length, 0);  // plus de 400 jours : oublié
+});

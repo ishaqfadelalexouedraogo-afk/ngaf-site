@@ -1,6 +1,10 @@
 {
-  "miseAJour": "2026-12-08T10:55:37.244Z",
+  "miseAJour": "2026-12-22T09:20:49.933Z",
   "sources": [
+    {
+      "nom": "BRVM",
+      "site": "https://www.brvm.org"
+    },
     {
       "nom": "Sika Finance",
       "site": "https://www.sikafinance.com"
@@ -27,6 +31,447 @@
     }
   ],
   "articles": [
+    {
+      "titre": "SanlamAllianz : les hommes de la fusion à l’épreuve du marché",
+      "lien": "https://www.financialafrik.com/2026/12/22/sanlamallianz-les-hommes-de-la-fusion-a-lepreuve-du-marche/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-22T09:16:37.000Z"
+    },
+    {
+      "titre": "Mauritanie : Aura Energy mobilise les réseaux du pouvoir pour financer son uranium",
+      "lien": "https://www.financialafrik.com/2026/12/22/mauritanie-aura-energy-mobilise-les-reseaux-du-pouvoir-pour-financer-son-uranium/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-22T08:59:30.000Z"
+    },
+    {
+      "titre": "De la farine aux munitions au Maroc : le pari défense de Yariv Elbaz chez Forafric",
+      "lien": "https://www.financialafrik.com/2026/12/22/de-la-farine-aux-munitions-au-maroc-le-pari-defense-de-yariv-elbaz-chez-forafric/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-22T08:46:02.000Z"
+    },
+    {
+      "titre": "AXA XL apporte une couverture d’assurance-crédit de 25 millions de dollars à GuarantCo pour soutenir les infrastructures durables en Afrique",
+      "lien": "https://www.financialafrik.com/2026/12/22/axa-xl-apporte-une-couverture-dassurance-credit-de-25-millions-de-dollars-a-guarantco-pour-soutenir-les-infrastructures-durables-en-afrique/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-22T08:39:56.000Z"
+    },
+    {
+      "titre": "Coris, Dangote, Managem… De Casablanca à Abidjan, quelles valeurs ont marqué les Bourses africaines en 2026 ?",
+      "lien": "https://www.jeuneafrique.com/1871680/economie-entreprises/coris-dangote-managem-de-casablanca-a-abidjan-quelles-valeurs-ont-marque-les-bourses-africaines-en-2026/",
+      "source": "Jeune Afrique",
+      "theme": "Afrique",
+      "region": "UEMOA",
+      "pays": [
+        "Côte d'Ivoire"
+      ],
+      "date": "2026-12-22T08:00:00.000Z"
+    },
+    {
+      "titre": "Côte d’Ivoire : La BAD ouvre une nouvelle voie de financement pour renforcer la résilience climatique de la filière cacao",
+      "lien": "https://www.sikafinance.com/marches/cote-divoire-la-bad-ouvre-une-nouvelle-voie-de-financement-pour-renforcer-la-resilience-climatique-de-la-filiere-cacao_66496",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Côte d'Ivoire"
+      ],
+      "date": "2026-12-22T07:54:24.000Z"
+    },
+    {
+      "titre": "UMOA : les banques devront répondre aux réclamations des clients sous un mois dès janvier 2027",
+      "lien": "https://www.financialafrik.com/2026/12/22/umoa-les-banques-devront-repondre-aux-reclamations-des-clients-sous-un-mois-des-janvier-2027/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "UEMOA",
+      "pays": [],
+      "date": "2026-12-22T07:52:42.000Z"
+    },
+    {
+      "titre": "Breaking News – Sénégal : le FMI approuve le programme de 2,1 milliards de dollars sur trois ans",
+      "lien": "https://www.financialafrik.com/2026/12/22/breaking-news-senegal-le-fmi-approuve-le-programme-de-21-milliards-de-dollars-sur-trois-ans/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "UEMOA",
+      "pays": [
+        "Sénégal"
+      ],
+      "date": "2026-12-22T07:28:07.000Z"
+    },
+    {
+      "titre": "Égypte : Saib Bank lève 92,67 millions de dollars via sa première émission obligataire",
+      "lien": "https://www.financialafrik.com/2026/12/22/egypte-saib-bank-leve-9267-millions-de-dollars-via-sa-premiere-emission-obligataire/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-22T06:40:00.000Z"
+    },
+    {
+      "titre": "Pouvoir d’achat : Rabat déclare la guerre aux marges des intermédiaires, jusqu’à 45 % du prix final",
+      "lien": "https://www.financialafrik.com/2026/12/22/pouvoir-dachat-rabat-declare-la-guerre-aux-marges-des-intermediaires-jusqua-45-du-prix-final/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-22T06:29:28.000Z"
+    },
+    {
+      "titre": "PME ivoiriennes : le crédit ne fait pas, à lui seul, la croissance [Tribune]",
+      "lien": "https://www.financialafrik.com/2026/12/22/pme-ivoiriennes-le-credit-ne-fait-pas-a-lui-seul-la-croissance-tribune/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "UEMOA",
+      "pays": [
+        "Côte d'Ivoire"
+      ],
+      "date": "2026-12-22T06:19:50.000Z"
+    },
+    {
+      "titre": "Cameroun : près de 815 milliards de FCFA de risques judiciaires en 2027",
+      "lien": "https://www.financialafrik.com/2026/12/22/cameroun-pres-de-815-milliards-de-fcfa-de-risques-judiciaires-en-2027/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "UEMOA",
+      "pays": [],
+      "date": "2026-12-22T02:20:00.000Z"
+    },
+    {
+      "titre": "Libye : Washington bloque les transactions en dollars via SWIFT sur fond de guerre des clans",
+      "lien": "https://www.financialafrik.com/2026/12/21/libye-washington-bloque-les-transactions-en-dollars-via-swift-sur-fond-de-guerre-des-clans/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-21T21:17:29.000Z"
+    },
+    {
+      "titre": "Emplois et carrières : la BCEAO recrute 18 collaborateurs, du Bac+2 au Bac+5, jusqu’au 28 décembre",
+      "lien": "https://www.financialafrik.com/2026/12/21/emplois-et-carrieres-la-bceao-recrute-18-collaborateurs-du-bac2-au-bac5-jusquau-28-decembre/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "UEMOA",
+      "pays": [],
+      "date": "2026-12-21T20:49:33.000Z"
+    },
+    {
+      "titre": "OMVS : Mamadi Doumbouya prend les commandes, la Mauritanie conserve la main sur le Conseil des ministres",
+      "lien": "https://www.financialafrik.com/2026/12/21/omvs-mamadi-doumbouya-prend-les-commandes-la-mauritanie-conserve-la-main-sur-le-conseil-des-ministres/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-21T20:27:02.000Z"
+    },
+    {
+      "titre": "Cameroun-FMI : un programme de 1 000 milliards de FCFA en préparation",
+      "lien": "https://www.financialafrik.com/2026/12/21/cameroun-fmi-un-programme-de-1-000-milliards-de-fcfa-en-preparation/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "UEMOA",
+      "pays": [],
+      "date": "2026-12-21T19:57:29.000Z"
+    },
+    {
+      "titre": "La BERD lève 50 millions d’euros pour le haut débit de Yas au Sénégal et au Kenya",
+      "lien": "https://www.financialafrik.com/2026/12/21/la-berd-leve-50-millions-deuros-pour-le-haut-debit-de-yas-au-senegal-et-au-kenya/",
+      "source": "Financial Afrik",
+      "theme": "Finance",
+      "region": "UEMOA",
+      "pays": [
+        "Sénégal"
+      ],
+      "date": "2026-12-21T19:04:00.000Z"
+    },
+    {
+      "titre": "Gabon : Pierre Duro, le « Monsieur Dette » des Bongo et d’Oligui Nguema, est décédé",
+      "lien": "https://www.jeuneafrique.com/1872835/politique/gabon-pierre-duro-le-monsieur-dette-des-bongo-et-doligui-nguema-est-decede/",
+      "source": "Jeune Afrique",
+      "theme": "Afrique",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-21T17:25:34.000Z"
+    },
+    {
+      "titre": "Au Maroc, la crise de la tomate révèle les failles du modèle exportateur",
+      "lien": "https://www.jeuneafrique.com/1870270/economie-entreprises/au-maroc-la-crise-de-la-tomate-revele-les-failles-du-modele-exportateur/",
+      "source": "Jeune Afrique",
+      "theme": "Afrique",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-21T17:01:06.000Z"
+    },
+    {
+      "titre": "Financement en Afrique : Comment transformer des créances publiques en liquidités pour accélérer l'investissement",
+      "lien": "https://www.sikafinance.com/marches/financement-en-afrique-comment-transformer-des-creances-publiques-en-liquidites-pour-accelerer-l-investissement_66491",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-21T15:42:15.000Z"
+    },
+    {
+      "titre": "BRVM : Une ouverture hésitante, AGL CI reprend des couleurs",
+      "lien": "https://www.sikafinance.com/marches/brvm-une-ouverture-hesitante-agl-ci-reprend-des-couleurs_66489",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Côte d'Ivoire"
+      ],
+      "date": "2026-12-21T15:30:10.000Z"
+    },
+    {
+      "titre": "Togo : Engelvin, Teolis et Yas retenus pour un projet numérique de 51,7 milliards FCFA",
+      "lien": "https://www.sikafinance.com/marches/togo-engelvin-teolis-et-yas-retenus-pour-un-projet-numerique-de-51-7-milliards-fcfa_66488",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Togo"
+      ],
+      "date": "2026-12-21T15:20:17.000Z"
+    },
+    {
+      "titre": "Appel de Seydina Limamou Lahi : Sonatel réaffirme son engagement auprès des familles religieuses et renforce son accompagnement aux fidèles",
+      "lien": "https://www.sikafinance.com/marches/appel-de-seydina-limamou-lahi-sonatel-reaffirme-son-engagement-aupres-des-familles-religieuses-et-renforce-son-accompagnement-aux-fideles_66487",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-21T14:56:18.000Z"
+    },
+    {
+      "titre": "Burkina : Plus de 107 millions USD de la BAD pour soutenir la production agricole et sécuriser l’approvisionnement en engrais",
+      "lien": "https://www.sikafinance.com/marches/burkina-plus-de-107-millions-usd-de-la-bad-pour-soutenir-la-production-agricole-et-securiser-lapprovisionnement-en-engrais_66486",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Burkina Faso"
+      ],
+      "date": "2026-12-21T13:57:17.000Z"
+    },
+    {
+      "titre": "Côte d’Ivoire : 1,42 milliard USD de la BADEA pour soutenir les investissements publics et privés sur la période 2027-2030",
+      "lien": "https://www.sikafinance.com/marches/cote-divoire-1-42-milliard-usd-de-la-badea-pour-soutenir-les-investissements-publics-et-prives-sur-la-periode-2027-2030_66481",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Côte d'Ivoire"
+      ],
+      "date": "2026-12-21T10:46:35.000Z"
+    },
+    {
+      "titre": "SIKA COMMODITIES WEEKLY 51 : Le pétrole et le cacao repartent à la hausse sous l'effet des tensions géopolitiques et climatiques",
+      "lien": "https://www.sikafinance.com/marches/sika-commodities-weekly-51-le-petrole-et-le-cacao-repartent-a-la-hausse-sous-l-effet-des-tensions-geopolitiques-et-climatiques_66476",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-21T09:31:59.000Z"
+    },
+    {
+      "titre": "Bénin : 3 milliards USD de la BAD, l’AIIB et la BOAD pour l’eau potable et l’irrigation",
+      "lien": "https://www.sikafinance.com/marches/benin-3-milliards-usd-de-la-bad-laiib-et-la-boad-pour-leau-potable-et-lirrigation_66475",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Bénin"
+      ],
+      "date": "2026-12-21T09:12:03.000Z"
+    },
+    {
+      "titre": "Note mensuelle de conjoncture économique dans les pays de l'UEMOA - novembre 2026",
+      "lien": "https://www.bceao.int/fr/publications/note-mensuelle-de-conjoncture-economique-dans-les-pays-de-luemoa-novembre-2026",
+      "source": "BCEAO",
+      "theme": "Institutions",
+      "region": "UEMOA",
+      "pays": [],
+      "date": "2026-12-21T08:57:21.000Z"
+    },
+    {
+      "titre": "Côte d’Ivoire : 182 millions d’euros de la BAD pour renforcer la sécurité alimentaire et l’accès à l’eau potable",
+      "lien": "https://www.sikafinance.com/marches/cote-divoire-182-millions-deuros-de-la-bad-pour-renforcer-la-securite-alimentaire-et-lacces-a-leau-potable_66473",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Côte d'Ivoire"
+      ],
+      "date": "2026-12-21T08:29:22.000Z"
+    },
+    {
+      "titre": "BRVM / Semaine 51 : SERVAIR Abidjan signe un rebond, Alios Finance CI et AGL CI accusent le coup",
+      "lien": "https://www.sikafinance.com/premium/brvm-semaine-51-servair-abidjan-signe-un-rebond-alios-finance-ci-et-agl-ci-accusent-le-coup_66474",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Côte d'Ivoire"
+      ],
+      "date": "2026-12-21T08:11:19.000Z"
+    },
+    {
+      "titre": "RDC : quel avenir pour les actifs congolais du groupe minier kazakh ERG ?",
+      "lien": "https://www.jeuneafrique.com/1871270/economie-entreprises/rdc-quel-avenir-pour-les-actifs-congolais-du-groupe-minier-kazakh-erg/",
+      "source": "Jeune Afrique",
+      "theme": "Afrique",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-21T08:02:00.000Z"
+    },
+    {
+      "titre": "Sénégal : Une semaine décisive en vue de la mise en œuvre du nouvel accord de partenariat avec le FMI",
+      "lien": "https://www.sikafinance.com/marches/senegal-une-semaine-decisive-en-vue-de-la-mise-en-œuvre-du-nouvel-accord-de-partenariat-avec-le-fmi_66472",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Sénégal"
+      ],
+      "date": "2026-12-21T07:32:16.000Z"
+    },
+    {
+      "titre": "Trade Finance : NSIA Banque Côte d'Ivoire et CI-EXPORT sensibilisent les PME aux enjeux de la sécurisation du commerce international",
+      "lien": "https://www.sikafinance.com/marches/trade-finance-nsia-banque-cote-d-ivoire-et-ci-export-sensibilisent-les-pme-aux-enjeux-de-la-securisation-du-commerce-international_66469",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Côte d'Ivoire"
+      ],
+      "date": "2026-12-21T07:04:26.000Z"
+    },
+    {
+      "titre": "Des safaris à la finance, l’empire des Rothschild au Cameroun",
+      "lien": "https://www.jeuneafrique.com/1847978/politique/des-safaris-a-la-finance-lempire-des-rothschild-au-cameroun/",
+      "source": "Jeune Afrique",
+      "theme": "Afrique",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-21T07:00:00.000Z"
+    },
+    {
+      "titre": "Gaz, solaire, biomasse, hydroélectricité : Comment la Côte d’Ivoire compte plus que doubler sa capacité électrique d’ici 2030",
+      "lien": "https://www.sikafinance.com/marches/gaz-solaire-biomasse-hydroelectricite-comment-la-cote-divoire-compte-plus-que-doubler-sa-capacite-electrique-dici-2030_66466",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Côte d'Ivoire"
+      ],
+      "date": "2026-12-20T21:26:11.000Z"
+    },
+    {
+      "titre": "Côte d’Ivoire : 500 chantiers engagés pour améliorer la qualité de la fourniture d’électricité",
+      "lien": "https://www.sikafinance.com/marches/cote-divoire-500-chantiers-engages-pour-ameliorer-la-qualite-de-la-fourniture-delectricite_66465",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Côte d'Ivoire"
+      ],
+      "date": "2026-12-20T21:11:48.000Z"
+    },
+    {
+      "titre": "La RDC obtient 755 millions USD auprès du FMI pour soutenir l’économie et la riposte contre Ebola",
+      "lien": "https://www.sikafinance.com/marches/la-rdc-obtient-755-millions-usd-aupres-du-fmi-pour-soutenir-leconomie-et-la-riposte-contre-ebola_66462",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-19T10:37:50.000Z"
+    },
+    {
+      "titre": "Thiam déchu, l’Iran et le Sahel, un nouveau franc CFA pour la Cemac… Les 5 infos qu’il ne fallait pas manquer",
+      "lien": "https://www.jeuneafrique.com/1872311/politique/thiam-dechu-liran-et-le-sahel-un-nouveau-franc-cfa-pour-la-cemac-les-5-infos-quil-ne-fallait-pas-manquer/",
+      "source": "Jeune Afrique",
+      "theme": "Afrique",
+      "region": "UEMOA",
+      "pays": [],
+      "date": "2026-12-19T08:30:00.000Z"
+    },
+    {
+      "titre": "Sélection d'un prestataire pour le nettoyage des immeubles de l'Agence Principale et de la résidence de fonction du Directeur National de la BCEAO à Bamako",
+      "lien": "https://www.bceao.int/fr/appels-offres/selection-dun-prestataire-pour-le-nettoyage-des-immeubles-de-lagence-principale-et-de",
+      "source": "BCEAO",
+      "theme": "Institutions",
+      "region": "UEMOA",
+      "pays": [
+        "Mali"
+      ],
+      "date": "2026-12-18T18:50:12.000Z"
+    },
+    {
+      "titre": "Pourquoi la crise au conseil d’administration d’Ecobank inquiète les investisseurs",
+      "lien": "https://www.jeuneafrique.com/1872203/economie-entreprises/pourquoi-la-crise-au-conseil-dadministration-decobank-inquiete-les-investisseurs/",
+      "source": "Jeune Afrique",
+      "theme": "Afrique",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-18T16:57:12.000Z"
+    },
+    {
+      "titre": "La BRVM à 30 ans : Une Bourse commune, un nouveau cap pour l’épargne ouest-africaine",
+      "lien": "https://www.sikafinance.com/marches/la-brvm-a-30-ans-une-bourse-commune-un-nouveau-cap-pour-lepargne-ouest-africaine_66460",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [],
+      "date": "2026-12-18T16:42:52.000Z"
+    },
+    {
+      "titre": "Notation Financière : S&P Global finalise le rachat du nigérian Agusto & Co",
+      "lien": "https://www.sikafinance.com/marches/notation-financiere-sp-global-finalise-le-rachat-du-nigerian-agusto-co_66459",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-18T16:14:40.000Z"
+    },
+    {
+      "titre": "Arnaque foncière en Côte d'Ivoire : Le ministère de l'Urbanisme alerte sur une fausse page Facebook",
+      "lien": "https://www.sikafinance.com/marches/arnaque-fonciere-en-cote-d-ivoire-le-ministere-de-l-urbanisme-alerte-sur-une-fausse-page-facebook_66456",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [
+        "Côte d'Ivoire"
+      ],
+      "date": "2026-12-18T16:01:54.000Z"
+    },
+    {
+      "titre": "Nigeria : La NNPC signe 7 accords pour renforcer l'approvisionnement en gaz et injecter 430 MW dans le réseau électrique",
+      "lien": "https://www.sikafinance.com/marches/nigeria-la-nnpc-signe-7-accords-pour-renforcer-l-approvisionnement-en-gaz-et-injecter-430-mw-dans-le-reseau-electrique_66455",
+      "source": "Sika Finance",
+      "theme": "Marchés",
+      "region": "Afrique",
+      "pays": [],
+      "date": "2026-12-18T15:49:01.000Z"
+    },
+    {
+      "titre": "La BRVM lance BRVM Academy, une nouvelle plateforme dédiée à l'éducation financière et à la formation aux métiers des marchés de capitaux",
+      "lien": "https://www.brvm.org/fr/mediacentre/actualites/la-brvm-lance-brvm-academy-une-nouvelle-plateforme-dediee-leducation",
+      "source": "BRVM",
+      "theme": "Marchés",
+      "region": "UEMOA",
+      "pays": [],
+      "date": "2026-12-08T22:05:04.000Z"
+    },
     {
       "titre": "Ministère de l'économie et des finances du Burkina : Une performance de près de 100 milliards FCFA des objectifs de départ",
       "lien": "https://lefaso.net/spip.php?article151342",
@@ -361,233 +806,6 @@
         "Côte d'Ivoire"
       ],
       "date": "2026-12-07T13:10:39.000Z"
-    },
-    {
-      "titre": "Bobo-Dioulasso : La BDU-BF ouvre une agence pour rapprocher les financements des PME-PMI",
-      "lien": "https://lefaso.net/spip.php?article151319",
-      "source": "Lefaso.net",
-      "theme": "Burkina Faso",
-      "region": "UEMOA",
-      "pays": [
-        "Burkina Faso"
-      ],
-      "date": "2026-12-07T13:01:42.000Z"
-    },
-    {
-      "titre": "Côte d’Ivoire : Orange et le WIC signent une convention pour mobiliser 250 millions FCFA par an en faveur des entrepreneures",
-      "lien": "https://www.sikafinance.com/marches/cote-divoire-orange-et-le-wic-signent-une-convention-pour-mobiliser-250-millions-fcfa-par-an-en-faveur-des-entrepreneures_66180",
-      "source": "Sika Finance",
-      "theme": "Marchés",
-      "region": "UEMOA",
-      "pays": [
-        "Côte d'Ivoire"
-      ],
-      "date": "2026-12-07T12:00:14.000Z"
-    },
-    {
-      "titre": "NSIA Banque Côte d'Ivoire accompagne les entreprises dans la protection de leurs activités",
-      "lien": "https://www.sikafinance.com/marches/nsia-banque-cote-d-ivoire-accompagne-les-entreprises-dans-la-protection-de-leurs-activites_66177",
-      "source": "Sika Finance",
-      "theme": "Marchés",
-      "region": "UEMOA",
-      "pays": [
-        "Côte d'Ivoire"
-      ],
-      "date": "2026-12-07T10:16:25.000Z"
-    },
-    {
-      "titre": "Sécurité : Standard Chartered rétablit sa banque mobile en Afrique et en Asie après une suspension préventive",
-      "lien": "https://www.sikafinance.com/marches/securite-standard-chartered-retablit-sa-banque-mobile-en-afrique-et-en-asie-apres-une-suspension-preventive_66175",
-      "source": "Sika Finance",
-      "theme": "Marchés",
-      "region": "Afrique",
-      "pays": [],
-      "date": "2026-12-07T10:12:28.000Z"
-    },
-    {
-      "titre": "Fitch confirme la note ‘’BB’’ de la Côte d’Ivoire, avec une perspective stable",
-      "lien": "https://www.sikafinance.com/marches/fitch-confirme-la-note-bb-de-la-cote-divoire-avec-une-perspective-stable_66174",
-      "source": "Sika Finance",
-      "theme": "Marchés",
-      "region": "UEMOA",
-      "pays": [
-        "Côte d'Ivoire"
-      ],
-      "date": "2026-12-07T09:48:05.000Z"
-    },
-    {
-      "titre": "Burkina Faso : Les recettes publiques dépassent les prévisions de près de 100 milliards FCFA",
-      "lien": "https://www.sikafinance.com/marches/burkina-faso-les-recettes-publiques-depassent-les-previsions-de-pres-de-100-milliards-fcfa_66176",
-      "source": "Sika Finance",
-      "theme": "Marchés",
-      "region": "UEMOA",
-      "pays": [
-        "Burkina Faso"
-      ],
-      "date": "2026-12-07T09:45:19.000Z"
-    },
-    {
-      "titre": "Or, ivoire, bois, médicaments… En Afrique centrale, tous les trafics prospèrent",
-      "lien": "https://www.jeuneafrique.com/1859381/politique/or-ivoire-bois-medicaments-en-afrique-centrale-tous-les-trafics-prosperent/",
-      "source": "Jeune Afrique",
-      "theme": "Afrique",
-      "region": "Afrique",
-      "pays": [],
-      "date": "2026-12-07T09:44:31.000Z"
-    },
-    {
-      "titre": "Coris Bank Bénin pulvérise les délais de souscription, son OPV bouclée en seulement 77 minutes",
-      "lien": "https://www.sikafinance.com/marches/coris-bank-benin-pulverise-les-delais-de-souscription-son-opv-bouclee-en-seulement-77-minutes_66172",
-      "source": "Sika Finance",
-      "theme": "Marchés",
-      "region": "UEMOA",
-      "pays": [
-        "Bénin"
-      ],
-      "date": "2026-12-07T09:36:50.000Z"
-    },
-    {
-      "titre": "Reprise du câblage fibre optique des immeubles fonctionnels du Siège",
-      "lien": "https://www.bceao.int/fr/appels-offres/reprise-du-cablage-fibre-optique-des-immeubles-fonctionnels-du-siege",
-      "source": "BCEAO",
-      "theme": "Institutions",
-      "region": "UEMOA",
-      "pays": [],
-      "date": "2026-12-07T09:16:18.000Z"
-    },
-    {
-      "titre": "Kénédougou : Un réseau de trafic de médicaments démantelé, près de 100 millions de FCFA de produits saisis",
-      "lien": "https://lefaso.net/spip.php?article151309",
-      "source": "Lefaso.net",
-      "theme": "Burkina Faso",
-      "region": "UEMOA",
-      "pays": [],
-      "date": "2026-12-06T21:55:00.000Z"
-    },
-    {
-      "titre": "Région de Bankui : L'entrepreneuriat agro-sylvo-pastoral et halieutique au cœur d'un forum à Dédougou",
-      "lien": "https://lefaso.net/spip.php?article151293",
-      "source": "Lefaso.net",
-      "theme": "Burkina Faso",
-      "region": "UEMOA",
-      "pays": [],
-      "date": "2026-12-06T21:51:00.000Z"
-    },
-    {
-      "titre": "Burkina : Le Premier ministre reçoit le nouveau directeur de division de la Banque mondiale",
-      "lien": "https://lefaso.net/spip.php?article151290",
-      "source": "Lefaso.net",
-      "theme": "Burkina Faso",
-      "region": "UEMOA",
-      "pays": [
-        "Burkina Faso"
-      ],
-      "date": "2026-12-05T10:55:27.000Z"
-    },
-    {
-      "titre": "Palmarès 2026 des villes africaines, dette sénégalaise, Espagne-Maroc… Les 5 infos qu’il ne fallait pas manquer",
-      "lien": "https://www.jeuneafrique.com/1868180/politique/palmares-2026-des-villes-africaines-dette-senegalaise-espagne-maroc-les-5-infos-quil-ne-fallait-pas-manquer/",
-      "source": "Jeune Afrique",
-      "theme": "Afrique",
-      "region": "UEMOA",
-      "pays": [
-        "Sénégal"
-      ],
-      "date": "2026-12-05T08:30:00.000Z"
-    },
-    {
-      "titre": "« Si le fleuve meurt, qu’adviendra-t-il de nous ? » : au Ghana, le dilemme de l’or",
-      "lien": "https://www.jeuneafrique.com/1868438/societe/si-le-fleuve-meurt-quadviendra-t-il-de-nous-au-ghana-le-dilemme-de-lor/",
-      "source": "Jeune Afrique",
-      "theme": "Afrique",
-      "region": "Afrique",
-      "pays": [],
-      "date": "2026-12-05T08:00:00.000Z"
-    },
-    {
-      "titre": "Souverainisme minier : le Burkina Faso quitte l’Itie et crée sa propre organisation",
-      "lien": "https://www.jeuneafrique.com/1868618/economie-entreprises/souverainisme-minier-le-burkina-faso-quitte-litie-et-cree-sa-propre-organisation/",
-      "source": "Jeune Afrique",
-      "theme": "Afrique",
-      "region": "UEMOA",
-      "pays": [
-        "Burkina Faso"
-      ],
-      "date": "2026-12-04T16:53:27.000Z"
-    },
-    {
-      "titre": "Circulation des billets dans l'espace UMOA",
-      "lien": "https://www.bceao.int/fr/communique-presse/circulation-des-billets-dans-lespace-umoa",
-      "source": "BCEAO",
-      "theme": "Institutions",
-      "region": "UEMOA",
-      "pays": [],
-      "date": "2026-08-21T11:14:49.000Z"
-    },
-    {
-      "titre": "Sanctions disciplinaires et pécuniaires prononcées par le Collège de Supervision de la Commission Bancaire de l’UMOA, lors de sa 152ᵉ session, tenue les 17 et 18 mars 2026",
-      "lien": "https://www.bceao.int/fr/communique-presse/sanctions-disciplinaires-et-pecuniaires-prononcees-par-le-college-de-4",
-      "source": "BCEAO",
-      "theme": "Institutions",
-      "region": "UEMOA",
-      "pays": [],
-      "date": "2026-07-02T18:11:35.000Z"
-    },
-    {
-      "titre": "Allocution de Monsieur le Gouverneur Jean-Claude Kassi BROU lors de la cérémonie de lancement officiel de la Plateforme Interopérable du Système de Paiement Instantané (PI-SPI)",
-      "lien": "https://www.bceao.int/fr/documents/allocution-de-monsieur-le-gouverneur-jean-claude-kassi-brou-lors-de-la-ceremonie-de",
-      "source": "BCEAO",
-      "theme": "Institutions",
-      "region": "UEMOA",
-      "pays": [],
-      "date": "2025-09-30T17:00:17.000Z"
-    },
-    {
-      "titre": "Liste des participants autorisés à ouvrir les services de PI-SPI au public à la date de lancement du 30 septembre 2025",
-      "lien": "https://www.bceao.int/fr/communique-presse/liste-des-participants-autorises-ouvrir-les-services-de-pi-spi-au-public-30-sept-2025",
-      "source": "BCEAO",
-      "theme": "Institutions",
-      "region": "UEMOA",
-      "pays": [],
-      "date": "2025-09-29T19:06:32.000Z"
-    },
-    {
-      "titre": "Liste des établissements de paiement agréés dans l’UMOA au 15 septembre 2025",
-      "lien": "https://www.bceao.int/fr/communique-presse/liste-des-etablissements-de-paiement-agrees-dans-lumoa-au-15-septembre-2025",
-      "source": "BCEAO",
-      "theme": "Institutions",
-      "region": "UEMOA",
-      "pays": [],
-      "date": "2025-09-25T15:23:02.000Z"
-    },
-    {
-      "titre": "Allocution d'ouverture du Comité de Politique Monétaire de la BCEAO du 17 septembre 2025, prononcée par son Président, Monsieur Jean-Claude Kassi BROU",
-      "lien": "https://www.bceao.int/fr/documents/allocution-douverture-du-comite-de-politique-monetaire-de-la-bceao-du-17-septembre-2025",
-      "source": "BCEAO",
-      "theme": "Institutions",
-      "region": "UEMOA",
-      "pays": [],
-      "date": "2025-09-17T17:19:05.000Z"
-    },
-    {
-      "titre": "Avis d’appel d’offres pour l’acquisition de licences spécifiques",
-      "lien": "https://www.bceao.int/fr/appels-offres/avis-dappel-doffres-pour-lacquisition-de-licences-specifiques",
-      "source": "BCEAO",
-      "theme": "Institutions",
-      "region": "UEMOA",
-      "pays": [],
-      "date": "2025-03-03T18:20:34.000Z"
-    },
-    {
-      "titre": "Allocution de Monsieur le Gouverneur Jean-Claude Kassi BROU lors de la Cérémonie d'inauguration du nouvel immeuble fonctionnel de l'Agence Auxiliaire de Bobo-Dioulasso",
-      "lien": "https://www.bceao.int/fr/documents/allocution-de-monsieur-le-gouverneur-jean-claude-kassi-brou-lors-de-la-ceremonie",
-      "source": "BCEAO",
-      "theme": "Institutions",
-      "region": "UEMOA",
-      "pays": [
-        "Burkina Faso"
-      ],
-      "date": "2025-02-08T13:58:33.000Z"
     }
   ]
 }

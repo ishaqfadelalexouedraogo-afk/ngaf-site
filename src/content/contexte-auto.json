@@ -1,0 +1,72 @@
+{
+  "note": "Généré par scripts/maj-actualites.mjs à partir des titres de presse ; ne pas modifier à la main (les événements vérifiés sont dans contexte.json).",
+  "evenements": [
+    {
+      "date": "2026-12-21",
+      "titre": "BRVM / Semaine 51 : SERVAIR Abidjan signe un rebond, Alios Finance CI et AGL CI accusent le coup",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Sika Finance",
+      "lien": "https://www.sikafinance.com/premium/brvm-semaine-51-servair-abidjan-signe-un-rebond-alios-finance-ci-et-agl-ci-accusent-le-coup_66474",
+      "auto": true,
+      "categorie": "micro",
+      "symboles": [
+        "SDSC",
+        "ABJC"
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "titre": "Sénégal : Une semaine décisive en vue de la mise en œuvre du nouvel accord de partenariat avec le FMI",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Sika Finance",
+      "lien": "https://www.sikafinance.com/marches/senegal-une-semaine-decisive-en-vue-de-la-mise-en-œuvre-du-nouvel-accord-de-partenariat-avec-le-fmi_66472",
+      "auto": true,
+      "categorie": "macro"
+    },
+    {
+      "date": "2026-12-08",
+      "titre": "BOA Mali consolide ses performances avec un bénéfice en hausse de 27 % à fin septembre 2026",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Sika Finance",
+      "lien": "https://www.sikafinance.com/premium/boa-mali-consolide-ses-performances-avec-un-benefice-en-hausse-de-27-a-fin-septembre-2026_66204",
+      "auto": true,
+      "categorie": "micro",
+      "symboles": [
+        "BOAM"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "titre": "Télécoms : Sonatel acquiert 35 % de Comium Gambia et vise le contrôle total de l'opérateur",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Sika Finance",
+      "lien": "https://www.sikafinance.com/marches/telecoms-sonatel-acquiert-35-de-comium-gambia-et-vise-le-controle-total-de-l-operateur_66203",
+      "auto": true,
+      "categorie": "micro",
+      "symboles": [
+        "SNTS"
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "titre": "BCEAO : Les réserves de change atteignent 48 milliards de dollars en septembre 2026, en hausse de 41 % en neuf mois",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Sika Finance",
+      "lien": "https://www.sikafinance.com/marches/bceao-les-reserves-de-change-atteignent-48-milliards-de-dollars-en-septembre-2026-en-hausse-de-41-en-neuf-mois_66186",
+      "auto": true,
+      "categorie": "macro"
+    },
+    {
+      "date": "2026-09-28",
+      "titre": "Bridge Bank Group Côte d’Ivoire fait son entrée à la BRVM",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "BRVM",
+      "lien": "https://www.brvm.org/fr/mediacentre/actualites/bridge-bank-group-cote-divoire-fait-son-entree-la-brvm",
+      "auto": true,
+      "categorie": "micro",
+      "symboles": [
+        "BBGC"
+      ]
+    }
+  ]
+}

@@ -3,12 +3,15 @@
 // Seuls le titre, la date, la source et le lien sont repris : chaque article se lit chez son éditeur.
 // Lancer : npm run maj-actualites
 import { readFileSync, writeFileSync } from "node:fs";
+import { fusionner } from "./contexte-auto.mjs";
 
 const FICHIER = new URL("../src/content/actualites.json", import.meta.url);
+const CONTEXTE = new URL("../src/content/contexte-auto.json", import.meta.url);
 const MAX = 80;
 
 // economie: true => le flux est généraliste ; on ne garde que les titres qui parlent d'économie
 export const SOURCES = [
+  { nom: "BRVM", url: "https://www.brvm.org/fr/rss.xml", site: "https://www.brvm.org", theme: "Marchés" },
   { nom: "Sika Finance", url: "https://www.sikafinance.com/rss/actualites_bourse_brvm", site: "https://www.sikafinance.com", theme: "Marchés" },
   { nom: "Financial Afrik", url: "https://www.financialafrik.com/feed/", site: "https://www.financialafrik.com", theme: "Finance" },
   { nom: "BCEAO", url: "https://www.bceao.int/fr/rss.xml", site: "https://www.bceao.int", theme: "Institutions" },
@@ -33,7 +36,7 @@ const PAYS_UEMOA = [
 const ZONE = /UEMOA|UMOA|BCEAO|BRVM|AES\b|zone franc|franc CFA|FCFA|BOAD/i;
 export function classer(titre, source) {
   const pays = PAYS_UEMOA.filter(([, r]) => r.test(titre)).map(([n]) => n);
-  const uemoa = pays.length > 0 || ZONE.test(titre) || ["BCEAO", "UEMOA", "Lefaso.net"].includes(source);
+  const uemoa = pays.length > 0 || ZONE.test(titre) || ["BCEAO", "UEMOA", "BRVM", "Lefaso.net"].includes(source);
   return { region: uemoa ? "UEMOA" : "Afrique", pays };
 }
 
@@ -46,12 +49,24 @@ export const decoder = (s) => s
   .replace(/&([a-z]+);/gi, (m, n) => ENTITES[n.toLowerCase()] ?? m)
   .replace(/\s+/g, " ").trim();
 
+// sigles gardés en capitales quand un titre écrit tout en majuscules est remis en casse normale
+const SIGLES = /\b(brvm|uemoa|umoa|bceao|cedeao|boad|aes|fcfa|cfa|sgi|pme|pib|fmi|ue|onu|ci|sn|bf|tg|ml|ng|bn|esg|ipo|ope|opa|dg|pdg|ceo|tva|sa|sarl|tic|ia|sonatel|onatel|sodeci|cie|saph|sogb|siem|biic|bici|bicici|nsia|boa|eti)\b/gi;
+const NOMS_PROPRES = ["Côte d'Ivoire", "Côte d’Ivoire", "Sénégal", "Burkina Faso", "Mali", "Niger", "Bénin", "Togo", "Guinée-Bissau", "Abidjan", "Dakar", "Ouagadougou", "Afrique", "Afrique de l'Ouest", "Bridge Bank Group", "Senelec", "BRVM Academy", "Ring the Bell", "Bourse Régionale des Valeurs Mobilières", "Chapter"];
+/** « LA BRVM LANCE… » devient « La BRVM lance… ». */
+export function casseNormale(titre) {
+  const lettres = titre.replace(/[^A-Za-zÀ-ÿ]/g, "");
+  if (lettres.length < 8 || lettres !== lettres.toUpperCase()) return titre;
+  let t = titre.toLowerCase().replace(SIGLES, (m) => m.toUpperCase());
+  for (const nom of NOMS_PROPRES) t = t.replace(new RegExp(nom.replace(/[’']/g, "[’']"), "gi"), nom);
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
 /** Lit un flux RSS 2.0 (ou Atom) et renvoie ses articles. */
 export function lireFlux(xml, source) {
   const articles = [];
   for (const [, bloc] of xml.matchAll(/<(?:item|entry)\b[^>]*>([\s\S]*?)<\/(?:item|entry)>/g)) {
     const champ = (nom) => bloc.match(new RegExp(`<${nom}\\b[^>]*>([\\s\\S]*?)</${nom}>`))?.[1];
-    const titre = decoder(champ("title") ?? "");
+    const titre = casseNormale(decoder(champ("title") ?? ""));
     let lien = decoder(champ("link") ?? "") || (bloc.match(/<link[^>]*href="([^"]+)"/)?.[1] ?? "");
     const brut = champ("pubDate") ?? champ("dc:date") ?? champ("published") ?? champ("updated");
     const date = brut ? new Date(decoder(brut)) : null;
@@ -88,6 +103,16 @@ async function principal() {
   if (!articles.length) throw new Error("aucun article récupéré");
   writeFileSync(FICHIER, JSON.stringify({ miseAJour: new Date().toISOString(), sources: SOURCES.map(({ nom, site }) => ({ nom, site })), articles }, null, 2) + "\n");
   console.log(`${articles.length} articles · ${etat.join(" · ")}`);
+
+  // événements de contexte du graphique des marchés (historique conservé d'une mise à jour à l'autre)
+  let contexte = { evenements: [] };
+  try { contexte = JSON.parse(readFileSync(CONTEXTE, "utf8")); } catch { /* premier lancement */ }
+  const evenements = fusionner(contexte.evenements ?? [], tous);
+  const avant = JSON.stringify(contexte.evenements ?? []);
+  if (JSON.stringify(evenements) !== avant) {
+    writeFileSync(CONTEXTE, JSON.stringify({ note: "Généré par scripts/maj-actualites.mjs à partir des titres de presse ; ne pas modifier à la main (les événements vérifiés sont dans contexte.json).", evenements }, null, 2) + "\n");
+  }
+  console.log(`${evenements.length} événements de contexte automatiques`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

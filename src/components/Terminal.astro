@@ -3,6 +3,7 @@
 import type { Societe } from "../lib/marches";
 import { divisions } from "../lib/cours";
 import contexteBrut from "../content/contexte.json";
+import contexteAuto from "../content/contexte-auto.json";
 type Serie = { symbole: string; nom: string; unite: string; points: { time: string; value: number; volume?: number }[] };
 interface Props {
   series: Serie[];              // séries incluses dans la page (indices, ou la société de la page)
@@ -24,7 +25,8 @@ const listes = cote.length ? [
   { id: "volumes", nom: "Volumes", lignes: [...actives].sort((a, b) => b.valeur - a.valeur).slice(0, 8).map((s) => ({ symbole: s.symbole, nom: s.nom, valeur: nf0.format(s.cours), variation: s.variationJour })) },
 ] : [];
 // Contexte (géopolitique, macro, micro) : événements vérifiés de src/content/contexte.json,
-// plus les opérations sur titres repérées automatiquement dans les bulletins de la BRVM.
+// plus les opérations sur titres repérées automatiquement dans les bulletins de la BRVM
+// et les titres de presse classés automatiquement (src/content/contexte-auto.json).
 type Evt = { date: string; categorie: "geopolitique" | "macro" | "micro"; symboles?: string[]; titre: string; detail: string; source: string; lien?: string };
 const verifies = contexteBrut.evenements as Evt[];
 const symbolesPage = [...new Set([...series.map((x) => x.symbole), ...cote.map((x) => x.symbole)])];
@@ -38,7 +40,10 @@ const auto: Evt[] = symbolesPage.flatMap((sym) => divisions(sym)
       detail: division ? "Repérée dans le Bulletin officiel de la cote ; les cours passés du graphique sont ajustés." : `Écart entre la clôture de la veille et le cours de référence (rapport ${d.rapport.toLocaleString("fr-FR")}) : division, regroupement ou détachement exceptionnel. Les cours passés sont ajustés.`,
       source: "Bulletin officiel de la cote (BRVM)" };
   }));
-const contexte = [...verifies, ...auto].sort((a, b) => a.date.localeCompare(b.date));
+// titres de presse repérés automatiquement (scripts/contexte-auto.mjs), sauf s'ils doublent un événement vérifié
+const presse = (contexteAuto.evenements as Evt[]).filter((e) => !verifies.some((v) => v.categorie === e.categorie && jours(v.date, e.date) <= 3
+  && (e.categorie !== "micro" || v.symboles?.some((s) => e.symboles?.includes(s)))));
+const contexte = [...verifies, ...auto, ...presse].sort((a, b) => a.date.localeCompare(b.date));
 const CATEGORIES = [
   { id: "geopolitique", nom: "Géopolitique", lettre: "G" },
   { id: "macro", nom: "Macroéconomie", lettre: "M" },

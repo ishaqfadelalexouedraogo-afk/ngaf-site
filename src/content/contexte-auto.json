@@ -2,6 +2,18 @@
   "note": "Généré par scripts/maj-actualites.mjs à partir des titres de presse ; ne pas modifier à la main (les événements vérifiés sont dans contexte.json).",
   "evenements": [
     {
+      "date": "2026-12-22",
+      "titre": "BRVM : Orange CI soutient le marché dans une séance équilibrée",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Sika Finance",
+      "lien": "https://www.sikafinance.com/marches/brvm-orange-ci-soutient-le-marche-dans-une-seance-equilibree_66505",
+      "auto": true,
+      "categorie": "micro",
+      "symboles": [
+        "ORAC"
+      ]
+    },
+    {
       "date": "2026-12-21",
       "titre": "BRVM / Semaine 51 : SERVAIR Abidjan signe un rebond, Alios Finance CI et AGL CI accusent le coup",
       "detail": "Titre de presse repéré automatiquement.",

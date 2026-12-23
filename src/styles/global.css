@@ -1235,3 +1235,18 @@ a.tc-source:hover { text-decoration: underline; }
   .direction-grid .member-role { font-size: 14px; margin-top: 10px; }
   .direction-grid .member-bio { font-size: 14px; }
 }
+
+/* Marchés : la capitalisation occupe seule sa ligne */
+.marches-grille-seule { grid-template-columns: minmax(0, 1fr); }
+
+/* Téléphone : pas de flou recalculé à chaque image ni d'animation sans fin, et le bas de page n'est dessiné qu'à l'approche */
+@media (max-width: 720px) {
+  .verre-engagement { animation: none; -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgba(7,26,74,.92); }
+  .pilule-verre { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .site-header.is-scrolled { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,.98); }
+  .page-hero::before { animation: none; }
+  .cote, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+}
+@media (min-width: 721px) {
+  .marches-grille-seule .capitalisation { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+}

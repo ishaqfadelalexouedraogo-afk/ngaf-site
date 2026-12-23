@@ -12,7 +12,7 @@ export default defineConfig({
   trailingSlash: "ignore",
   // Les pages liées sont téléchargées dès que leur lien apparaît à l'écran (quelques Ko chacune) :
   // au clic, la page est déjà là et s'affiche presque instantanément, y compris sur téléphone
-  prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
+  prefetch: { prefetchAll: true, defaultStrategy: "tap" },
   compressHTML: true,
   devToolbar: { enabled: false },
   integrations: [relativeAssets()],

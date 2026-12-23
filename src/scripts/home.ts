@@ -1,6 +1,4 @@
 // NextGen Africa Finance — animations de la page d'accueil
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // L'Afrique en points de lumière : le continent se compose au chargement. Ensuite, des ondes partent
 // de la BRVM (Abidjan) et traversent le continent, et une lueur relie Abidjan aux sept autres capitales
@@ -8,7 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 //
 // Le site navigue sans recharger la page (Astro ClientRouter) : l'animation démarre à chaque
 // arrivée sur l'accueil (« astro:page-load ») et s'arrête proprement avant de le quitter.
-gsap.registerPlugin(ScrollTrigger);
 const nettoyages: Array<() => void> = [];
 
 function demarrer(): void {
@@ -200,14 +197,20 @@ function demarrer(): void {
     // ---------- Rendu ----------
     const start = performance.now();
     const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
-    let running = true, derniereImage = 0, visible = true;
+    let running = true, derniereImage = 0, visible = true, lenteur = IMAGE_MS, figee = false;
     const INTRO = 2600;
 
     function frame(now: number): void {
       if (!running) return;
       requestAnimationFrame(frame);
-      if (IMAGE_MS && now - derniereImage < IMAGE_MS - 1) return;
+      const ecart = now - derniereImage;
+      if (IMAGE_MS && ecart < IMAGE_MS - 1) return;
       derniereImage = now;
+      // téléphone qui ne suit pas (moins de 18 images par seconde en moyenne) : la carte reste affichée, sans ondes
+      if (mobile && now - start > INTRO && ecart < 1000) {
+        lenteur = lenteur * 0.95 + ecart * 0.05;
+        if (lenteur > 55) figee = true;
+      }
 
       const t = now - start;
       const intro = Math.min(1, t / INTRO);
@@ -249,7 +252,7 @@ function demarrer(): void {
         // ondes de la BRVM : la première part à la fin de l'assemblage
         const tO = t - INTRO;
         const rayons: Array<[number, number]> = [];
-        for (let n = Math.floor(tO / PERIODE); n >= 0; n--) {
+        for (let n = figee ? -1 : Math.floor(tO / PERIODE); n >= 0; n--) {
           const age = tO - n * PERIODE;
           if (age > VIE) break;
           const r = RMAX * easeOut(age / VIE) ** 0.85;
@@ -292,7 +295,7 @@ function demarrer(): void {
         }
 
         // flux : une lueur part d'Abidjan vers chaque capitale, l'une après l'autre
-        for (let j = 0; j < arcs.length; j++) {
+        for (let j = 0; !figee && j < arcs.length; j++) {
           const cycle = ((tO + j * 640) % 5200) / 5200;
           const u = cycle / 0.42;               // trajet pendant 42 % du cycle, puis repos
           if (u > 1.25) continue;
@@ -361,10 +364,11 @@ function demarrer(): void {
         ctx.fillRect(sx0[i] * W, sy0[i] * H, s, s);
       }
       ctx.globalAlpha = 1;
+      if (figee) running = false;   // dernière image : plus aucun calcul ensuite
     }
     const io = new IntersectionObserver(([e]) => {
       visible = !!e?.isIntersecting;
-      const was = running; running = visible && !detruit;
+      const was = running; running = visible && !detruit && !figee;
       if (running && !was) requestAnimationFrame(frame);
     });
     io.observe(hero);
@@ -376,33 +380,33 @@ function demarrer(): void {
   if ("requestIdleCallback" in window) window.requestIdleCallback(lancer, { timeout: 500 });
   else setTimeout(lancer, 60);
 
-  // ---------- Défilement (GSAP + ScrollTrigger) ----------
-  // tout ce que crée GSAP est rangé dans une « portée » annulable d'un coup en quittant la page
-  const portee = gsap.context(() => {
-  // ---------- Le parcours s'allume étape par étape ----------
-  const steps = document.querySelector(".journey .steps");
+  // ---------- Le parcours s'allume étape par étape au défilement ----------
+  const steps = document.querySelector<HTMLElement>(".journey .steps");
   if (steps) {
     const items = [...steps.children] as HTMLElement[];
     steps.classList.add("js-progress");
-    ScrollTrigger.create({
-      trigger: steps, start: "top 80%", end: "bottom 50%", scrub: true,
-      onUpdate: (s) => {
-        const pos = s.progress * (items.length - 1);
-        items.forEach((li, i) => {
-          li.classList.toggle("is-active", s.progress > 0 && pos >= i - 0.02);
-          li.style.setProperty("--fill", Math.min(1, Math.max(0, pos - i)).toFixed(3));
-        });
-      },
+    let demande = 0;
+    const majParcours = () => {
+      demande = 0;
+      // 0 quand le haut du bloc est à 80 % de l'écran, 1 quand le bas est à 50 %
+      const r = steps.getBoundingClientRect(), h = window.innerHeight;
+      const avance = Math.min(1, Math.max(0, (h * 0.8 - r.top) / (r.height + h * 0.3)));
+      const pos = avance * (items.length - 1);
+      items.forEach((li, i) => {
+        li.classList.toggle("is-active", avance > 0 && pos >= i - 0.02);
+        li.style.setProperty("--fill", Math.min(1, Math.max(0, pos - i)).toFixed(3));
+      });
+    };
+    const demander = () => { demande ||= requestAnimationFrame(majParcours); };
+    // on n'écoute le défilement que lorsque le bloc est proche de l'écran
+    const proche = new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting) window.addEventListener("scroll", demander, { passive: true });
+      else window.removeEventListener("scroll", demander);
+      demander();
     });
+    proche.observe(steps);
+    nettoyages.push(() => { proche.disconnect(); window.removeEventListener("scroll", demander); cancelAnimationFrame(demande); });
   }
-
-  // les polices et la carte modifient la mise en page : on recalcule
-  });
-  nettoyages.push(() => portee.revert());
-
-  // les polices et images modifient la mise en page : on recalcule les déclencheurs
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
-  if (document.readyState !== "complete") window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
 }
 
 /** Lance les animations de l'accueil (appelé par la page, une fois celle-ci affichée). */

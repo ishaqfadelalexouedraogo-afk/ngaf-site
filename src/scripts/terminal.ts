@@ -38,6 +38,8 @@ class Terminal {
   private observateur: ResizeObserver;
   private marqueurs!: ISeriesMarkersPluginApi<Time>;
   private categories = new Set<string>(Object.keys(CAT));
+  private largeur = 0;
+  private contexteAffiche = "";
   private places: { evt: Evt; time: string }[] = [];
 
   constructor(private racine: HTMLElement, private zone: HTMLElement, private legende: HTMLElement, private evenements: Evt[] = []) {
@@ -59,7 +61,13 @@ class Terminal {
     this.filigrane = createTextWatermark(this.chart.panes()[0]!, { horzAlign: "center", vertAlign: "center", lines: [{ text: "", color: "rgba(217,182,114,.07)", fontSize: petit ? 36 : 64, fontStyle: "600" }] });
     this.chart.subscribeCrosshairMove((p) => this.majLegende(p));
     this.chart.timeScale().subscribeVisibleTimeRangeChange(() => this.majContexte());
-    this.observateur = new ResizeObserver(() => this.appliquerPeriode());
+    this.observateur = new ResizeObserver(() => {
+      // la première mesure ne change rien : le graphique vient d'être dessiné à cette taille
+      if (zone.clientWidth === this.largeur) return;
+      this.largeur = zone.clientWidth;
+      this.appliquerPeriode();
+    });
+    this.largeur = zone.clientWidth;
     this.observateur.observe(zone);
   }
 
@@ -132,6 +140,10 @@ class Terminal {
     const de = r ? (typeof r.from === "string" ? r.from : enDate(r.from).toISOString().slice(0, 10)) : "";
     const a = r ? (typeof r.to === "string" ? r.to : enDate(r.to).toISOString().slice(0, 10)) : "9999";
     const visibles = this.places.filter((p) => p.time >= de && p.time <= a).reverse();
+    // appelé à chaque déplacement du graphique : on ne réécrit la liste que si elle change
+    const cle = visibles.map(({ evt }) => `${evt.date}${evt.titre}`).join("|") || "vide";
+    if (cle === this.contexteAffiche) return;
+    this.contexteAffiche = cle;
     liste.replaceChildren(...visibles.map(({ evt }) => {
       const li = document.createElement("li");
       li.className = `tc-evt tc-${evt.categorie}`;
@@ -214,9 +226,8 @@ class Terminal {
 
 let actif: Terminal | null = null;
 
-async function monter(): Promise<void> {
-  const racine = document.querySelector<HTMLElement>("[data-terminal]");
-  if (!racine) return;
+/** Installe le graphique (appelé par le composant Terminal, une fois le graphique proche de l'écran). */
+export async function monter(racine: HTMLElement): Promise<void> {
   const zone = racine.querySelector<HTMLElement>(".terminal-graphique")!;
   const legende = racine.querySelector<HTMLElement>(".terminal-legende")!;
   const series = new Map<string, Serie>(
@@ -269,5 +280,5 @@ async function monter(): Promise<void> {
   document.querySelectorAll<HTMLElement>("[data-voir]").forEach((b) => b.addEventListener("click", () => void choisir(b.dataset.voir!, true)));
 }
 
-document.addEventListener("astro:page-load", () => { void monter(); });
-document.addEventListener("astro:before-swap", () => { actif?.detruire(); actif = null; });
+/** Retire le graphique avant de quitter la page. */
+export function demonter(): void { actif?.detruire(); actif = null; }

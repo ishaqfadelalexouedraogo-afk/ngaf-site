@@ -108,5 +108,19 @@ const CATEGORIES = [
 </section>
 
 <script>
-  import "../scripts/terminal";
+  // Le moteur du graphique (environ 190 Ko) se charge une fois la page affichée et quand le graphique approche de l'écran.
+  type Module = typeof import("../scripts/terminal");
+  let module: Module | null = null, observateur: IntersectionObserver | null = null;
+  const plusTard = (f: () => void) => ("requestIdleCallback" in window ? window.requestIdleCallback(f, { timeout: 1000 }) : setTimeout(f, 200));
+  document.addEventListener("astro:page-load", () => {
+    const racine = document.querySelector<HTMLElement>("[data-terminal]");
+    if (!racine) return;
+    observateur = new IntersectionObserver(([e]) => {
+      if (!e?.isIntersecting) return;
+      observateur?.disconnect();
+      plusTard(() => void import("../scripts/terminal").then((m) => { module = m; if (racine.isConnected) void m.monter(racine); }));
+    }, { rootMargin: "400px" });
+    observateur.observe(racine);
+  });
+  document.addEventListener("astro:before-swap", () => { observateur?.disconnect(); module?.demonter(); });
 </script>

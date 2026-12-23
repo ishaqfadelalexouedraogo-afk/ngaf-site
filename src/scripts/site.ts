@@ -20,9 +20,19 @@ function brancherMenu(): void {
     const ouvert = menu.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(ouvert));
     // les liens cachés dans le menu n'étaient pas à l'écran : on prépare leurs pages dès l'ouverture
-    if (ouvert) qsa<HTMLAnchorElement>("a", menu).forEach((a) => prefetch(a.href, { ignoreSlowConnection: true }));
+    if (ouvert) qsa<HTMLAnchorElement>("a", menu).forEach((a) => prefetch(a.href));
   });
   qsa("a", menu).forEach((a) => a.addEventListener("click", fermerMenu));
+}
+
+// ---------- Préchargement ----------
+// Au doigt, la page visée se charge dès l'appui (réglage « tap » d'astro.config.mjs) ; à la souris, dès le survol.
+// On ne précharge plus tous les liens visibles : sur téléphone, cela occupait la connexion pour rien.
+if (matchMedia("(hover: hover)").matches) {
+  document.addEventListener("mouseover", (e) => {
+    const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href]");
+    if (a && a.origin === location.origin && a.pathname !== location.pathname) prefetch(a.href);
+  }, { passive: true });
 }
 
 // ---------- En-tête en verre dépoli dès que l'on fait défiler la page ----------

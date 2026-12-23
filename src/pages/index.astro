@@ -207,7 +207,7 @@ const donnees = {
 </BaseLayout>
 
 <script>
-  // Les animations (GSAP, environ 120 Ko) ne sont chargées qu'une fois la page affichée et inactive,
+  // Les animations ne sont chargées qu'une fois la page affichée et inactive,
   // pour que le texte et les boutons de l'accueil apparaissent sans attendre.
   type Module = typeof import("../scripts/home");
   let module: Module | null = null;

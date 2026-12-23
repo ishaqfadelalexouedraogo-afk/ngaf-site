@@ -1,8 +1,8 @@
 // NextGen Africa Finance — animations de la page d'accueil
 
 // L'Afrique en points de lumière : le continent se compose au chargement. Ensuite, des ondes partent
-// de la BRVM (Abidjan) et traversent le continent, et une lueur relie Abidjan aux sept autres capitales
-// de l'UEMOA. Le curseur fait naître de petites ondes là où il passe.
+// de la BRVM (Abidjan) et traversent le continent, et une lueur relie Abidjan aux autres grandes places
+// boursières du continent, dont le nom s'éclaire à son arrivée. Le curseur fait naître de petites ondes là où il passe.
 //
 // Le site navigue sans recharger la page (Astro ClientRouter) : l'animation démarre à chaque
 // arrivée sur l'accueil (« astro:page-load ») et s'arrête proprement avant de le quitter.
@@ -45,8 +45,6 @@ function demarrer(): void {
     const remplir = (sel: string, color: string) => svg.querySelectorAll(sel).forEach((p) => { octx.fillStyle = color; octx.fill(new Path2D(p.getAttribute("d") ?? "")); });
     remplir("path.land", "#0000ff");
     remplir("path.uemoa", "#ff0000");
-    remplir("path.uemoa.bf", "#00ff00");
-    remplir("path.uemoa.ci", "#ff00ff");
     const img = octx.getImageData(0, 0, VB.w, VB.h).data;
 
     const hx: number[] = [], hy: number[] = [], kind: number[] = [];
@@ -55,11 +53,10 @@ function demarrer(): void {
         const sx = Math.min(VB.w - 1, Math.round(x + (rand() - 0.5) * STEP * 0.9));
         const sy = Math.min(VB.h - 1, Math.round(y + (rand() - 0.5) * STEP * 0.9));
         const i = (sy * VB.w + sx) * 4;
-        if (img[i + 3] < 200) continue;
+        if (sy < 8 || img[i + 3] < 200) continue;   // rien au-dessus de la Tunisie
         hx.push(sx); hy.push(sy);
-        // 0 continent, 1 autres pays de l'UEMOA, 2 Burkina Faso, 3 Côte d'Ivoire
-        const r = img[i], gg = img[i + 1], b = img[i + 2];
-        kind.push(gg > 128 ? 2 : r > 128 && b > 128 ? 3 : r > 128 ? 1 : 0);
+        // 0 continent, 1 pays de la BRVM, un peu plus clairs
+        kind.push(img[i] > 128 ? 1 : 0);
       }
     }
     // particules regroupées par couleur : une seule couleur à régler par groupe
@@ -76,15 +73,15 @@ function demarrer(): void {
       phase[i] = rand() * Math.PI * 2;
       sx0[i] = rand(); sy0[i] = rand();
     }
-    const debutGroupe = [0, 1, 2, 3, 4].map((k) => { const i = k8.findIndex((v) => v >= k); return i === -1 ? N : i; });
+    const debutGroupe = [0, 1, 2].map((k) => { const i = k8.findIndex((v) => v >= k); return i === -1 ? N : i; });
     const formes = (sel: string) => [...svg.querySelectorAll(sel)].map((p) => new Path2D(p.getAttribute("d") ?? ""));
-    const tousPays = formes("path.land, path.uemoa"), bfForme = formes("path.uemoa.bf"), uemoaFormes = formes("path.uemoa");
+    const tousPays = formes("path.land, path.uemoa"), uemoaFormes = formes("path.uemoa");
 
-    // ---------- Géographie du récit : la BRVM à Abidjan, reliée aux sept autres pays de l'UEMOA ----------
-    const ABIDJAN = { x: 140, y: 327 }, OUAGA = { x: 165, y: 256 };
-    const villes = [...svg.querySelectorAll<SVGCircleElement>("circle.city")].map((c) => ({ x: +c.getAttribute("cx")!, y: +c.getAttribute("cy")! }));
-    villes.push(OUAGA);
-    // arc entre Abidjan et chaque capitale : courbe tendue vers le nord
+    // ---------- Géographie du récit : la BRVM à Abidjan, reliée aux grandes places boursières africaines ----------
+    // mêmes repères que les points : l'origine est le coin de la carte (VB), pas le zéro du dessin
+    const ABIDJAN = { x: 140 - VB.x, y: 327 - VB.y };
+    const villes = [...svg.querySelectorAll<SVGCircleElement>("circle.city")].map((c) => ({ x: +c.getAttribute("cx")! - VB.x, y: +c.getAttribute("cy")! - VB.y, nom: c.dataset.nom ?? "" }));
+    // arc entre Abidjan et chaque place : courbe tendue vers le nord
     const arcs = villes.map((v) => {
       const dx = v.x - ABIDJAN.x, dy = v.y - ABIDJAN.y, l = Math.hypot(dx, dy) || 1;
       const sens = dx >= 0 ? -1 : 1;
@@ -118,12 +115,12 @@ function demarrer(): void {
     }
     let W = 0, H = 0, dpr = 1, scale = 1, mx = 0, my = 0, fixeAJour = false;
 
-    // continent, autres pays de l'UEMOA, Burkina Faso, Côte d'Ivoire
-    const COLORS = ["rgb(217,182,114)", "rgb(236,206,146)", "rgb(255,246,224)", "rgb(250,228,180)"];
-    const ALPHA = [0.62, 0.88, 1, 0.95];
-    const SIZE = [1.5, 1.7, 2, 1.9];
+    // continent, pays de la BRVM
+    const COLORS = ["rgb(217,182,114)", "rgb(228,196,133)"];
+    const ALPHA = [0.8, 0.9];
+    const SIZE = [1.55, 1.7];
     // la lumière vient de la BRVM : les points s'éteignent doucement en s'éloignant d'Abidjan
-    const lumiere = (i: number) => (k8[i] === 0 ? 0.5 + 0.5 * Math.exp(-dA[i] / 480) : 1);
+    const lumiere = (i: number) => (k8[i] === 0 ? 0.72 + 0.28 * Math.exp(-dA[i] / 480) : 1);
     const taille = (i: number) => SIZE[k8[i]] * (0.8 + scale * 0.55) * (0.8 + 0.2 * (pz[i] + 1));
 
     let X0 = 0, Y0 = 0, dprCouche = 1;
@@ -137,14 +134,14 @@ function demarrer(): void {
       c.lineJoin = "round";
       c.fillStyle = "rgba(217,182,114,0.05)"; tousPays.forEach((p) => c.fill(p));
       c.fillStyle = "rgba(240,214,160,0.08)"; uemoaFormes.forEach((p) => c.fill(p));
-      c.lineWidth = 1 / scale; c.strokeStyle = "rgba(240,214,160,0.38)"; uemoaFormes.forEach((p) => c.stroke(p));
-      c.lineWidth = 1.6 / scale; c.strokeStyle = "rgba(255,250,235,0.9)"; bfForme.forEach((p) => c.stroke(p));
-      // arcs fins entre Abidjan et les capitales
+      c.lineWidth = 1 / scale; c.strokeStyle = "rgba(240,214,160,0.2)"; uemoaFormes.forEach((p) => c.stroke(p));
+      // arcs fins entre Abidjan et les autres places
+      c.translate(VB.x, VB.y);
       c.lineWidth = 1.1 / scale; c.strokeStyle = "rgba(255,236,196,0.42)";
       for (const a of arcs) { c.beginPath(); c.moveTo(a.x0, a.y0); c.quadraticCurveTo(a.cx, a.cy, a.x1, a.y1); c.stroke(); }
       // points du continent, groupés par couleur
       c.setTransform(dprCouche, 0, 0, dprCouche, -f.x * dprCouche, -f.y * dprCouche);
-      for (let k = 0; k < 4; k++) {
+      for (let k = 0; k < 2; k++) {
         c.fillStyle = COLORS[k];
         for (let i = debutGroupe[k]; i < debutGroupe[k + 1]; i++) {
           c.globalAlpha = ALPHA[k] * lumiere(i);
@@ -153,9 +150,9 @@ function demarrer(): void {
         }
       }
       c.globalAlpha = 1;
-      // capitales
+      // places boursières
       c.fillStyle = "rgb(255,246,224)";
-      for (const v of villes) { c.beginPath(); c.arc(mx + v.x * scale, my + v.y * scale, 2.4, 0, Math.PI * 2); c.fill(); }
+      for (const v of villes) { c.beginPath(); c.arc(mx + v.x * scale, my + v.y * scale, 3, 0, Math.PI * 2); c.fill(); }
       fixeAJour = true;
     };
     const layout = (): void => {
@@ -231,7 +228,7 @@ function demarrer(): void {
 
       if (intro < 1) {
         // assemblage : chaque point rejoint sa place
-        for (let k = 0; k < 4; k++) {
+        for (let k = 0; k < 2; k++) {
           ctx.fillStyle = COLORS[k];
           for (let i = debutGroupe[k]; i < debutGroupe[k + 1]; i++) {
             const a = easeOut(Math.min(1, Math.max(0, (intro - delay[i]) / (1 - delay[i] + 1e-6))));
@@ -294,7 +291,7 @@ function demarrer(): void {
           ctx.beginPath(); ctx.arc(mx + (px[i] + dxo) * scale, my + (py[i] + dyo) * scale, s / 2, 0, Math.PI * 2); ctx.fill();
         }
 
-        // flux : une lueur part d'Abidjan vers chaque capitale, l'une après l'autre
+        // flux : une lueur part d'Abidjan vers chaque place, l'une après l'autre
         for (let j = 0; !figee && j < arcs.length; j++) {
           const cycle = ((tO + j * 640) % 5200) / 5200;
           const u = cycle / 0.42;               // trajet pendant 42 % du cycle, puis repos
@@ -309,7 +306,7 @@ function demarrer(): void {
             const s = (2.6 - q * 0.2) * (0.8 + scale * 0.4);
             ctx.beginPath(); ctx.arc(mx + x * scale, my + y * scale, s, 0, Math.PI * 2); ctx.fill();
           }
-          // la capitale s'allume à l'arrivée
+          // la place s'allume à l'arrivée
           if (u > 1 && u < 1.25) {
             const g = 1 - (u - 1) / 0.25, cx = mx + a.x1 * scale, cy = my + a.y1 * scale;
             ctx.globalAlpha = 0.5 * g; ctx.strokeStyle = "rgb(255,246,226)"; ctx.lineWidth = 1;
@@ -352,8 +349,18 @@ function demarrer(): void {
             ctx.fillText(sous, bx + 12, by + lh * 0.7);
           }
         };
-        etiquette(ABIDJAN.x, ABIDJAN.y, ABIDJAN.x + (petit ? 70 : -50), ABIDJAN.y + 95, "BRVM", "Abidjan, Côte d'Ivoire");
-        etiquette(OUAGA.x, OUAGA.y, OUAGA.x + 85, OUAGA.y - 120, "Burkina Faso", "notre point de départ");
+        etiquette(ABIDJAN.x, ABIDJAN.y, ABIDJAN.x + (petit ? 5 : -50), ABIDJAN.y + (petit ? 145 : 95), "BRVM", "Abidjan, Côte d'Ivoire");
+        // nom des places : discret, puis éclairé quand la lueur arrive
+        ctx.font = `600 ${petit ? 11 : 13}px Sora, system-ui, sans-serif`;
+        ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillStyle = "rgb(255,246,226)";
+        ctx.strokeStyle = "rgb(4,15,46)"; ctx.lineWidth = petit ? 5 : 6; ctx.lineJoin = "round";   // contour sombre : le nom reste lisible sur les points
+        villes.forEach((v, j) => {
+          const u = ((((t - INTRO + j * 640) % 5200) + 5200) % 5200) / 5200 / 0.42;
+          const eclat = figee || t < INTRO || u < 1 ? 0 : Math.max(0, 1 - (u - 1) / 0.9);
+          ctx.globalAlpha = lignes * (0.85 + 0.15 * eclat);
+          const x = mx + v.x * scale + 9, y = my + v.y * scale;
+          ctx.strokeText(v.nom, x, y); ctx.fillText(v.nom, x, y);
+        });
       }
 
       // étoiles de fond
@@ -379,6 +386,15 @@ function demarrer(): void {
 
   if ("requestIdleCallback" in window) window.requestIdleCallback(lancer, { timeout: 500 });
   else setTimeout(lancer, 60);
+
+  // ---------- La courbe du Composite se trace à son arrivée à l'écran ----------
+  const courbe = document.querySelector(".outil-courbe");
+  if (courbe && courbe.getBoundingClientRect().top > window.innerHeight) {
+    courbe.classList.add("a-tracer");
+    const vue = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { courbe.classList.add("tracee"); vue.disconnect(); } }, { threshold: 0.6 });
+    vue.observe(courbe);
+    nettoyages.push(() => vue.disconnect());
+  }
 
   // ---------- Le parcours s'allume étape par étape au défilement ----------
   const steps = document.querySelector<HTMLElement>(".journey .steps");

@@ -1,0 +1,46 @@
+---
+// Bandeau de cours sous le titre de l'accueil : indices et valeurs les plus échangées de la dernière séance.
+// Le défilement est un simple déplacement CSS ; il se met en pause au survol, au clavier ou avec le bouton.
+import { MARCHES as m, dateCourte, points, pourcent } from "../lib/marches";
+const nf = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+const s = m.derniereSeance;
+const sens = (v: number) => (v > 0 ? "hausse" : v < 0 ? "baisse" : "stable");
+const fleche = (v: number) => (v > 0 ? "▲" : v < 0 ? "▼" : "");
+const lignes = [
+  ...s.indices.map((i) => ({ nom: i.nom, valeur: points(i.valeur), v: i.variationJour, lien: "marches.html" })),
+  ...s.cote.filter((c) => !c.suspendu && c.valeur > 0).sort((a, b) => b.valeur - a.valeur).slice(0, 14)
+    .map((c) => ({ nom: c.nom, valeur: `${nf.format(c.cours)} FCFA`, v: c.variationJour, lien: `societe-${c.symbole.toLowerCase()}.html` })),
+];
+---
+<div class="bande-cours" role="region" aria-label={`Cours de la BRVM, séance du ${dateCourte(s.date)}`} data-bande>
+  <p class="bande-date"><span>BRVM</span> séance du {dateCourte(s.date)}</p>
+  <button type="button" class="bande-pause" aria-label="Arrêter le défilement des cours" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M6 4h3v12H6zM11 4h3v12h-3z" /><path class="i-lire" d="M6 4l10 6-10 6z" /></svg></button>
+  <div class="bande-fenetre">
+    <div class="bande-piste" style={`--duree:${lignes.length * 4.2}s`}>
+      <ul>
+        {lignes.map((l) => (
+          <li><a href={l.lien}><span class="bande-nom">{l.nom}</span> <span class="bande-valeur">{l.valeur}</span> <span class={`bande-var ${sens(l.v)}`}>{fleche(l.v)} {pourcent(l.v)}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const bande = document.querySelector<HTMLElement>("[data-bande]");
+    if (!bande || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const piste = bande.querySelector<HTMLElement>(".bande-piste")!, bouton = bande.querySelector<HTMLButtonElement>(".bande-pause")!;
+    // la liste est doublée pour un défilement sans fin ; la copie est invisible aux lecteurs d'écran et au clavier
+    const copie = piste.querySelector("ul")!.cloneNode(true) as HTMLElement;
+    copie.setAttribute("aria-hidden", "true");
+    copie.querySelectorAll("a").forEach((a) => (a.tabIndex = -1));
+    piste.append(copie);
+    bande.classList.add("defile");
+    bouton.hidden = false;
+    bouton.addEventListener("click", () => {
+      const arret = bande.classList.toggle("en-pause");
+      bouton.setAttribute("aria-label", arret ? "Reprendre le défilement des cours" : "Arrêter le défilement des cours");
+    });
+  });
+</script>

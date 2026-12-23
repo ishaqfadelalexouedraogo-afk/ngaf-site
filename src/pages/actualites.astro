@@ -10,8 +10,8 @@ const pays = [...new Set(articles.flatMap((a) => a.pays))].sort();
 const sources = [...new Set(articles.map((a) => a.source))];
 import OngletsInfo from "../components/OngletsInfo.astro";
 ---
-<BaseLayout titre="Actualité économique de l'UEMOA" description="Les derniers titres de l'actualité économique et financière de l'UEMOA et de l'Afrique : BRVM, BCEAO, banques, entreprises, Burkina Faso, Côte d'Ivoire, Sénégal…" actif="actualites.html">
-  <PageHero fil="Actualités & analyses" titre="L'actualité économique de la sous-région" intro="Les derniers titres des médias et institutions économiques de l'UEMOA, rassemblés en un seul endroit. Chaque article se lit chez son éditeur." />
+<BaseLayout titre="Actualité économique en Afrique" description="Les derniers titres de l'actualité économique et financière en Afrique : bourses, banques centrales, banques, entreprises." actif="actualites.html">
+  <PageHero fil="Actualités & analyses" titre="L'actualité économique en Afrique" intro="Les derniers titres des médias et institutions économiques du continent, rassemblés en un seul endroit. Chaque article se lit chez son éditeur." />
 
   <section class="section">
     <div class="container actus-page" data-actus>
@@ -19,8 +19,8 @@ import OngletsInfo from "../components/OngletsInfo.astro";
       <p class="marches-seance"><span class="marches-pastille" aria-hidden="true"></span>Mise à jour {quand(ACTUALITES.miseAJour)} (heure de Ouagadougou) · rafraîchie automatiquement plusieurs fois par jour</p>
       <div class="actus-filtres">
         <div class="analyses-filtres" role="group" aria-label="Zone">
-          <button type="button" data-zone="UEMOA" aria-pressed="true">UEMOA</button>
-          <button type="button" data-zone="" aria-pressed="false">Toute l'Afrique</button>
+          <button type="button" data-zone="" aria-pressed="true">Toute l'Afrique</button>
+          <button type="button" data-zone="UEMOA" aria-pressed="false">UEMOA</button>
         </div>
         <label><span class="sr-only">Pays</span><select data-filtre-pays><option value="">Tous les pays</option>{pays.map((p) => <option>{p}</option>)}</select></label>
         <label><span class="sr-only">Source</span><select data-filtre-source><option value="">Toutes les sources</option>{sources.map((p) => <option>{p}</option>)}</select></label>
@@ -43,7 +43,7 @@ import OngletsInfo from "../components/OngletsInfo.astro";
   document.addEventListener("astro:page-load", () => {
     const racine = document.querySelector<HTMLElement>("[data-actus]");
     if (!racine) return;
-    let zone = "UEMOA";
+    let zone = "";
     const pays = racine.querySelector<HTMLSelectElement>("[data-filtre-pays]")!;
     const source = racine.querySelector<HTMLSelectElement>("[data-filtre-source]")!;
     const vide = racine.querySelector<HTMLElement>("[data-actus-vide]")!;

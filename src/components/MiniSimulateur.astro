@@ -1,0 +1,53 @@
+---
+// Simulateur express de l'accueil : deux curseurs, un résultat et une courbe redessinée en direct.
+// Mêmes calculs et mêmes hypothèses de départ que la page Simulateur (6 % par an, 1 % de frais).
+import { fcfa, simuler } from "../lib/simulation";
+const depart = { capitalInitial: 0, versementMensuel: 25000, dureeAnnees: 10, tauxAnnuel: 6, fraisAnnuels: 1 };
+const fin = simuler(depart).at(-1)!;
+---
+<div class="outil outil-simu" data-mini-simu>
+  <h3 class="outil-titre">Combien peut devenir votre épargne&nbsp;?</h3>
+  <div class="mini-corps">
+    <div class="mini-reglages">
+      <label><span>Chaque mois <output data-sortie-mensuel>{fcfa(depart.versementMensuel)}</output></span>
+        <input type="range" name="mini-mensuel" min="5000" max="200000" step="5000" value={depart.versementMensuel} /></label>
+      <label><span>Pendant <output data-sortie-duree>{depart.dureeAnnees} ans</output></span>
+        <input type="range" name="mini-duree" min="1" max="30" step="1" value={depart.dureeAnnees} /></label>
+    </div>
+    <div class="mini-resultat">
+      <p class="mini-total" aria-live="polite"><strong data-total>{fcfa(fin.capital)}</strong> <span>dont <b data-verse>{fcfa(fin.verse)}</b> versés</span></p>
+      <svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"><path class="mini-aire" data-aire /><path class="mini-verse" data-ligne-verse /><path class="mini-capital" data-ligne /></svg>
+    </div>
+  </div>
+  <p class="mini-note">Exemple calculé avec un rendement supposé de 6&nbsp;% par an et 1&nbsp;% de frais. Un rendement réel varie et n'est jamais garanti.</p>
+  <a class="text-link" href="simulateur.html">Régler toutes les hypothèses</a>
+</div>
+
+<script>
+  import { fcfa, simuler } from "../lib/simulation";
+  document.addEventListener("astro:page-load", () => {
+    const r = document.querySelector<HTMLElement>("[data-mini-simu]");
+    if (!r) return;
+    const q = <T extends Element>(s: string) => r.querySelector<T>(s)!;
+    const mensuel = q<HTMLInputElement>("[name=mini-mensuel]"), duree = q<HTMLInputElement>("[name=mini-duree]");
+    // la courbe occupe plus de hauteur quand on épargne plus ; les deux lignes gardent toujours la même échelle
+    const calculer = (versementMensuel: number, dureeAnnees: number) => simuler({ capitalInitial: 0, versementMensuel, dureeAnnees, tauxAnnuel: 6, fraisAnnuels: 1 });
+    const tracer = () => {
+      const v = +mensuel.value, ans = +duree.value, pts = calculer(v, ans), fin = pts.at(-1)!;
+      const max = fin.capital / (0.5 + 0.5 * Math.sqrt(v / +mensuel.max));
+      const chemin = (cle: "capital" | "verse") => pts.map((p, i) => `${i ? "L" : "M"}${((p.annee / ans) * 300).toFixed(1)},${(106 - (p[cle] / max) * 100).toFixed(1)}`).join("");
+      q("[data-ligne]").setAttribute("d", chemin("capital"));
+      q("[data-ligne-verse]").setAttribute("d", chemin("verse"));
+      q("[data-aire]").setAttribute("d", `${chemin("capital")}L300,110L0,110Z`);
+      q("[data-total]").textContent = fcfa(fin.capital);
+      q("[data-verse]").textContent = fcfa(fin.verse);
+      q("[data-sortie-mensuel]").textContent = fcfa(v);
+      q("[data-sortie-duree]").textContent = `${ans} an${ans > 1 ? "s" : ""}`;
+      mensuel.setAttribute("aria-valuetext", fcfa(v)); duree.setAttribute("aria-valuetext", `${ans} ans`);
+      for (const c of [mensuel, duree]) c.style.setProperty("--part", `${((+c.value - +c.min) / (+c.max - +c.min)) * 100}%`);
+    };
+    mensuel.addEventListener("input", tracer);
+    duree.addEventListener("input", tracer);
+    tracer();
+  });
+</script>

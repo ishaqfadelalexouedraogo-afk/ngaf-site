@@ -38,8 +38,8 @@ export const GET: APIRoute = async () => {
       lien: `societe-${c.symbole.toLowerCase()}.html`, libelle: "la fiche de la société", mots: `${c.symbole} ${c.nom} ${c.secteur ?? ""} ${c.pays ?? ""} cours action`,
     });
   fiches.push({
-    titre: "Actualité économique de l'UEMOA",
-    texte: "Les derniers titres des médias et institutions économiques de la sous-région (BCEAO, Sika Finance, Financial Afrik, Lefaso.net…) sont rassemblés sur la page Actualités.",
+    titre: "Actualité économique en Afrique",
+    texte: "Les derniers titres des médias et institutions économiques du continent (BCEAO, Sika Finance, Financial Afrik, Lefaso.net…) sont rassemblés sur la page Actualités.",
     lien: "actualites.html", libelle: "la page Actualités", mots: "actualité actualités news infos économie uemoa nouvelles",
   });
   fiches.push({

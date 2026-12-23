@@ -4,8 +4,12 @@
 // sinon elle sert de modèle au dessin en particules (src/scripts/home.ts).
 // Les deux versions partagent le même style : continent en points dorés, ondes et arcs depuis la BRVM.
 const abidjan = { x: 140, y: 327 };
-const capitales = [[6, 233], [24, 261], [100, 254], [201, 245], [192, 319], [204, 316], [165, 256]];
-const arcs = capitales.map(([x, y]) => {
+// les autres grandes places boursières du continent, reliées à la BRVM
+const places = [
+  { nom: "Casablanca", x: 105, y: 45 }, { nom: "Le Caire", x: 493, y: 80 }, { nom: "Lagos", x: 214, y: 316 },
+  { nom: "Nairobi", x: 549, y: 393 }, { nom: "Johannesburg", x: 461, y: 642 },
+];
+const arcs = places.map(({ x, y }) => {
   const dx = x - abidjan.x, dy = y - abidjan.y, l = Math.hypot(dx, dy) || 1, sens = dx >= 0 ? -1 : 1;
   const cx = (abidjan.x + x) / 2 + sens * (dy / l) * l * 0.28, cy = (abidjan.y + y) / 2 - sens * (dx / l) * l * 0.28 - l * 0.12;
   return `M${abidjan.x} ${abidjan.y}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x} ${y}`;
@@ -13,12 +17,11 @@ const arcs = capitales.map(([x, y]) => {
 ---
 <figure class="hero-figure">
       <svg class="hero-map" viewBox="-20 -10 740 750" role="img" aria-labelledby="map-title">
-        <title id="map-title">Carte de l'Afrique : le Burkina Faso, la Côte d'Ivoire et les autres pays de l'UEMOA, avec la BRVM à Abidjan</title>
+        <title id="map-title">Carte de l'Afrique : la BRVM, à Abidjan, reliée aux places boursières de Casablanca, du Caire, de Lagos, de Nairobi et de Johannesburg</title>
         <defs>
           <radialGradient id="map-glow"><stop offset="0" stop-color="#FFE2A0" stop-opacity=".42"/><stop offset=".35" stop-color="#D9B672" stop-opacity=".16"/><stop offset="1" stop-color="#D9B672" stop-opacity="0"/></radialGradient>
           <pattern id="map-points" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.25" fill="#D9B672" fill-opacity=".85"/></pattern>
           <pattern id="map-points-uemoa" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.35" fill="#ECCE92"/></pattern>
-          <pattern id="map-points-bf" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.45" fill="#FFF6E0"/></pattern>
         </defs>
         <circle cx="140" cy="327" r="200" fill="url(#map-glow)"/>
         <g class="map-rings" aria-hidden="true"><circle cx="140" cy="327" r="70"/><circle cx="140" cy="327" r="140"/><circle cx="140" cy="327" r="230"/><circle cx="140" cy="327" r="340"/><circle cx="140" cy="327" r="470"/><circle cx="140" cy="327" r="620"/><circle cx="140" cy="327" r="790"/></g>
@@ -26,19 +29,16 @@ const arcs = capitales.map(([x, y]) => {
         <path class="uemoa" d="M196 318L198 317L195 310L196 310L196 289L194 286L193 280L188 276L188 273L189 270L194 266L200 266L204 262L204 258L208 256L216 263L215 266L218 274L210 289L208 290L207 316L196 318Z"><title>Bénin</title></path><path class="uemoa bf" d="M189 270L185 270L177 268L174 271L152 270L151 274L152 276L153 285L148 281L142 281L137 284L134 283L130 281L129 278L125 276L125 270L127 266L127 262L136 257L135 253L138 252L137 249L138 247L141 246L145 248L147 247L148 243L150 244L151 240L154 238L159 238L160 235L172 230L182 231L182 235L184 240L186 243L192 246L190 246L190 250L196 254L201 253L202 255L201 257L204 261L200 266L194 266L189 270Z"><title>Burkina Faso</title></path><path class="uemoa ci" d="M100 278L105 276L110 279L111 277L113 277L113 273L116 274L117 273L118 277L119 278L124 276L129 278L130 281L134 283L137 284L142 281L148 281L152 286L153 285L153 290L155 298L152 301L148 314L150 323L152 326L152 328L151 329L148 328L148 326L147 329L139 327L134 328L140 328L131 329L127 328L129 329L121 330L105 336L105 322L102 320L101 318L94 315L97 310L95 304L98 304L100 299L97 297L98 295L103 296L103 294L100 292L102 289L101 288L101 286L99 285L98 280L100 278Z"><title>Côte d'Ivoire</title></path><path class="uemoa" d="M13 256L24 255L28 253L43 253L43 257L41 258L43 260L43 263L33 265L30 271L29 269L28 270L26 268L26 266L25 266L29 264L26 264L25 262L29 260L21 262L21 261L17 259L18 258L13 256Z"><title>Guinée-Bissau</title></path><path class="uemoa" d="M66 256L66 251L64 246L62 247L59 244L60 238L58 235L57 232L59 233L61 231L62 226L65 224L71 228L73 226L86 225L86 223L87 225L88 225L125 225L126 217L124 214L114 130L132 130L191 169L192 172L198 177L211 181L213 186L211 188L213 190L222 189L222 210L218 223L215 226L193 227L187 230L172 230L160 235L159 238L154 238L151 240L150 244L148 243L147 247L145 248L139 246L137 249L138 252L135 253L136 257L127 262L127 266L125 270L125 276L122 276L120 278L118 277L117 273L116 274L113 273L113 277L111 277L110 279L105 276L100 278L97 275L97 270L93 270L96 266L92 263L92 261L89 256L86 255L86 257L83 260L77 258L73 261L71 258L67 260L65 258L66 256Z"><title>Mali</title></path><path class="uemoa" d="M316 243L309 246L305 249L294 246L285 247L280 248L276 252L267 251L258 247L249 250L243 243L235 241L227 243L221 245L220 251L216 255L216 263L208 256L204 258L204 261L201 257L202 255L201 253L196 254L190 250L190 246L192 246L190 245L186 243L184 239L182 235L182 230L189 230L193 227L215 226L218 223L222 210L222 189L238 185L255 171L300 145L315 148L322 154L330 150L332 165L336 170L336 173L340 177L337 181L335 211L324 223L314 236L316 243Z"><title>Niger</title></path><path class="uemoa" d="M57 232L58 235L60 238L59 244L62 247L64 246L66 251L66 256L57 257L49 255L49 254L28 253L24 255L13 256L12 255L16 254L14 253L13 254L13 249L22 248L22 247L27 246L28 244L31 245L38 248L42 247L41 245L36 245L29 242L25 244L14 244L12 241L14 240L12 240L8 234L5 232L9 231L12 227L18 215L22 215L30 213L37 214L41 219L46 219L48 224L57 232Z"><title>Sénégal</title></path><path class="uemoa" d="M189 270L188 276L193 280L194 286L196 289L196 310L195 310L198 317L192 319L187 315L185 311L186 306L185 305L187 297L184 292L185 291L185 286L182 285L184 277L179 273L179 269L189 270Z"><title>Togo</title></path>
         <g aria-hidden="true">
           {arcs.map((d) => <path class="arc" d={d} />)}
-          <circle class="city" r="2.4" cx="6" cy="233"><title>Dakar</title></circle><circle class="city" r="2.4" cx="24" cy="261"><title>Bissau</title></circle><circle class="city" r="2.4" cx="100" cy="254"><title>Bamako</title></circle><circle class="city" r="2.4" cx="201" cy="245"><title>Niamey</title></circle><circle class="city" r="2.4" cx="192" cy="319"><title>Lomé</title></circle><circle class="city" r="2.4" cx="204" cy="316"><title>Cotonou</title></circle>
+          {places.map((p) => <><circle class="city" r="4" cx={p.x} cy={p.y} data-nom={p.nom} /><text class="ville-nom" x={p.x + 12} y={p.y + 6}>{p.nom}</text></>)}
           <circle class="pulse" cx="140" cy="327" r="7.5"/>
           <circle class="hub" cx="140" cy="327" r="7.5"/>
           <circle class="hub-coeur" cx="140" cy="327" r="3.6"/>
           <g class="map-label"><path d="M140 327L210 422"/><rect x="210" y="392" width="200" height="60" rx="13"/><text x="226" y="416">BRVM</text><text class="sous" x="226" y="440">Abidjan, Côte d'Ivoire</text></g>
-          <g class="map-label"><path d="M165 256L250 136"/><rect x="250" y="106" width="200" height="60" rx="13"/><text x="266" y="130">Burkina Faso</text><text class="sous" x="266" y="154">notre point de départ</text></g>
         </g>
       </svg>
         <figcaption class="map-legend sr-only">
-          <span><i class="key key-bf"></i>Burkina Faso</span>
-          <span><i class="key key-ci"></i>Côte d'Ivoire</span>
-          <span><i class="key key-uemoa"></i>Autres pays de l'UEMOA</span>
           <span><i class="key key-hub"></i>BRVM, Abidjan</span>
+          <span><i class="key key-place"></i>Autres places boursières africaines</span>
         </figcaption>
         <slot />
       </figure>

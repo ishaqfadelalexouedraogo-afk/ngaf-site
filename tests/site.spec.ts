@@ -115,6 +115,27 @@ test.describe("Accueil", () => {
     await expect(page.locator(".hero .verre-engagement")).toBeVisible({ timeout: 8000 });
   });
 
+  test("le bandeau de cours défile et se met en pause", async ({ page }) => {
+    await page.goto("index.html");
+    const piste = page.locator(".bande-piste");
+    const x = () => piste.evaluate((e) => e.getBoundingClientRect().x);
+    const a = await x(); await page.waitForTimeout(500);
+    expect(await x()).toBeLessThan(a);
+    await page.getByRole("button", { name: "Arrêter le défilement des cours" }).click();
+    const b = await x(); await page.waitForTimeout(400);
+    expect(await x()).toBe(b);
+    await expect(page.locator(".bande-cours a").first()).toHaveAttribute("href", "marches.html");
+  });
+
+  test("le simulateur express calcule en direct", async ({ page }) => {
+    await page.goto("index.html");
+    const total = page.locator("[data-total]"), avant = await total.textContent();
+    await page.locator("[name=mini-duree]").fill("20");
+    await expect(total).not.toHaveText(avant!);
+    await expect(page.locator("[data-verse]")).toHaveText(/6\s000\s000 FCFA/);
+    await expect(page.locator(".mini-note")).toContainText("jamais garanti");
+  });
+
   test("sans animations, la carte fixe s'affiche", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("index.html");
@@ -439,11 +460,13 @@ test.describe("Outils pédagogiques", () => {
   test("l'actualité se filtre par zone et renvoie vers les éditeurs", async ({ page }) => {
     await page.goto("actualites.html");
     const visibles = page.locator(".actu:visible");
+    // toute l'Afrique par défaut, puis l'UEMOA seule
+    const afrique = await visibles.count();
+    await page.getByRole("button", { name: "UEMOA", exact: true }).click();
     const uemoa = await visibles.count();
     expect(uemoa).toBeGreaterThan(0);
+    expect(afrique).toBeGreaterThanOrEqual(uemoa);
     await expect(page.locator('.actu:visible[data-region="Afrique"]')).toHaveCount(0);
-    await page.getByRole("button", { name: "Toute l'Afrique" }).click();
-    expect(await visibles.count()).toBeGreaterThanOrEqual(uemoa);
     await expect(page.locator(".actu a").first()).toHaveAttribute("target", "_blank");
   });
 

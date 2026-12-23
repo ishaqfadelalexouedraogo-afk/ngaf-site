@@ -211,6 +211,8 @@ integrations/       rend les chemins relatifs, pour que le site marche dans n'im
 
 ## Règle de contenu à respecter
 
+Les règles complètes (marque, ton, couleurs, qualité) sont dans `.claude/skills/nextgen/SKILL.md`, lu automatiquement par Claude Code.
+
 NGAF n'a pas encore d'agrément de l'AMF-UMOA. Le site ne doit donc jamais :
 
 - recommander un titre à acheter ou à vendre ;
@@ -222,8 +224,9 @@ Le service « Mise en relation » reste affiché « Bientôt » jusqu'à l'obten
 ## Fluidité
 
 - **Navigation instantanée** (Astro ClientRouter) : au clic sur un onglet, seul le contenu change. Le style, les polices, les scripts et l'en-tête restent en place, sans rechargement complet. Les scripts se relancent à chaque arrivée sur une page (événement `astro:page-load`) et s'arrêtent proprement avant de la quitter (`astro:before-swap`).
-- Les pages liées sont préchargées dès que leur lien apparaît à l'écran, ou à l'ouverture du menu sur téléphone. Chrome et Edge préparent même la page suivante au survol : au clic, elle s'affiche presque instantanément.
-- La carte animée de l'accueil s'assemble au chargement, puis des vagues la parcourent en permanence, avec un reflet doré, y compris pendant le défilement. Les vagues sont obtenues en faisant onduler, bande par bande, une image du continent dessinée une seule fois : c'est très léger. Le calcul particule par particule ne sert qu'à l'assemblage et au passage de la souris.
+- La page visée est préchargée au survol (souris) ou dès l'appui (téléphone), et les pages du menu à son ouverture. Les autres liens ne sont pas préchargés, pour ne pas occuper une connexion lente.
+- La carte animée de l'accueil s'assemble au chargement, puis des ondes partent de la BRVM et des lueurs rejoignent les autres places boursières africaines. Le continent est dessiné une seule fois ; seuls les points traversés par une onde sont redessinés. Si un téléphone ne suit pas, la carte devient fixe.
+- Le graphique des marchés ne se charge que lorsqu'il approche de l'écran.
 - Sur téléphone et sur les petits ordinateurs : moins de particules, 30 images par seconde, toile limitée à la carte et couches préparées en résolution standard.
 
 ## Animations et accessibilité

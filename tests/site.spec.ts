@@ -122,6 +122,8 @@ test.describe("Accueil", () => {
     const a = await x(); await page.waitForTimeout(500);
     expect(await x()).toBeLessThan(a);
     await page.getByRole("button", { name: "Arrêter le défilement des cours" }).click();
+    await expect(piste).toHaveCSS("animation-play-state", "paused");
+    await page.waitForTimeout(100);   // l'arrêt prend effet à l'image suivante
     const b = await x(); await page.waitForTimeout(400);
     expect(await x()).toBe(b);
     await expect(page.locator(".bande-cours a").first()).toHaveAttribute("href", "marches.html");

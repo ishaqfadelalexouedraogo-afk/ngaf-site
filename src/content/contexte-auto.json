@@ -2,6 +2,40 @@
   "note": "Généré par scripts/maj-actualites.mjs à partir des titres de presse ; ne pas modifier à la main (les événements vérifiés sont dans contexte.json).",
   "evenements": [
     {
+      "date": "2026-12-24",
+      "titre": "BRVM : AGL CI et NEI-CEDA brillent dans une séance écourtée par Noël",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Sika Finance",
+      "lien": "https://www.sikafinance.com/marches/brvm-agl-ci-et-nei-ceda-brillent-dans-une-seance-ecourtee-par-noël_66558",
+      "auto": true,
+      "categorie": "micro",
+      "symboles": [
+        "SDSC",
+        "NEIC"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "titre": "SUCRIVOIRE : La hausse des ventes ne sauve pas les marges à fin septembre 2026",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Sika Finance",
+      "lien": "https://www.sikafinance.com/premium/sucrivoire-la-hausse-des-ventes-ne-sauve-pas-les-marges-a-fin-septembre-2026_66549",
+      "auto": true,
+      "categorie": "micro",
+      "symboles": [
+        "SCRC"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "titre": "Sénégal : après le FMI et la Banque mondiale, la BAD fait pleuvoir 300 millions d’euros",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Financial Afrik",
+      "lien": "https://www.financialafrik.com/2026/12/24/senegal-bad-300-millions-euros-apres-fmi-banque-mondiale/",
+      "auto": true,
+      "categorie": "macro"
+    },
+    {
       "date": "2026-12-23",
       "titre": "BRVM : Une séance quasi stable, Bernabé CI et Erium CI se distinguent",
       "detail": "Titre de presse repéré automatiquement.",

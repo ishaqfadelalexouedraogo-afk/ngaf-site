@@ -2,6 +2,27 @@
   "note": "Généré par scripts/maj-actualites.mjs à partir des titres de presse ; ne pas modifier à la main (les événements vérifiés sont dans contexte.json).",
   "evenements": [
     {
+      "date": "2026-12-25",
+      "titre": "Sucrivoire : 9,72 milliards FCFA de pertes malgré le rebond de la production",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Financial Afrik",
+      "lien": "https://www.financialafrik.com/2026/12/25/sucrivoire-perte-9-72-milliards-septembre-2026-production/",
+      "auto": true,
+      "categorie": "micro",
+      "symboles": [
+        "SCRC"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "titre": "AES : Tiani prend la présidence, la banque confédérale (BCID-AES) reste à opérationnaliser",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Financial Afrik",
+      "lien": "https://www.financialafrik.com/2026/12/25/aes-tiani-presidence-banque-confederale-operationnalisation/",
+      "auto": true,
+      "categorie": "geopolitique"
+    },
+    {
       "date": "2026-12-24",
       "titre": "BRVM : AGL CI et NEI-CEDA brillent dans une séance écourtée par Noël",
       "detail": "Titre de presse repéré automatiquement.",

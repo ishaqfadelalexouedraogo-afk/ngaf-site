@@ -7,7 +7,7 @@ import CtaBand from "../components/CtaBand.astro";
 const formations = (await getCollection("evenements")).filter((e) => e.data.type === "formation").sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 ---
 <BaseLayout titre="Agenda" description="Les prochaines formations, ateliers et rencontres de NextGen Africa Finance." actif="agenda.html">
-<PageHero fil="Agenda" titre="Nos prochains rendez-vous" intro="Sessions de formation, ateliers et rencontres&nbsp;: retrouvez ici toutes nos dates." />
+<PageHero fil="Agenda" titre="Nos prochains rendez-vous" intro="Les dates de nos formations, ateliers et rencontres." />
   
 
   <section class="section">

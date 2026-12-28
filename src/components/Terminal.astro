@@ -1,6 +1,6 @@
 ---
 // Terminal de marché : graphique interactif + liste de suivi (voir src/scripts/terminal.ts).
-import type { Societe } from "../lib/marches";
+import { MARCHES, type Societe } from "../lib/marches";
 import { divisions } from "../lib/cours";
 import contexteBrut from "../content/contexte.json";
 import contexteAuto from "../content/contexte-auto.json";
@@ -17,9 +17,11 @@ const nf2 = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFr
 const nf0 = new Intl.NumberFormat("fr-FR");
 const pct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${nf2.format(Math.abs(v))} %`;
 const sens = (v: number) => (v > 0 ? "hausse" : v < 0 ? "baisse" : "stable");
+// variation publiée par la BRVM : l'historique peut sauter une séance, le recalcul serait alors faux
+const officielles = new Map(MARCHES.derniereSeance.indices.map((i) => [i.nom, i.variationJour]));
 const actives = cote.filter((s) => !s.suspendu);
 const listes = cote.length ? [
-  { id: "indices", nom: "Indices", lignes: series.map((s) => { const a = s.points.at(-1)!, b = s.points.at(-2); return { symbole: s.symbole, nom: s.nom, valeur: nf2.format(a.value), variation: b ? ((a.value - b.value) / b.value) * 100 : 0 }; }) },
+  { id: "indices", nom: "Indices", lignes: series.map((s) => { const a = s.points.at(-1)!, b = s.points.at(-2); return { symbole: s.symbole, nom: s.nom, valeur: nf2.format(a.value), variation: officielles.get(s.nom) ?? (b ? ((a.value - b.value) / b.value) * 100 : 0) }; }) },
   { id: "hausses", nom: "Hausses", lignes: [...actives].sort((a, b) => b.variationJour - a.variationJour).slice(0, 8).map((s) => ({ symbole: s.symbole, nom: s.nom, valeur: nf0.format(s.cours), variation: s.variationJour })) },
   { id: "baisses", nom: "Baisses", lignes: [...actives].sort((a, b) => a.variationJour - b.variationJour).slice(0, 8).map((s) => ({ symbole: s.symbole, nom: s.nom, valeur: nf0.format(s.cours), variation: s.variationJour })) },
   { id: "volumes", nom: "Volumes", lignes: [...actives].sort((a, b) => b.valeur - a.valeur).slice(0, 8).map((s) => ({ symbole: s.symbole, nom: s.nom, valeur: nf0.format(s.cours), variation: s.variationJour })) },

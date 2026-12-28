@@ -152,7 +152,7 @@ test.describe("Accueil", () => {
     await page.goto("index.html");
     await expect(page.locator("main > section, main > .cta-band")).toHaveCount(6);
     await page.goto("a-propos.html");
-    await expect(page.getByRole("heading", { name: "Ce qui nous distingue" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Notre façon de travailler" })).toBeVisible();
     await expect(page.locator("#equipe .member").first()).toBeVisible();
     await expect(page.locator("#direction .member")).toHaveCount(4);
     await expect(page.locator("#direction .member").first()).toContainText("Alex OUEDRAOGO");

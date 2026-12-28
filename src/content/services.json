@@ -13,7 +13,7 @@
     "ordre": 2,
     "icone": "ia",
     "titre": "IA et finance",
-    "description": "Utiliser l'intelligence artificielle pour analyser une société, bâtir un budget ou un business plan, et repérer les arnaques. Une méthode, jamais une recommandation d'achat.",
+    "description": "Se servir de l'intelligence artificielle pour lire un rapport annuel ou bâtir un budget, et vérifier ce qu'elle répond.",
     "lien": "formations.html#ia-finance",
     "bientot": false
   },
@@ -22,7 +22,7 @@
     "ordre": 3,
     "icone": "graphique",
     "titre": "Conseil aux PME",
-    "description": "Business plan, modèle financier, dossier de crédit bancaire, tableau de bord : nous aidons les entreprises à présenter des chiffres solides.",
+    "description": "Nous préparons avec vous le business plan, les prévisions et le dossier de crédit que votre banque demande.",
     "lien": "entreprises.html#conseil",
     "bientot": false
   },
@@ -31,7 +31,7 @@
     "ordre": 4,
     "icone": "groupe",
     "titre": "Ateliers en entreprise",
-    "description": "Des ateliers d'éducation financière pour vos salariés, sur site, adaptés à leur situation : épargne, retraite, placements.",
+    "description": "Nous venons dans vos locaux parler d'épargne, de retraite et de placements avec vos salariés.",
     "lien": "entreprises.html#ateliers",
     "bientot": false
   },

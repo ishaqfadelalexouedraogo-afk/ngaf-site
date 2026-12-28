@@ -31,7 +31,7 @@
     "id": "les-formations-1",
     "categorie": "Les formations",
     "question": "Faut-il des connaissances pour suivre la formation Découverte ?",
-    "reponse": "Non. Le niveau Découverte part de zéro et n'utilise pas de jargon sans l'expliquer.",
+    "reponse": "Non. Le niveau Découverte part de zéro et explique chaque terme.",
     "ordre": 5
   },
   {
@@ -73,7 +73,7 @@
     "id": "entreprises-et-partenaires-3",
     "categorie": "Entreprises et partenaires",
     "question": "Comment sont utilisées mes données ?",
-    "reponse": "Uniquement pour vous répondre. Le site n'utilise ni cookie ni outil de mesure d'audience. Tous les détails sont dans notre <a href=\"confidentialite.html\">politique de confidentialité</a>.",
+    "reponse": "Vos coordonnées servent uniquement à vous répondre. Le site ne dépose aucun cookie. Il compte les visites de façon anonyme et ne conserve pas votre adresse IP. Tous les détails sont dans notre <a href=\"confidentialite.html\">politique de confidentialité</a>.",
     "ordre": 11
   }
 ]

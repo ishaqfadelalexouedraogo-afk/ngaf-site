@@ -16,6 +16,27 @@
     },
     {
       "date": "2026-12-28",
+      "titre": "BRVM : Orange CI dynamise les indices avec 67 milliards FCFA de capitalisation",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Sika Finance",
+      "lien": "https://www.sikafinance.com/marches/brvm-orange-ci-dynamise-les-indices-avec-67-milliards-fcfa-de-capitalisation_66593",
+      "auto": true,
+      "categorie": "micro",
+      "symboles": [
+        "ORAC"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "titre": "Togo : Malgré les turbulences économiques mondiales, Lomé maintient sa croissance économique à plus de 6%",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Sika Finance",
+      "lien": "https://www.sikafinance.com/marches/togo-malgre-les-turbulences-economiques-mondiales-lome-maintient-sa-croissance-economique-a-plus-de-6_66587",
+      "auto": true,
+      "categorie": "macro"
+    },
+    {
+      "date": "2026-12-28",
       "titre": "Sénégal : Sonatel sous le coup d’une sanction de 3,77 milliards de FCFA",
       "detail": "Titre de presse repéré automatiquement.",
       "source": "Financial Afrik",
@@ -71,15 +92,6 @@
       "symboles": [
         "SCRC"
       ]
-    },
-    {
-      "date": "2026-12-24",
-      "titre": "Sénégal : après le FMI et la Banque mondiale, la BAD fait pleuvoir 300 millions d’euros",
-      "detail": "Titre de presse repéré automatiquement.",
-      "source": "Financial Afrik",
-      "lien": "https://www.financialafrik.com/2026/12/24/senegal-bad-300-millions-euros-apres-fmi-banque-mondiale/",
-      "auto": true,
-      "categorie": "macro"
     },
     {
       "date": "2026-12-23",

@@ -2,6 +2,31 @@
   "note": "Généré par scripts/maj-actualites.mjs à partir des titres de presse ; ne pas modifier à la main (les événements vérifiés sont dans contexte.json).",
   "evenements": [
     {
+      "date": "2026-12-28",
+      "titre": "BRVM / Semaine 52 : AGL CI rebondit, Tractafric Motors sous pression dans un marché hésitant",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Sika Finance",
+      "lien": "https://www.sikafinance.com/premium/brvm-semaine-52-agl-ci-rebondit-tractafric-motors-sous-pression-dans-un-marche-hesitant_66575",
+      "auto": true,
+      "categorie": "micro",
+      "symboles": [
+        "SDSC",
+        "PRSC"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "titre": "Sénégal : Sonatel sous le coup d’une sanction de 3,77 milliards de FCFA",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Financial Afrik",
+      "lien": "https://www.financialafrik.com/2026/12/28/senegal-sonatel-artp-sanction-3-77-milliards-fcfa/",
+      "auto": true,
+      "categorie": "micro",
+      "symboles": [
+        "SNTS"
+      ]
+    },
+    {
       "date": "2026-12-27",
       "titre": "La BOAD victime d’une cyberattaque par rançongiciel et d’une fuite de données",
       "detail": "Titre de presse repéré automatiquement.",

@@ -13,7 +13,7 @@ const premier = evenements[0];
 const premiereSession = premier ? new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" }).format(premier.data.date) : "2027";
 ---
 <BaseLayout titre="Formations" description="Formations à la bourse régionale (BRVM) en trois niveaux, et formation IA et finance. Programmes, objectifs et formats." actif="formations.html">
-<PageHero fil="Formations" titre="Comprendre la bourse et l'épargne, pas à pas" intro="Trois niveaux progressifs pour maîtriser la bourse régionale, et une formation dédiée à l'intelligence artificielle appliquée à la finance." />
+<PageHero fil="Formations" titre="Comprendre la bourse et l'épargne, pas à pas" intro="Trois niveaux sur la bourse régionale, du débutant à l'analyse d'une société, et une formation sur l'intelligence artificielle appliquée à la finance." />
   
 
   <section class="section">
@@ -21,8 +21,8 @@ const premiereSession = premier ? new Intl.DateTimeFormat("fr-FR", { month: "lon
       <p class="notice notice-info">Les dates, lieux et tarifs de chaque session sont annoncés à l'ouverture des inscriptions. La première session, <strong>gratuite</strong>, aura lieu en {premiereSession} à l'université. <a href="contact.html?objet=formation">Être prévenu</a></p>
 
       <header class="section-head" id="niveaux">
-        <h2>Trois niveaux pour progresser</h2>
-        <p>Chaque niveau s'appuie sur le précédent. Vous pouvez commencer au niveau qui vous correspond.</p>
+        <h2>Choisir son niveau</h2>
+        <p>Chaque niveau s'appuie sur le précédent. Si vous connaissez déjà les bases, commencez directement au deuxième.</p>
       </header>
       <div class="courses">
         {bourse.map((f) => <CourseCard formation={f} />)}
@@ -30,7 +30,7 @@ const premiereSession = premier ? new Intl.DateTimeFormat("fr-FR", { month: "lon
 
       <header class="section-head section-gap" id="ia-finance">
         <h2>IA et finance</h2>
-        <p>Une formation à part, accessible à tous les niveaux.</p>
+        <p>Une formation à part, sans niveau requis.</p>
       </header>
       <div class="courses">
         {ia.map((f) => <CourseCard formation={f} />)}
@@ -45,9 +45,9 @@ const premiereSession = premier ? new Intl.DateTimeFormat("fr-FR", { month: "lon
         <h2>Trois façons de vous former</h2>
       </header>
       <div class="pillars">
-        <div><h3>En groupe</h3><p>Des sessions en salle, en petits groupes, pour apprendre et échanger avec d'autres épargnants.</p></div>
-        <div><h3>En entreprise</h3><p>Des ateliers pour vos salariés, sur site, adaptés à leur situation. <a href="entreprises.html#ateliers">Voir les ateliers</a></p></div>
-        <div><h3>En individuel</h3><p>Des séances de formation individuelles, sur demande, pour approfondir un sujet à votre rythme.</p></div>
+        <div><h3>En groupe</h3><p>Des sessions en salle, en petits groupes, avec du temps pour vos questions.</p></div>
+        <div><h3>En entreprise</h3><p>Des ateliers dans vos locaux, préparés selon la situation de vos salariés. <a href="entreprises.html#ateliers">Voir les ateliers</a></p></div>
+        <div><h3>En individuel</h3><p>Des séances sur demande, sur le sujet que vous choisissez et à votre rythme.</p></div>
       </div>
     </div>
   </section>

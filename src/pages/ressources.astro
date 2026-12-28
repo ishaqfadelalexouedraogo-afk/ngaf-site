@@ -18,7 +18,7 @@ const guides = await Promise.all(
 const glossaire = (await getCollection("glossaire")).sort(parOrdre);
 ---
 <BaseLayout titre="Ressources" description="Guides d'éducation financière : la BRVM en bref, choisir une SGI, repérer une arnaque, lexique de la bourse." actif="ressources.html">
-  <PageHero fil="Ressources" titre="Guides d'éducation financière" intro="Des repères simples pour comprendre l'épargne et la bourse régionale. Des contenus pédagogiques, jamais des recommandations." />
+  <PageHero fil="Ressources" titre="Guides d'éducation financière" intro="Trois guides et un lexique pour comprendre l'épargne et la bourse régionale avant d'ouvrir un compte." />
 
   <section class="section">
     <div class="container resources">
@@ -67,8 +67,8 @@ const glossaire = (await getCollection("glossaire")).sort(parOrdre);
   </section>
 
   <CtaBand
-    titre="Aller plus loin"
-    texte="Nos formations reprennent ces notions en détail, avec des exemples concrets de la BRVM."
+    titre="Voir ces notions en formation"
+    texte="Nous les reprenons en détail, à partir de sociétés cotées à la BRVM."
     principal={{ href: "formations.html", libelle: "Voir les formations" }}
   />
 </BaseLayout>

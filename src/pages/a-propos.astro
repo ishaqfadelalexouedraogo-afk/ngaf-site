@@ -11,15 +11,15 @@ const poles = (await getCollection("poles")).sort(parOrdre);
 const direction = (await getCollection("direction")).sort(parOrdre);
 ---
 <BaseLayout titre="À propos" description="Mission, valeurs, équipes et périmètre d'activité de NextGen Africa Finance : ce que nous faisons, et ce que nous ne faisons pas." actif="a-propos.html">
-<PageHero fil="À propos" titre="Rendre la finance compréhensible et accessible à tous" intro="Nous formons les épargnants et accompagnons les entreprises, pour que chacun décide en connaissance de cause." />
+<PageHero fil="À propos" titre="Rendre la finance compréhensible et accessible à tous" intro="Nous formons les épargnants à la bourse et nous aidons les entreprises à présenter leurs chiffres." />
   
 
   <section class="section">
     <div class="container split">
       <h2>Notre mission</h2>
       <div class="prose">
-        <p>Beaucoup d'épargnants n'osent pas investir, faute d'explications claires, ou se laissent séduire par des promesses de gains rapides. Beaucoup de PME, de leur côté, peinent à présenter des chiffres qui convainquent une banque ou un investisseur.</p>
-        <p>Notre mission est de rendre la finance et l'investissement compréhensibles et accessibles à tous. Notre ambition&nbsp;: faire de l'épargne locale un moteur pour les entreprises du continent.</p>
+        <p>Des épargnants n'osent pas investir parce que personne ne leur a expliqué comment la bourse fonctionne. D'autres perdent leur argent dans de fausses promesses de gains rapides. Et des PME se voient refuser un crédit parce que leurs chiffres sont mal présentés.</p>
+        <p>Nous voulons que chacun puisse comprendre un placement avant d'y mettre son argent, et que l'épargne africaine finance davantage les entreprises du continent.</p>
       </div>
     </div>
   </section>
@@ -28,23 +28,23 @@ const direction = (await getCollection("direction")).sort(parOrdre);
     <div class="container">
       <header class="section-head">
         <h2>Connect. Empower. Transform.</h2>
-        <p>Notre signature résume ce que nous faisons, et dans quel ordre.</p>
+        <p>Relier, donner les moyens, transformer&nbsp;: voici ce que ces trois mots veulent dire pour nous.</p>
       </header>
       <div class="pillars">
         <div><h3>Connect</h3><p>Relier épargnants, entreprises et professionnels de la finance africaine, lors de rencontres et de panels. La mise en relation d'investisseurs avec des projets n'ouvrira qu'après l'obtention des agréments.</p></div>
-        <div><h3>Empower</h3><p>Donner à chacun les connaissances pour décider seul, en connaissance de cause&nbsp;: nous expliquons, nous ne décidons jamais à votre place.</p></div>
-        <div><h3>Transform</h3><p>Contribuer à une épargne locale mieux informée, et à des entreprises mieux préparées à se financer.</p></div>
+        <div><h3>Empower</h3><p>Donner à chacun les connaissances pour décider seul. Nous expliquons, et c'est vous qui choisissez.</p></div>
+        <div><h3>Transform</h3><p>À terme, des épargnants mieux informés et des entreprises mieux préparées à demander un financement.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section commitments">
     <div class="container commit-grid">
-      <h2>Ce qui nous distingue</h2>
+      <h2>Notre façon de travailler</h2>
       <div class="commit-list">
-        <div><h3>Proche du terrain</h3><p>Une équipe africaine, qui connaît le terrain et les réalités des épargnants comme des entreprises.</p></div>
+        <div><h3>Proche du terrain</h3><p>Nous sommes une équipe africaine, basée à Ouagadougou. Nos exemples viennent d'économies que nous connaissons.</p></div>
         <div><h3>Indépendante</h3><p>Nous vous aidons à comparer les SGI agréées, sans en recommander une&nbsp;: vous restez libre de choisir la vôtre.</p></div>
-        <div><h3>Pédagogique</h3><p>Expliquer simplement, avec des exemples concrets de la BRVM et des économies africaines.</p></div>
+        <div><h3>Pédagogique</h3><p>Nous expliquons chaque terme à sa première apparition et nous partons de sociétés cotées à la BRVM.</p></div>
         <div><h3>Intègre</h3><p>Nous ne recevons jamais votre argent et ne vous disons jamais quel titre acheter.</p></div>
       </div>
     </div>
@@ -55,7 +55,7 @@ const direction = (await getCollection("direction")).sort(parOrdre);
     <div class="container">
       <header class="section-head">
         <h2>Ce que nous faisons, et ce que nous ne faisons pas</h2>
-        <p>Pour éviter toute confusion, voici précisément le périmètre de nos activités.</p>
+        <p>La liste complète, pour que vous sachiez à quoi vous attendre.</p>
       </header>
       <div class="dodont">
         <div class="do">
@@ -117,8 +117,8 @@ const direction = (await getCollection("direction")).sort(parOrdre);
   </section>
 
 <CtaBand
-  titre="Envie d'en savoir plus&nbsp;?"
-  texte="Une question sur nos formations, nos services ou un partenariat&nbsp;: écrivez-nous."
+  titre="Une question&nbsp;?"
+  texte="Formation, accompagnement d'une entreprise, partenariat&nbsp;: écrivez-nous, nous vous répondrons."
   principal={{ href: "contact.html", libelle: "Nous contacter" }}
 />
 </BaseLayout>

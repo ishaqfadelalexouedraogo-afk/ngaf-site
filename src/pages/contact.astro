@@ -11,7 +11,7 @@ const { email, whatsapp } = SITE.contact;
     <div class="container contact-grid">
       <div class="contact-intro">
         <h2>Nous écrire</h2>
-        <p>Remplissez le formulaire en précisant l'objet de votre demande. Nous vous répondons par le moyen de contact que vous indiquez.</p>
+        <p>Choisissez l'objet de votre demande dans le formulaire. Nous vous répondons par téléphone ou par e-mail, selon ce que vous indiquez.</p>
         <ul class="contact-list">
           {email && <li><span>E-mail</span><a href={`mailto:${email}`}>{email}</a></li>}
           {whatsapp && <li><span>WhatsApp</span><a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener">+{whatsapp}</a></li>}

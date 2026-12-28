@@ -3,6 +3,7 @@
 import * as M from './lib/motion.js';
 import { TERRE } from './carte.js';
 import { COURBE } from './courbe.js';
+import { CIBLES } from './cibles.js';
 const { W, H, FORMAT, E, prog, lerp, clamp, springU, springKeys, SPRING, hash01, noise1, font, layout, text, bump } = M;
 const P = FORMAT.portrait, S = FORMAT.safe;
 const C = { nuit: '#030D27', nuit9: '#071A4A', nuit8: '#0C2A78', or: '#B89050', orc: '#D9B672', papier: '#FFFFFF', brume: '#F1F3F7' };
@@ -10,21 +11,24 @@ const MARGE = P ? 80 : 130;
 const TITRE = P ? 116 : 138, CAP = P ? 96 : 84, NOTE = P ? 38 : 34;
 const DOUX = { stiffness: 90, damping: 19 }, VIF = { stiffness: 210, damping: 24 };
 
+// notes accordées à la musique (sfx.mjs) ; les autres accents sont sonorisés par audio/bruitages.py
 const HITS = [
-  [0, 'question', 'swell', { gain: .1 }],
-  [4, 'les courbes se démêlent', 'whoosh', { len: 1.2, from: 300, to: 1800, gain: .16 }],
-  [6, 'Investir', 'tok', { pitch: 'D5', gain: .22 }], [7, 'ça s\'apprend', 'tok', { pitch: 'A5', gain: .22 }],
-  [8, 'arc 1', 'blip', { pitch: 'D6', gain: .07 }], [8.5, 'arc 2', 'blip', { pitch: 'F#6', gain: .07 }], [9, 'arc 3', 'blip', { pitch: 'A6', gain: .07 }], [9.5, 'arc 4', 'blip', { pitch: 'C#7', gain: .06 }], [10, 'arc 5', 'blip', { pitch: 'D7', gain: .06 }],
-  [12, 'plein or', 'whoosh', { len: .7, from: 400, to: 2400, gain: .2 }], [12, 'Comprendre', 'thud', { gain: .28 }],
-  [13.5, 'Comparer', 'tok', { pitch: 'A4', gain: .26 }], [15, 'Puis décider', 'tok', { pitch: 'D5', gain: .28 }],
-  [17, 'vers les outils', 'whoosh', { len: .6, from: 1800, to: 500, gain: .16 }],
-  [21, 'simulateur', 'whoosh', { len: .5, from: 1800, to: 500, gain: .15 }],
-  [22.5, 'curseur', 'tick', { gain: .1 }], [22.85, 'curseur', 'tick', { gain: .1 }], [23.2, 'curseur', 'tick', { gain: .1 }], [23.55, 'curseur', 'tick', { gain: .1 }], [23.9, 'curseur', 'tick', { gain: .1 }],
-  [25, 'niveau 1', 'tok', { pitch: 'D5', gain: .24 }], [25.75, 'niveau 2', 'tok', { pitch: 'F#5', gain: .24 }], [26.5, 'niveau 3', 'tok', { pitch: 'A5', gain: .24 }],
-  [29, 'entreprises', 'whoosh', { len: .6, from: 500, to: 2200, gain: .18 }],
-  [30, 'conseil', 'tick', { gain: .12 }], [30.75, 'ateliers', 'tick', { gain: .12 }], [31.5, 'panels', 'tick', { gain: .12 }],
-  [34, 'les points reviennent', 'whoosh', { len: .9, from: 2000, to: 300, gain: .16 }],
-  [36, 'logo', 'bell', { pitch: 'D6', gain: .16 }],
+  [0, 'question'],
+  [4.6, 'les courbes se démêlent'],
+  [6, 'Investir', 'tok', { pitch: 'D5', gain: 0.51 }], [7, 'ça s\'apprend'], [7, 'surlignage', 'tok', { pitch: 'A5', gain: 0.51 }],
+  [8, 'arc 1', 'blip', { pitch: 'D6', gain: 0.31, pan: -.3 }], [8.5, 'arc 2', 'blip', { pitch: 'F#6', gain: 0.31 }], [9, 'arc 3', 'blip', { pitch: 'A6', gain: 0.31, pan: .4 }], [9.5, 'arc 4', 'blip', { pitch: 'C#7', gain: 0.26, pan: .4 }], [10, 'arc 5', 'blip', { pitch: 'D7', gain: 0.26, pan: .3 }],
+  [12, 'montée vers le point'], [12, 'plein or'],
+  [13.5, 'Comparer'], [15, 'Puis décider'],
+  [17, 'vers les outils'],
+  [19.9, 'fin de courbe', 'bell', { pitch: 'A5', gain: 0.20 }],
+  [20.9, 'simulateur'],
+  [22.5, 'curseur 1'], [22.85, 'curseur 2'], [23.2, 'curseur 3'], [23.55, 'curseur 4'], [23.9, 'curseur 5'],
+  [24.9, 'niveau 1'], [25, 'niveau 1 posé'], [25.75, 'niveau 2'], [26.5, 'niveau 3'],
+  [29, 'entreprises'],
+  [30, 'conseil', 'tok', { pitch: 'D5', gain: 0.37 }], [30.75, 'ateliers', 'tok', { pitch: 'F#5', gain: 0.37 }], [31.5, 'panels', 'tok', { pitch: 'A5', gain: 0.37 }],
+  [33.8, 'le blanc s\'ouvre'],
+  [36, 'les points se posent'], [36, 'logo'], [36.05, 'éclat', 'bell', { pitch: 'D6', gain: 0.31 }], [36.4, 'éclat 2', 'bell', { pitch: 'A6', gain: 0.17 }],
+  [38, 'signature', 'tok', { pitch: 'D5', gain: 0.37 }],
 ];
 
 // ------------------------------------------------------------ points d'or
@@ -51,22 +55,19 @@ function fouillis(p, u) {
   const y = (P ? 1130 : H * .5) + (p.c - 6) * (P ? 34 : 24) + amp * (.62 * noise1(s * 5 + ph + u * .05, p.c + 1) + .3 * noise1(s * 17 + ph, p.c + 20) + .1 * noise1(s * 46 + ph, p.c + 40));
   return [x, y + (p.k - .5) * 5];
 }
-const LOGO = P ? { w: 860, x: (W - 860) / 2, y: 660 } : { w: 900, x: (W - 900) / 2, y: 270 };
-// silhouette de l'Afrique dans l'icône du logo d'origine (553 x 192)
-const ICONE = { cx: 86, cy: 88, h: 196 };
-function versLogo(p) {
-  const z = LOGO.w / 553; return [LOGO.x + (ICONE.cx + (p.x - 350) * ICONE.h / 750) * z, LOGO.y + (ICONE.cy + (p.y - 365) * ICONE.h / 750) * z];
-}
+const LOGO = P ? { w: 900, x: (W - 900) / 2, y: 690 } : { w: 1000, x: (W - 1000) / 2, y: 290 };
+// les points se posent sur l'or de l'icône du logo d'origine (1000 x 344)
+const versLogo = (i) => { const z = LOGO.w / 1000, c = CIBLES[i % CIBLES.length]; return [LOGO.x + c[0] * z, LOGO.y + c[1] * z]; };
 function points(ctx, u) {
   const fin = u > 30, cam = fin ? 1 : Math.exp(5.2 * E.inCubic(prog(u, 10.6, 12.15)));
   const [bx, by] = surCarte(HUB.x, HUB.y);
-  const vis = fin ? prog(u, 33.2, 34) * (1 - prog(u, 36, 36.7)) : 1;
+  const vis = fin ? prog(u, 33.7, 34.4) * (1 - prog(u, 36.1, 36.8)) : 1;
   if (vis <= 0) return;
   const seaux = [[], [], []];
-  for (const p of PTS) {
-    let x, y;
+  for (let n = 0; n < PTS.length; n++) {
+    const p = PTS[n]; let x, y;
     if (fin) {
-      const [lx, ly] = versLogo(p), a = p.h * 6.283, r = (P ? 1200 : 1150) * (.12 + .88 * p.k);
+      const [lx, ly] = versLogo(n), a = p.h * 6.283, r = (P ? 1200 : 1150) * (.12 + .88 * p.k);
       const k = E.inOutCubic(prog(u, 33.5 + p.s * .5, 35.3 + p.s * .5));
       const tw = (1 - k) * 1.1; const rx = Math.cos(a + tw) * r, ry = Math.sin(a + tw) * r * .7;
       x = lerp(W / 2 + rx, lx, k); y = lerp(H / 2 + ry, ly, k);
@@ -84,8 +85,8 @@ function points(ctx, u) {
     }
     seaux[p.k > .8 ? 2 : p.k > .35 ? 1 : 0].push(x, y, (fin ? 1 : 1 + .55 * (p.o || 0)) * Math.min(cam, 14));
   }
-  const tail = fin ? lerp(8, 3.1, prog(u, 34, 35.9)) : lerp(P ? 7.2 : 7.4, P ? 6 : 6.2, prog(u, 4, 6));
-  [['#A47C3C', .85, .8], [C.orc, .9, 1], ['#F3DCA6', 1, 1.15]].forEach(([col, al, t], j) => {
+  const tail = fin ? lerp(10, 4.4, prog(u, 34, 35.9)) : lerp(P ? 7.2 : 7.4, P ? 6 : 6.2, prog(u, 4, 6));
+  (fin ? [['#94702F', .95, .85], ['#B08A3E', 1, 1], ['#CFA84F', 1, 1.1]] : [['#A47C3C', .85, .8], [C.orc, .9, 1], ['#F3DCA6', 1, 1.15]]).forEach(([col, al, t], j) => {
     ctx.fillStyle = col; ctx.globalAlpha = al * vis; ctx.beginPath(); const s = seaux[j];
     for (let i = 0; i < s.length; i += 3) { const r = tail * t * s[i + 2] / 2; ctx.moveTo(s[i] + r, s[i + 1]); ctx.arc(s[i], s[i + 1], r, 0, 6.2832); }
     ctx.fill();
@@ -234,35 +235,52 @@ function ecrans(ctx, u, IMG) {
 const OFFRES = [['Conseil aux PME', 30], ['Ateliers en entreprise', 30.75], ['Panels et conférences', 31.5]];
 function publics(ctx, u) {
   const e = E.outQuint(prog(u, 28.75, 29.6)), s = E.inOutCubic(prog(u, 33.3, 34.2));
-  if (e <= 0 || s >= 1) return;
+  if (e <= 0) return;
   // le panneau clair entre par la droite (ou par le bas), le titre le précède
   const T = P ? 104 : 104, lh = T * 1.14;
   ctx.save(); ctx.globalAlpha = 1 - prog(u, 33.1, 33.5);
   balayage(ctx, P ? ['Et pour votre', 'entreprise'] : ['Et pour', 'votre', 'entreprise'], MARGE, P ? 470 : 425, T, lh, u, 29, 30.2, { a: (1 - prog(u, 33.1, 33.5)) * prog(u, 28.9, 29.3) }); ctx.restore();
-  const X = P ? 0 : lerp(W, W * .44, e) + s * W, Y = P ? lerp(H, 760, e) + s * H : 0;
-  ctx.fillStyle = C.papier; ctx.fillRect(X, Y, W, H); ctx.fillStyle = C.or; if (P) ctx.fillRect(0, Y, W, 8); else ctx.fillRect(X, 0, 8, H);
-  const T2 = P ? 78 : 80, pas = P ? 200 : 225, y0 = P ? Y + 200 : 350, x = P ? MARGE : X + 110;
+  const X = P ? 0 : lerp(W, W * .44, e) * (1 - s) - 8 * s, Y = P ? lerp(H, 760, e) * (1 - s) - 8 * s : 0;
+  ctx.fillStyle = C.papier; ctx.fillRect(X, Y, W + 8, H + 8); ctx.fillStyle = C.or; if (P) ctx.fillRect(0, Y, W, 8); else ctx.fillRect(X, 0, 8, H);
+  const T2 = P ? 78 : 80, pas = P ? 200 : 225, y0 = P ? lerp(H, 760, e) + 200 : 350, x = P ? MARGE : lerp(W, W * .44, e) + 110;
   OFFRES.forEach(([t, u0], i) => {
-    const k = springU(u, u0 - .08, VIF), y = y0 + i * pas; leve(ctx, t, x, y, font(T2, 400, 'Sora'), C.nuit, k, -.02 * T2);
-    const l = E.outCubic(prog(u, u0, u0 + .8)) * (P ? W - 2 * MARGE : W - W * .44 - 200); ctx.fillStyle = C.or; ctx.fillRect(x, y + 56, l, 4);
+    const q = E.inCubic(prog(u, 32.95 + i * .1, 33.5 + i * .1)); if (q >= 1) return;
+    const k = springU(u, u0 - .08, VIF), y = y0 + i * pas - q * 60; ctx.globalAlpha = 1 - q; leve(ctx, t, x, y, font(T2, 400, 'Sora'), C.nuit, k, -.02 * T2);
+    const l = E.outCubic(prog(u, u0, u0 + .8)) * (P ? W - 2 * MARGE : W - W * .44 - 200); ctx.fillStyle = C.or; ctx.fillRect(x, y + 56, l, 4); ctx.globalAlpha = 1;
   });
 }
 function fin(ctx, u, IMG) {
+  // fond blanc : le logo d'origine garde toutes ses couleurs ; il n'est ni redessiné ni déformé
+  if (u >= 34.2) { ctx.fillStyle = C.papier; ctx.fillRect(0, 0, W, H); }
+  const z = 1 + .025 * E.inOutSine(prog(u, 36, 44)), h = LOGO.w * 344 / 1000, my = LOGO.y + h / 2;
+  ctx.save(); ctx.translate(W / 2, my); ctx.scale(z, z); ctx.translate(-W / 2, -my);
+  const ic = prog(u, 35.9, 36.5), k = E.inOutCubic(prog(u, 36, 37.3)), img = IMG.logo; ctx.imageSmoothingQuality = 'high';
+  if (ic > 0) {
+    const coupe = 355 / 1000; // l'icône apparaît sous les points, puis le nom se dévoile
+    ctx.globalAlpha = ic; ctx.drawImage(img, 0, 0, img.width * coupe, img.height, LOGO.x, LOGO.y, LOGO.w * coupe, h); ctx.globalAlpha = 1;
+    const l = (LOGO.w * (1 - coupe)) * k; if (l > 1) { ctx.save(); ctx.beginPath(); ctx.rect(LOGO.x + LOGO.w * coupe, LOGO.y - 5, l, h + 10); ctx.clip(); ctx.drawImage(img, LOGO.x - (1 - k) * 40, LOGO.y, LOGO.w, h); ctx.restore(); }
+  }
   points(ctx, u);
-  const k = E.inOutCubic(prog(u, 35.8, 37)), h = LOGO.w * 192 / 553, img = IMG.logo; if (k <= 0) return;
-  // le logo d'origine apparaît derrière un volet, de l'icône vers le nom ; il n'est ni redessiné ni déformé
-  ctx.save(); const bord = LOGO.x - 80 + (LOGO.w + 240) * k; ctx.beginPath(); ctx.rect(0, 0, bord, H); ctx.clip(); ctx.globalAlpha = prog(u, 35.8, 36.3); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, LOGO.x, LOGO.y, LOGO.w, h); ctx.restore();
-  const T = P ? 76 : 76, L = P ? ['Nous formons.', 'Vous décidez.'] : ['Nous formons. Vous décidez.'];
-  const f = font(T, 400, 'Sora'); L.forEach((t, i) => leve(ctx, t, W / 2, LOGO.y + h + (P ? 210 : 200) + i * T * 1.4, f, '#FFFFFF', springU(u, 36.9 + i * .5, VIF), -.01 * T, 'center'));
+  ctx.restore();
+  const T = P ? 70 : 62, L = P ? ['Nous formons.', 'Vous décidez.'] : ['Nous formons. Vous décidez.'], f = font(T, 400, 'Sora');
+  L.forEach((t, i) => leve(ctx, t, W / 2, LOGO.y + h + (P ? 190 : 170) + i * T * 1.4, f, C.nuit, springU(u, 38 + i * .5, VIF), -.01 * T, 'center'));
 }
-
-const images = { logo: 'assets/logo-ngaf-clair.png' };
+// grain très fin : évite les bandes dans les dégradés bleu nuit
+let GRAIN = null;
+function grain(ctx, u, t) {
+  if (!GRAIN) { GRAIN = document.createElement('canvas'); GRAIN.width = GRAIN.height = 512; const g = GRAIN.getContext('2d'), d = g.createImageData(512, 512); for (let i = 0; i < 262144; i++) { const v = hash01(i, 91) * 255; d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; } g.putImageData(d, 0, 0); }
+  if (u >= 33.6) return;
+  const n = Math.round(t * 30), ox = Math.floor(hash01(n, 7) * 512), oy = Math.floor(hash01(n, 8) * 512);
+  ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .07; ctx.translate(-ox, -oy); ctx.fillStyle = ctx.createPattern(GRAIN, 'repeat'); ctx.fillRect(0, 0, W + 512, H + 512); ctx.restore();
+}
+const images = { logo: 'assets/logo-fin.png' };
 const sfx = P ? '_m' : '_d'; images['graph' + sfx] = `assets/graph${sfx}.png`;
 for (let i = 0; i < 6; i++) images['sim' + i + sfx] = `assets/sim${i}${sfx}.png`;
 for (let i = 1; i < 4; i++) images['niv' + i + sfx] = `assets/niv${i}_m.png`;
 M.film({
   fonts: [font(100, 600, 'Sora'), font(40, 400, 'Sora')], images, hits: HITS, samples: 8,
   init() { semer(); },
+  post: grain,
   draw(ctx, u, t, IMG) {
     fond(ctx, u);
     if (u < 12.2) ouverture(ctx, u);

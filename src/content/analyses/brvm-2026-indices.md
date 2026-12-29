@@ -1,5 +1,5 @@
 ---
-titre: "BRVM : une année de forte hausse, et ce qu'elle ne dit pas"
+titre: "BRVM : comment lire la forte hausse de 2026"
 date: 2026-12-07
 theme: Marchés
 resume: "Le BRVM Composite a gagné plus de 41 % depuis le début de l'année. Comment lire ce chiffre, pourquoi tous les secteurs n'ont pas suivi, et pourquoi une hausse passée ne promet rien."

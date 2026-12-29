@@ -6,7 +6,7 @@ illustration: sgi
 legende: "Avant d'ouvrir un compte-titres : quatre points à vérifier. Illustration NextGen Africa Finance."
 ---
 
-La SGI est votre porte d'entrée vers la bourse. Avant d'ouvrir un compte, posez ces questions.
+Pour acheter des actions à la BRVM, vous passez par une SGI, un intermédiaire agréé. Avant d'ouvrir un compte, posez ces questions.
 
 1. **Est-elle agréée ?** Vérifiez qu'elle figure sur la liste des intervenants agréés publiée par l'AMF-UMOA.
 2. **Quels sont les frais ?** Demandez par écrit les frais d'ouverture, de courtage sur chaque ordre et de droits de garde.

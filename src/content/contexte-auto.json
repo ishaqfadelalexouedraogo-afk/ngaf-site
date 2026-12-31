@@ -2,6 +2,19 @@
   "note": "Généré par scripts/maj-actualites.mjs à partir des titres de presse ; ne pas modifier à la main (les événements vérifiés sont dans contexte.json).",
   "evenements": [
     {
+      "date": "2026-12-31",
+      "titre": "BRVM : Le Composite repasse les 500 points, Coris Bank BF et BOA Niger brillent pour l'ultime séance de 2026",
+      "detail": "Titre de presse repéré automatiquement.",
+      "source": "Sika Finance",
+      "lien": "https://www.sikafinance.com/marches/brvm-le-composite-repasse-les-500-points-coris-bank-bf-et-boa-niger-brillent-pour-l-ultime-seance-de-2026_66648",
+      "auto": true,
+      "categorie": "micro",
+      "symboles": [
+        "CBIBF",
+        "BOAN"
+      ]
+    },
+    {
       "date": "2026-12-28",
       "titre": "BRVM / Semaine 52 : AGL CI rebondit, Tractafric Motors sous pression dans un marché hésitant",
       "detail": "Titre de presse repéré automatiquement.",
